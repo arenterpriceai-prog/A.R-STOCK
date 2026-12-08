@@ -109,7 +109,7 @@
       <div class="space-y-3">
         <div>
           <label for="uidInput" class="block text-xs font-bold text-indigo-950 mb-1">User ID</label>
-          <input type="text" id="uidInput" autocomplete="username" placeholder="admin / mgr_ / hub_ / slr_ / hst_ / sst_" required class="w-full px-4 py-3 text-sm font-semibold bg-indigo-50/60 border border-indigo-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white transition select-text">
+          <input type="text" id="uidInput" autocomplete="username" placeholder="admin / mhub / hub_ / slr_ / manager" required class="w-full px-4 py-3 text-sm font-semibold bg-indigo-50/60 border border-indigo-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white transition select-text">
         </div>
         <div>
           <label for="pwInput" class="block text-xs font-bold text-indigo-950 mb-1">Password</label>
@@ -202,6 +202,9 @@
           </svg>
           <span class="hidden sm:inline">Refresh</span>
         </button>
+        <button type="button" id="supportHelpBtn" title="Help & Support" class="inline-flex items-center justify-center gap-1 px-2.5 h-9 rounded-xl bg-sky-400/25 hover:bg-sky-400/40 border border-sky-200/50 active:scale-95 transition cursor-pointer text-xs font-extrabold text-white">
+          <span>🎧</span><span class="hidden sm:inline">Help</span>
+        </button>
         <button type="button" id="installHelpBtn" title="Add to Home Screen" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 active:scale-95 transition cursor-pointer text-base">
           📱
         </button>
@@ -235,21 +238,21 @@
             <p id="admKpiStock" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
             <p id="admKpiHubs" class="text-[11px] font-medium text-indigo-100/90 mt-0.5">0 Hubs &bull; 0 Sellers</p>
           </div>
-          <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-4 shadow-md shadow-emerald-500/20">
+          <button type="button" data-kpi-modal="plus" class="text-left bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-4 shadow-md shadow-emerald-500/20 hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
             <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Today Plus</p>
             <p id="admKpiPlus" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
-            <p class="text-[11px] font-medium text-emerald-100/90 mt-0.5">Inward today</p>
-          </div>
-          <div class="bg-gradient-to-br from-rose-500 to-pink-600 text-white rounded-2xl p-4 shadow-md shadow-rose-500/20">
+            <p class="text-[11px] font-medium text-emerald-100/90 mt-0.5">Inward today &bull; View &rarr;</p>
+          </button>
+          <button type="button" data-kpi-modal="minus" class="text-left bg-gradient-to-br from-rose-500 to-pink-600 text-white rounded-2xl p-4 shadow-md shadow-rose-500/20 hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
             <p class="text-[11px] font-bold uppercase tracking-wider text-rose-100">Today Minus</p>
             <p id="admKpiMinus" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
-            <p class="text-[11px] font-medium text-rose-100/90 mt-0.5">Outward today</p>
-          </div>
-          <div class="bg-gradient-to-br from-amber-500 to-orange-500 text-white rounded-2xl p-4 shadow-md shadow-amber-500/20">
+            <p class="text-[11px] font-medium text-rose-100/90 mt-0.5">Outward today &bull; View &rarr;</p>
+          </button>
+          <button type="button" data-kpi-modal="low" class="text-left bg-gradient-to-br from-amber-500 to-orange-500 text-white rounded-2xl p-4 shadow-md shadow-amber-500/20 hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
             <p class="text-[11px] font-bold uppercase tracking-wider text-amber-100">Low Stock</p>
             <p id="admKpiLow" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
-            <p id="admLowLabel" class="text-[11px] font-medium text-amber-100/90 mt-0.5">Sizes below 5</p>
-          </div>
+            <p id="admLowLabel" class="text-[11px] font-medium text-amber-100/90 mt-0.5">Sizes below 5 &bull; View &rarr;</p>
+          </button>
         </div>
 
         <div class="bg-white rounded-2xl p-3 shadow-sm border border-indigo-100 flex flex-wrap items-center gap-2.5 no-print">
@@ -398,6 +401,47 @@
         </form>
       </div>
 
+      <!-- Daily Seller Stock Update Reminders (4:00 PM & 7:00 PM) + WhatsApp -->
+      <div class="bg-white rounded-2xl shadow-sm border border-emerald-200 p-4 sm:p-6 space-y-3">
+        <div>
+          <div class="flex items-center gap-2.5 mb-1">
+            <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-emerald-500 to-teal-600"></span>
+            <h2 class="text-base sm:text-lg font-extrabold text-indigo-950">Daily Seller Stock Reminders (4:00 PM &amp; 7:00 PM)</h2>
+          </div>
+          <p class="text-xs text-slate-500">Automatically emails every Seller at 4:00 PM &amp; 7:00 PM daily to update their latest sales &amp; stock, plus 1-tap WhatsApp reminders.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="button" id="enableSellerRemindersBtn" class="px-4 py-2.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 rounded-xl shadow-sm cursor-pointer">Enable 4 PM &amp; 7 PM Email Reminders</button>
+          <button type="button" id="sendSellerReminderNowBtn" class="px-4 py-2.5 text-xs font-bold text-indigo-950 bg-indigo-100 hover:bg-indigo-200 disabled:opacity-60 rounded-xl shadow-sm cursor-pointer">Send Email Reminder Now</button>
+          <button type="button" id="openWaRemindersBtn" class="px-4 py-2.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm cursor-pointer">WhatsApp Seller Reminders</button>
+          <span id="reminderTriggerBadge" class="text-[11px] font-bold text-slate-500 ml-auto"></span>
+        </div>
+      </div>
+
+      <!-- Admin-Controlled Help & Support Contact (Visible to All Users) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-sky-200 p-4 sm:p-6 space-y-3">
+        <div>
+          <div class="flex items-center gap-2.5 mb-1">
+            <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-sky-500 to-indigo-600"></span>
+            <h2 class="text-base sm:text-lg font-extrabold text-indigo-950">Help &amp; Support Contact (Visible to All Users)</h2>
+          </div>
+          <p class="text-xs text-slate-500">All Hubs, Sellers, Staff &amp; Managers will see this Mobile/WhatsApp Number and Gmail ID when they click the top Help button.</p>
+        </div>
+        <form id="supportSettingsForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-5">
+            <label for="supportPhoneInput" class="block text-xs font-bold text-indigo-900 mb-1">Support Mobile / WhatsApp Number</label>
+            <input id="supportPhoneInput" type="tel" placeholder="e.g. 9876543210" class="w-full px-3.5 py-2.5 text-sm bg-sky-50/40 border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 select-text">
+          </div>
+          <div class="sm:col-span-5">
+            <label for="supportEmailInput" class="block text-xs font-bold text-indigo-900 mb-1">Support Gmail ID</label>
+            <input id="supportEmailInput" type="email" placeholder="e.g. support@gmail.com" class="w-full px-3.5 py-2.5 text-sm bg-sky-50/40 border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 select-text">
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" id="saveSupportBtn" class="w-full px-4 py-2.5 text-xs font-bold text-white bg-sky-600 hover:bg-sky-700 disabled:opacity-60 rounded-xl shadow-sm cursor-pointer">Save Support</button>
+          </div>
+        </form>
+      </div>
+
       <!-- Create New Hub OR Manager Form -->
       <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 p-4 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -407,7 +451,7 @@
           </div>
           <div class="inline-flex rounded-xl bg-indigo-100/80 p-1 text-xs font-bold">
             <button type="button" id="createTypeHubBtn" class="px-3.5 py-1.5 rounded-lg brand-gradient text-white shadow-sm cursor-pointer">Main Hub (hub_)</button>
-            <button type="button" id="createTypeMgrBtn" class="px-3.5 py-1.5 rounded-lg text-indigo-800 cursor-pointer">Manager (mgr_)</button>
+            <button type="button" id="createTypeMgrBtn" class="px-3.5 py-1.5 rounded-lg text-indigo-800 cursor-pointer">Manager</button>
           </div>
         </div>
         <p id="adminCreateHint" class="text-xs text-slate-500">Main Hub manages its own stock, Sellers, and Hub Staff. User ID, Password &amp; Portal Link are emailed automatically.</p>
@@ -461,21 +505,21 @@
           <p id="kpiTotalStock" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
           <p id="kpiItemCount" class="text-[11px] font-medium text-indigo-100/90 mt-0.5">0 items</p>
         </div>
-        <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-4 shadow-md shadow-emerald-500/20">
+        <button type="button" data-kpi-modal="plus" class="text-left bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-4 shadow-md shadow-emerald-500/20 hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
           <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Today Plus</p>
           <p id="todayPlus" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
-          <p id="todayDate" class="text-[11px] font-medium text-emerald-100/90 mt-0.5"></p>
-        </div>
-        <div class="bg-gradient-to-br from-rose-500 to-pink-600 text-white rounded-2xl p-4 shadow-md shadow-rose-500/20">
+          <p class="text-[11px] font-medium text-emerald-100/90 mt-0.5"><span id="todayDate"></span> &bull; View &rarr;</p>
+        </button>
+        <button type="button" data-kpi-modal="minus" class="text-left bg-gradient-to-br from-rose-500 to-pink-600 text-white rounded-2xl p-4 shadow-md shadow-rose-500/20 hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
           <p class="text-[11px] font-bold uppercase tracking-wider text-rose-100">Today Minus</p>
           <p id="todayMinus" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
-          <p class="text-[11px] font-medium text-rose-100/90 mt-0.5">Outward today</p>
-        </div>
-        <div class="bg-gradient-to-br from-amber-500 to-orange-500 text-white rounded-2xl p-4 shadow-md shadow-amber-500/20">
+          <p class="text-[11px] font-medium text-rose-100/90 mt-0.5">Outward today &bull; View &rarr;</p>
+        </button>
+        <button type="button" data-kpi-modal="low" class="text-left bg-gradient-to-br from-amber-500 to-orange-500 text-white rounded-2xl p-4 shadow-md shadow-amber-500/20 hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
           <p class="text-[11px] font-bold uppercase tracking-wider text-amber-100">Low Stock</p>
           <p id="kpiLowStock" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
-          <p id="ownLowLabel" class="text-[11px] font-medium text-amber-100/90 mt-0.5">Sizes below 5</p>
-        </div>
+          <p id="ownLowLabel" class="text-[11px] font-medium text-amber-100/90 mt-0.5">Sizes below 5 &bull; View &rarr;</p>
+        </button>
       </div>
 
       <div class="bg-white rounded-2xl p-3 shadow-sm border border-indigo-100 flex flex-wrap items-center gap-2.5 no-print">
@@ -486,6 +530,9 @@
         <button type="button" id="lowStockFilterBtn" class="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-bold rounded-xl border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 transition cursor-pointer">
           <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
           Low Stock
+        </button>
+        <button type="button" id="openTransferModalBtn" class="hidden inline-flex items-center gap-1 px-3.5 py-2.5 text-xs font-extrabold text-white bg-gradient-to-r from-teal-600 to-emerald-600 rounded-xl shadow-sm hover:brightness-105 active:scale-95 transition cursor-pointer">
+          &#8644; Transfer to Seller
         </button>
         <button type="button" id="openAddModalBtn" class="inline-flex items-center gap-1 px-3.5 py-2.5 text-xs font-extrabold text-white brand-gradient rounded-xl shadow-sm hover:brightness-105 active:scale-95 transition cursor-pointer">
           + Add Item
@@ -1017,6 +1064,104 @@
   </div>
 
   <!-- ==================== EDIT ACCOUNT MODAL ==================== -->
+  <!-- WhatsApp Seller Stock Reminders Modal -->
+  <div id="waReminderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-emerald-200 w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-extrabold">WhatsApp Seller Stock Reminders</h3>
+          <p class="text-[11px] text-emerald-100">Tap Send next to any Seller to open a ready-made reminder in WhatsApp.</p>
+        </div>
+        <button type="button" id="closeWaReminderModalBtn" class="px-3 py-1.5 text-xs font-bold bg-white/20 hover:bg-white/30 rounded-lg cursor-pointer">Close</button>
+      </div>
+      <div class="px-5 py-3 bg-emerald-50/70 border-b border-emerald-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex rounded-xl bg-white border border-emerald-200 p-1 text-xs font-bold">
+          <button type="button" id="waFilterAllBtn" class="px-3 py-1 rounded-lg bg-emerald-600 text-white cursor-pointer">All Sellers</button>
+          <button type="button" id="waFilterPendingBtn" class="px-3 py-1 rounded-lg text-emerald-800 cursor-pointer">Not Updated Today</button>
+        </div>
+        <span id="waReminderCountBadge" class="text-xs font-bold text-emerald-900"></span>
+      </div>
+      <div id="waReminderList" class="p-4 overflow-y-auto space-y-2.5 flex-1 bg-slate-50/50"></div>
+    </div>
+  </div>
+
+  <!-- KPI Detail Modal (Today Plus / Today Minus / Low Stock) -->
+  <div id="kpiDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-indigo-200 w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div id="kpiModalHeader" class="px-5 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white flex items-center justify-between gap-3">
+        <div>
+          <h3 id="kpiModalTitle" class="text-base font-extrabold">Details</h3>
+          <p id="kpiModalSub" class="text-[11px] text-white/85"></p>
+        </div>
+        <button type="button" id="closeKpiModalBtn" class="px-3 py-1.5 text-xs font-bold bg-white/20 hover:bg-white/30 rounded-lg cursor-pointer">Close</button>
+      </div>
+      <div id="kpiModalBody" class="p-4 overflow-y-auto space-y-2.5 flex-1 bg-slate-50/60"></div>
+    </div>
+  </div>
+
+  <!-- Help & Support Modal -->
+  <div id="supportContactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-sky-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-sky-600 to-indigo-600 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">Help &amp; Support</h3>
+          <p class="text-[11px] text-sky-100">A.R ENTERPRISES Support Desk</p>
+        </div>
+        <button type="button" id="closeSupportModalBtn" class="px-3 py-1.5 text-xs font-bold bg-white/20 hover:bg-white/30 rounded-lg cursor-pointer">Close</button>
+      </div>
+      <div id="supportModalBody" class="p-5 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Account Created WhatsApp Share Modal -->
+  <div id="accountCreatedModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-emerald-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">Account Created Successfully</h3>
+          <p class="text-[11px] text-emerald-100">Share login details directly on WhatsApp</p>
+        </div>
+        <button type="button" id="closeAccCreatedModalBtn" class="px-3 py-1.5 text-xs font-bold bg-white/20 hover:bg-white/30 rounded-lg cursor-pointer">Close</button>
+      </div>
+      <div id="accCreatedModalBody" class="p-5 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Hub to Seller Stock Transfer Modal -->
+  <div id="transferStockModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-teal-200 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-teal-600 to-emerald-600 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">Transfer Stock to Seller</h3>
+          <p class="text-[11px] text-teal-100">Deducts from Hub stock and adds directly to Seller stock</p>
+        </div>
+        <button type="button" id="closeTransferModalBtn" class="px-3 py-1.5 text-xs font-bold bg-white/20 hover:bg-white/30 rounded-lg cursor-pointer">Close</button>
+      </div>
+      <form id="transferStockForm" class="p-5 space-y-4 overflow-y-auto">
+        <div>
+          <label for="trItemSelect" class="block text-xs font-bold text-indigo-900 mb-1">Select Hub Item</label>
+          <select id="trItemSelect" required class="w-full px-3.5 py-2.5 text-sm font-bold bg-indigo-50/50 border border-indigo-200 rounded-xl"></select>
+        </div>
+        <div>
+          <label for="trSellerSelect" class="block text-xs font-bold text-indigo-900 mb-1">Select Target Seller</label>
+          <select id="trSellerSelect" required class="w-full px-3.5 py-2.5 text-sm font-bold bg-emerald-50/50 border border-emerald-200 rounded-xl"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-indigo-900 mb-1.5">Enter Quantity to Transfer per Size</label>
+          <div id="trSizesGrid" class="grid grid-cols-4 gap-2"></div>
+        </div>
+        <div>
+          <label for="trRemarkInput" class="block text-xs font-bold text-indigo-900 mb-1">Remark (Optional)</label>
+          <input id="trRemarkInput" type="text" placeholder="e.g. Evening dispatch" class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl select-text">
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" id="cancelTransferBtn" class="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">Cancel</button>
+          <button type="submit" id="submitTransferBtn" class="px-5 py-2.5 text-xs font-extrabold text-white bg-gradient-to-r from-teal-600 to-emerald-600 hover:brightness-105 disabled:opacity-60 rounded-xl shadow-sm cursor-pointer">Transfer Stock Now</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="editAccModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
     <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-indigo-100 p-6">
       <div class="flex items-center justify-between mb-4">
@@ -1067,7 +1212,7 @@
         seller: 'slr_',
         hub_staff: 'hst_',
         seller_staff: 'sst_',
-        manager: 'mgr_'
+        
       };
       const SESSION_KEY = 'arEnterprises_session_v10';
       const LOCAL_KEY = 'arEnterprises_v10_db';
@@ -1100,7 +1245,9 @@
       let alertEmail = '';
       let lowStockThreshold = 5;
       let appUrlSetting = '';
-      let triggersActive = { dailyAlert: false, dailyBackup: false };
+      let supportPhoneSetting = '';
+      let supportEmailSetting = '';
+      let triggersActive = { dailyAlert: false, dailyBackup: false, dailyReminder4PM: false, dailyReminder7PM: false };
 
       let activeTabId = 'stock';
       let adminCreateRole = 'hub';
@@ -1224,12 +1371,21 @@
         if (!cleaned) return '';
         const prefix = ROLE_PREFIX[role];
         if (!prefix) return cleaned;
-        const stripped = cleaned.replace(/^(hub_|slr_|hst_|sst_|mgr_)/, '');
+        const stripped = cleaned.replace(/^(hub_|slr_|hst_|sst_)/, '');
         return stripped ? (prefix + stripped).substring(0, 40) : '';
+      }
+
+      function getMasterHubAccount() {
+        return (users || []).find(function (u) { return u.role === 'master_hub'; }) || null;
       }
 
       function getManagedOwnerId() {
         if (!currentUser) return '';
+        if (currentUser.role === 'admin') {
+          const mh = getMasterHubAccount();
+          return mh ? mh.userId : 'mhub';
+        }
+        if (currentUser.role === 'master_hub') return currentUser.userId;
         if (currentUser.role === 'hub_staff') return currentUser.parentHub || '';
         if (currentUser.role === 'seller_staff') return currentUser.parentSeller || '';
         return currentUser.userId;
@@ -1241,8 +1397,8 @@
 
       function canCurrentUserEditStock() {
         if (!currentUser) return false;
-        if (currentUser.role === 'admin' || currentUser.role === 'manager') return false;
-        if (currentUser.role === 'hub' || currentUser.role === 'seller') return true;
+        if (currentUser.role === 'manager') return false;
+        if (currentUser.role === 'admin' || currentUser.role === 'master_hub' || currentUser.role === 'hub' || currentUser.role === 'seller') return true;
         if (currentUser.role === 'hub_staff' || currentUser.role === 'seller_staff') {
           return Boolean(currentUser.canEditStock);
         }
@@ -1251,7 +1407,8 @@
 
       function canCurrentUserAccessRates() {
         if (!currentUser) return false;
-        return currentUser.role === 'admin' || currentUser.role === 'manager' || currentUser.role === 'hub' || currentUser.role === 'seller';
+        if (currentUser.role === 'manager') return Boolean(currentUser.canViewInvest);
+        return currentUser.role === 'admin' || currentUser.role === 'hub' || currentUser.role === 'seller';
       }
 
       function canCurrentUserEditRates() {
@@ -1572,7 +1729,7 @@
         document.getElementById('createHubBtn').textContent = isHub ? '+ Create Hub' : '+ Create Manager';
         document.getElementById('adminCreateHint').textContent = isHub
           ? 'Main Hub manages its own stock, Sellers, and Hub Staff. User ID, Password & Portal Link are emailed automatically.'
-          : 'Manager ID (mgr_) can log in to monitor live stock & Hub/Seller investments (Read-Only). User ID, Password & Portal Link are emailed automatically.';
+          : 'Manager ID can log in to monitor live stock & Hub/Seller investments (Read-Only). User ID, Password & Portal Link are emailed automatically.';
         const p = formatRoleId(document.getElementById('hNewId').value, adminCreateRole);
         document.getElementById('hIdPreview').textContent = p ? 'Final ID: ' + p : '';
       }
@@ -1866,6 +2023,8 @@
           if (data.settings.alertEmail !== undefined) alertEmail = data.settings.alertEmail || '';
           if (data.settings.lowStockThreshold) lowStockThreshold = Math.max(1, Number(data.settings.lowStockThreshold) || 5);
           if (data.settings.appUrl !== undefined) appUrlSetting = data.settings.appUrl || '';
+          if (data.settings.supportPhone !== undefined) supportPhoneSetting = data.settings.supportPhone || '';
+          if (data.settings.supportEmail !== undefined) supportEmailSetting = data.settings.supportEmail || '';
           if (data.settings.triggersActive) triggersActive = data.settings.triggersActive;
         }
 
@@ -1884,15 +2043,26 @@
         if (currentUser.role === 'admin') {
           return [
             { id: 'admin-hubs', label: 'All Hubs', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6' },
+            { id: 'stock', label: 'Master Hub', icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' },
             { id: 'private-rates', label: 'Rate (₹)', icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z' },
             { id: 'history', label: 'History', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' },
             { id: 'admin-manage', label: 'Accounts', icon: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z' }
           ];
         }
         if (currentUser.role === 'manager') {
+          const mgrTabs = [
+            { id: 'admin-hubs', label: 'All Stock', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6' }
+          ];
+          if (currentUser.canViewInvest) {
+            mgrTabs.push({ id: 'private-rates', label: 'Invest (₹)', icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z' });
+          }
+          mgrTabs.push({ id: 'history', label: 'History', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' });
+          return mgrTabs;
+        }
+        if (currentUser.role === 'master_hub') {
           return [
-            { id: 'admin-hubs', label: 'All Stock', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6' },
-            { id: 'private-rates', label: 'Invest (₹)', icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z' },
+            { id: 'stock', label: 'Master Hub', icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' },
+            { id: 'entry', label: 'Entry', icon: 'M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4' },
             { id: 'history', label: 'History', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' }
           ];
         }
@@ -1929,9 +2099,23 @@
         if (!currentUser) return;
         const canEdit = canCurrentUserEditStock();
         if (currentUser.role === 'admin') {
+          const trBtnEl = document.getElementById('openTransferModalBtn');
+          if (trBtnEl) {
+            trBtnEl.classList.remove('hidden');
+            trBtnEl.innerHTML = '&#8644; Transfer to Hub';
+          }
           userBadge.textContent = currentUser.name + ' (Admin)';
           roleBanner.className = 'bg-gradient-to-r from-indigo-900 via-purple-900 to-fuchsia-900 text-indigo-100 text-xs font-bold text-center py-2 px-4 border-b border-purple-700 no-print';
-          roleBanner.textContent = 'Admin Monitor Mode — Master Catalog, Live Stock, Category Rates & Hub Investment';
+          roleBanner.textContent = 'Admin Monitor Mode — Master Hub AR Enterprise, All Hubs, Category Rates & Accounts';
+        } else if (currentUser.role === 'master_hub') {
+          const trBtnEl = document.getElementById('openTransferModalBtn');
+          if (trBtnEl) {
+            trBtnEl.classList.remove('hidden');
+            trBtnEl.innerHTML = '&#8644; Transfer to Hub';
+          }
+          userBadge.textContent = 'Master Hub AR Enterprise';
+          roleBanner.className = 'bg-gradient-to-r from-fuchsia-700 via-purple-700 to-indigo-700 text-white text-xs sm:text-sm font-extrabold text-center py-2.5 px-4 border-b border-purple-400 no-print';
+          roleBanner.textContent = 'Master Hub AR Enterprise — Main Warehouse Stock & Hub Dispatch';
         } else if (currentUser.role === 'manager') {
           userBadge.textContent = currentUser.name + ' (Manager)';
           roleBanner.className = 'bg-gradient-to-r from-cyan-900 via-indigo-900 to-slate-900 text-cyan-100 text-xs font-bold text-center py-2 px-4 border-b border-cyan-700 no-print';
@@ -1940,7 +2124,9 @@
           userBadge.textContent = currentUser.name + ' (Main Hub)';
           roleBanner.className = 'bg-gradient-to-r from-sky-100 via-indigo-100 to-purple-100 text-indigo-900 text-xs font-bold text-center py-2 px-4 border-b border-indigo-200 no-print';
           roleBanner.textContent = 'Main Hub Portal: ' + currentUser.name + ' — Manage Own Stock, Sellers, Staff & Investments';
+          const trBtn = document.getElementById('openTransferModalBtn'); if (trBtn) { trBtn.classList.remove('hidden'); trBtn.innerHTML = '&#8644; Transfer to Seller'; }
         } else if (currentUser.role === 'hub_staff') {
+          const trHideHS = document.getElementById('openTransferModalBtn'); if (trHideHS) trHideHS.classList.add('hidden');
           userBadge.textContent = currentUser.name + ' (Hub Staff)';
           roleBanner.className = canEdit
             ? 'bg-gradient-to-r from-emerald-100 via-teal-100 to-cyan-100 text-emerald-900 text-xs font-bold text-center py-2 px-4 border-b border-emerald-200 no-print'
@@ -1949,10 +2135,12 @@
             ? 'Hub Staff (Edit ON) — Managing Hub @' + currentUser.parentHub + ' Stock Only'
             : '🔒 Hub Staff (View-Only Mode) — Stock Edit Permission is OFF by Main Hub @' + currentUser.parentHub;
         } else if (currentUser.role === 'seller') {
+          const trHideS = document.getElementById('openTransferModalBtn'); if (trHideS) trHideS.classList.add('hidden');
           userBadge.textContent = currentUser.name + ' (Seller)';
           roleBanner.className = 'bg-gradient-to-r from-emerald-100 via-teal-100 to-cyan-100 text-emerald-900 text-xs font-bold text-center py-2 px-4 border-b border-emerald-200 no-print';
           roleBanner.textContent = 'Main Seller Portal: ' + currentUser.name + ' — Manage Own Stock & Seller Staff';
         } else {
+          const trHideSS = document.getElementById('openTransferModalBtn'); if (trHideSS) trHideSS.classList.add('hidden');
           userBadge.textContent = currentUser.name + ' (Seller Staff)';
           roleBanner.className = canEdit
             ? 'bg-gradient-to-r from-emerald-100 via-teal-100 to-cyan-100 text-emerald-900 text-xs font-bold text-center py-2 px-4 border-b border-emerald-200 no-print'
@@ -2593,6 +2781,7 @@
         listEl.innerHTML = filtered.map(function (u) {
           let badge = '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-slate-100 text-slate-700">' + esc(u.role.toUpperCase()) + '</span>';
           if (u.role === 'admin') badge = '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full brand-gradient text-white">ADMIN</span>';
+          else if (u.role === 'master_hub') badge = '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-fuchsia-100 text-fuchsia-800">MASTER HUB</span>';
           else if (u.role === 'manager') badge = '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-cyan-100 text-cyan-800">MANAGER</span>';
           else if (u.role === 'hub') badge = '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-sky-100 text-sky-800">MAIN HUB</span>';
           else if (u.role === 'hub_staff') badge = '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-purple-100 text-purple-800">HUB STAFF &bull; @' + esc(u.parentHub) + ' (' + (u.canEditStock ? 'Edit ON' : 'View Only') + ')</span>';
@@ -2645,6 +2834,7 @@
                 '<div class="flex items-center gap-2 flex-wrap">' +
                   '<span class="font-extrabold text-sm text-slate-900">' + esc(u.name) + '</span>' +
                   '<span class="text-xs font-bold text-indigo-600">@' + esc(u.userId) + '</span>' + badge +
+                  (u.isBlocked ? '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-rose-600 text-white">BLOCKED</span>' : '') +
                 '</div>' +
                 '<div class="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5">' +
                   (u.mobile ? '<span class="font-bold text-slate-700">📞 ' + esc(u.mobile) + '</span>' : '') +
@@ -2654,6 +2844,12 @@
               '</div>' +
               '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
                 hubExpandBtn +
+                (u.role === 'manager'
+                  ? '<button type="button" data-toggle-mgr-invest="' + esc(u.userId) + '" data-next-invest="' + (u.canViewInvest ? '0' : '1') + '" class="px-2.5 py-1.5 text-xs font-bold rounded-lg cursor-pointer ' + (u.canViewInvest ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-slate-200 text-slate-700 hover:bg-slate-300') + '">' + (u.canViewInvest ? 'Invest (₹): ON' : 'Invest (₹): OFF') + '</button>'
+                  : '') +
+                (u.role !== 'admin'
+                  ? '<button type="button" data-toggle-block="' + esc(u.userId) + '" data-next-block="' + (u.isBlocked ? '0' : '1') + '" class="px-2.5 py-1.5 text-xs font-bold rounded-lg cursor-pointer ' + (u.isBlocked ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-amber-100 text-amber-900 hover:bg-amber-200') + '">' + (u.isBlocked ? 'Unblock' : 'Block') + '</button>'
+                  : '') +
                 '<button type="button" data-edit-acc="' + esc(u.userId) + '" class="px-3 py-1.5 text-xs font-bold text-indigo-700 bg-indigo-100 hover:bg-indigo-200 rounded-lg cursor-pointer">Edit</button>' +
                 (u.role !== 'admin' ? '<button type="button" data-del-acc="' + esc(u.userId) + '" class="px-3 py-1.5 text-xs font-bold text-rose-700 bg-rose-100 hover:bg-rose-200 rounded-lg cursor-pointer">Delete</button>' : '') +
               '</div>' +
@@ -2670,6 +2866,8 @@
           document.getElementById('alertEmailInput').value = alertEmail || '';
           document.getElementById('alertThresholdInput').value = lowStockThreshold;
           document.getElementById('appUrlInput').value = appUrlSetting || '';
+          const spEl = document.getElementById('supportPhoneInput'); if (spEl) spEl.value = supportPhoneSetting || '';
+          const seEl = document.getElementById('supportEmailInput'); if (seEl) seEl.value = supportEmailSetting || '';
           const trigEl = document.getElementById('triggerStatusBadge');
           if (isGasMode) {
             trigEl.textContent = (triggersActive.dailyAlert && triggersActive.dailyBackup)
@@ -2677,6 +2875,16 @@
               : '⚠️ Auto Alert/Backup Not Enabled Yet';
           } else {
             trigEl.textContent = 'Demo Mode';
+          }
+          const remBadge = document.getElementById('reminderTriggerBadge');
+          if (remBadge) {
+            if (isGasMode) {
+              remBadge.textContent = (triggersActive.dailyReminder4PM && triggersActive.dailyReminder7PM)
+                ? '✅ 4:00 PM & 7:00 PM Daily Reminders Active'
+                : '⚠️ 4 PM & 7 PM Reminders Not Enabled Yet';
+            } else {
+              remBadge.textContent = 'Demo Mode';
+            }
           }
           renderAdminCatalogManager();
           renderAdminAccountsDirectory();
@@ -2847,6 +3055,7 @@
         document.getElementById('ownLowLabel').textContent = 'Sizes below ' + lowStockThreshold;
         document.getElementById('stockTableHeading').textContent =
           currentUser.role === 'hub_staff' ? 'Hub Stock (@' + currentUser.parentHub + ')' :
+          (currentUser.role === 'master_hub' || currentUser.role === 'admin') ? 'Master Hub AR Enterprise' :
           currentUser.role === 'seller_staff' ? 'Seller Stock (@' + currentUser.parentSeller + ')' :
           'My Current Inventory';
 
@@ -3583,6 +3792,356 @@
       document.getElementById('closeInstallBtn').addEventListener('click', closeInstall);
       document.getElementById('okInstallBtn').addEventListener('click', closeInstall);
 
+      /* ---------- Clickable KPI Modals (Today Plus / Today Minus / Low Stock) ---------- */
+      function getOwnerNameLabel(uid) {
+        const key = String(uid || '').toLowerCase();
+        const found = (users || []).find(function (u) { return String(u.userId || '').toLowerCase() === key; });
+        return found ? (found.name + ' (@' + found.userId + ')') : ('@' + uid);
+      }
+
+      function openKpiDetailModal(kind) {
+        const modal = document.getElementById('kpiDetailModal');
+        const header = document.getElementById('kpiModalHeader');
+        const title = document.getElementById('kpiModalTitle');
+        const sub = document.getElementById('kpiModalSub');
+        const body = document.getElementById('kpiModalBody');
+        if (!modal || !body) return;
+
+        const now = new Date();
+        const todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        const isGlobal = isGlobalMonitorRole();
+        const managedId = currentUser ? (currentUser.role === 'hub_staff' ? currentUser.parentHub : (currentUser.role === 'seller_staff' ? currentUser.parentSeller : currentUser.userId)) : '';
+
+        if (kind === 'plus' || kind === 'minus') {
+          const isPlus = (kind === 'plus');
+          header.className = isPlus
+            ? 'px-5 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between gap-3'
+            : 'px-5 py-4 bg-gradient-to-r from-rose-600 to-pink-600 text-white flex items-center justify-between gap-3';
+          title.textContent = isPlus ? 'Today Plus (Inward Details)' : 'Today Minus (Outward / Sales Details)';
+
+          const rows = (history || []).filter(function (h) {
+            if (!h || !h.timestamp) return false;
+            const d = new Date(h.timestamp);
+            if (isNaN(d.getTime())) return false;
+            const dKey = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            if (dKey !== todayStr) return false;
+            if (!isGlobal && String(h.ownerId || '').toLowerCase() !== String(managedId || '').toLowerCase()) return false;
+            const delta = Number(h.totalDelta) || 0;
+            return isPlus ? (delta > 0) : (delta < 0);
+          });
+
+          const sumQty = rows.reduce(function (acc, h) { return acc + Math.abs(Number(h.totalDelta) || 0); }, 0);
+          sub.textContent = rows.length + ' entries today • Total ' + (isPlus ? '+' : '-') + sumQty + ' pcs';
+
+          if (rows.length === 0) {
+            body.innerHTML = '<div class="text-center py-10 text-sm font-bold text-slate-400">No ' + (isPlus ? 'Plus' : 'Minus') + ' entries recorded today yet.</div>';
+          } else {
+            body.innerHTML = rows.map(function (h) {
+              const d = new Date(h.timestamp);
+              const timeStr = isNaN(d.getTime()) ? '' : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+              const ch = h.changes || {};
+              const sizeBadges = Object.keys(ch).filter(function (sz) { return Number(ch[sz]) !== 0; }).map(function (sz) {
+                const v = Number(ch[sz]);
+                return '<span class="px-2 py-0.5 text-[11px] font-bold rounded-lg ' + (v > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800') + '">Sz ' + esc(sz) + ': ' + (v > 0 ? '+' : '') + v + '</span>';
+              }).join(' ');
+              const delta = Number(h.totalDelta) || 0;
+              return '<div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs space-y-1.5">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<div class="font-extrabold text-sm text-indigo-950">' + esc(h.category || 'BLOUSE') + ' • ' + esc(h.itemName || '') + '</div>' +
+                  '<span class="px-2.5 py-0.5 text-xs font-extrabold rounded-full ' + (isPlus ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800') + '">' + (delta > 0 ? '+' : '') + delta + ' pcs</span>' +
+                '</div>' +
+                '<div class="text-xs text-slate-600 flex flex-wrap gap-x-3 gap-y-0.5">' +
+                  '<span>Account: <b>' + esc(getOwnerNameLabel(h.ownerId)) + '</b></span>' +
+                  '<span>Updated By: <b>' + esc(h.updatedBy || h.ownerId) + '</b></span>' +
+                  (timeStr ? '<span>Time: <b>' + esc(timeStr) + '</b></span>' : '') +
+                '</div>' +
+                (sizeBadges ? '<div class="flex flex-wrap gap-1.5 pt-0.5">' + sizeBadges + '</div>' : '') +
+                (h.remark ? '<div class="text-[11px] text-slate-500 italic">Remark: ' + esc(h.remark) + '</div>' : '') +
+              '</div>';
+            }).join('');
+          }
+        } else {
+          header.className = 'px-5 py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white flex items-center justify-between gap-3';
+          title.textContent = 'Low Stock Alert Details (Sizes below ' + lowStockThreshold + ')';
+
+          const scopeDesigns = isGlobal
+            ? (designs || [])
+            : (designs || []).filter(function (d) { return String(d.ownerId || '').toLowerCase() === String(managedId || '').toLowerCase(); });
+
+          const lowRows = [];
+          scopeDesigns.forEach(function (d) {
+            const szObj = d.sizes || {};
+            const lowSizes = [];
+            SIZES.forEach(function (sz) {
+              const qty = Number(szObj[sz]) || 0;
+              if (qty < lowStockThreshold) lowSizes.push({ sz: sz, qty: qty });
+            });
+            if (lowSizes.length > 0) lowRows.push({ item: d, lowSizes: lowSizes });
+          });
+
+          sub.textContent = lowRows.length + ' items have sizes below ' + lowStockThreshold + ' pcs';
+
+          if (lowRows.length === 0) {
+            body.innerHTML = '<div class="text-center py-10 text-sm font-bold text-emerald-600">All sizes are healthy (no low stock items)!</div>';
+          } else {
+            body.innerHTML = lowRows.map(function (entry) {
+              const d = entry.item;
+              const lowBadges = entry.lowSizes.map(function (ls) {
+                return '<span class="px-2 py-0.5 text-[11px] font-extrabold rounded-lg ' + (ls.qty === 0 ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900') + '">Sz ' + esc(ls.sz) + ': ' + ls.qty + '</span>';
+              }).join(' ');
+              return '<div class="bg-white border border-amber-200 rounded-xl p-3.5 shadow-xs space-y-1.5">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<div class="font-extrabold text-sm text-indigo-950">' + esc(d.category || 'BLOUSE') + (d.code ? (' • Code: ' + esc(d.code)) : '') + (d.color ? (' • ' + esc(d.color)) : '') + '</div>' +
+                  '<span class="text-[11px] font-bold text-slate-500">Total: ' + designTotal(d) + ' pcs</span>' +
+                '</div>' +
+                '<div class="text-xs text-slate-600">Owner: <b>' + esc(getOwnerNameLabel(d.ownerId)) + '</b></div>' +
+                '<div class="flex flex-wrap gap-1.5 pt-0.5">' + lowBadges + '</div>' +
+              '</div>';
+            }).join('');
+          }
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      document.querySelectorAll('[data-kpi-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openKpiDetailModal(btn.getAttribute('data-kpi-modal'));
+        });
+      });
+      document.getElementById('closeKpiModalBtn').addEventListener('click', function () {
+        const m = document.getElementById('kpiDetailModal'); m.classList.add('hidden'); m.classList.remove('flex');
+      });
+      document.getElementById('kpiDetailModal').addEventListener('click', function (e) {
+        if (e.target === this) { this.classList.add('hidden'); this.classList.remove('flex'); }
+      });
+
+      /* ---------- Help & Support Contact Modal + Admin Save ---------- */
+      function openSupportContactModal() {
+        const modal = document.getElementById('supportContactModal');
+        const body = document.getElementById('supportModalBody');
+        const phone = (supportPhoneSetting || '').trim();
+        const email = (supportEmailSetting || '').trim();
+        const digits = phone.replace(/\D/g, '');
+        const waPhone = digits.length === 10 ? ('91' + digits) : (digits.length >= 11 ? digits : '');
+        const waMsg = 'Hello A.R ENTERPRISES Support, I need help with my account (@' + (currentUser ? currentUser.userId : '') + ').';
+
+        if (!phone && !email) {
+          body.innerHTML = '<div class="text-center py-6 text-sm text-slate-500 font-semibold">Support contact details have not been set by Admin yet.</div>';
+        } else {
+          body.innerHTML =
+            (phone
+              ? '<div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2.5">' +
+                  '<div><p class="text-[11px] font-bold uppercase text-emerald-700">Support Mobile / WhatsApp</p><p class="text-base font-extrabold text-slate-900 select-text">' + esc(phone) + '</p></div>' +
+                  '<div class="flex flex-wrap gap-2">' +
+                    (waPhone ? '<a href="https://wa.me/' + waPhone + '?text=' + encodeURIComponent(waMsg) + '" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3.5 py-2 text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm">Chat on WhatsApp</a>' : '') +
+                    '<a href="tel:' + esc(phone) + '" class="flex-1 text-center px-3.5 py-2 text-xs font-extrabold text-indigo-900 bg-white border border-emerald-300 hover:bg-emerald-100 rounded-xl">Call Now</a>' +
+                  '</div>' +
+                '</div>'
+              : '') +
+            (email
+              ? '<div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 space-y-2.5">' +
+                  '<div><p class="text-[11px] font-bold uppercase text-sky-700">Support Gmail ID</p><p class="text-sm font-extrabold text-slate-900 break-all select-text">' + esc(email) + '</p></div>' +
+                  '<a href="mailto:' + esc(email) + '?subject=' + encodeURIComponent('Support Request - A.R ENTERPRISES') + '" class="block text-center px-3.5 py-2 text-xs font-extrabold text-white bg-sky-600 hover:bg-sky-700 rounded-xl shadow-sm">Send Email</a>' +
+                '</div>'
+              : '');
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      document.getElementById('supportHelpBtn').addEventListener('click', openSupportContactModal);
+      document.getElementById('closeSupportModalBtn').addEventListener('click', function () {
+        const m = document.getElementById('supportContactModal'); m.classList.add('hidden'); m.classList.remove('flex');
+      });
+      document.getElementById('supportContactModal').addEventListener('click', function (e) {
+        if (e.target === this) { this.classList.add('hidden'); this.classList.remove('flex'); }
+      });
+
+      document.getElementById('supportSettingsForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const sp = document.getElementById('supportPhoneInput').value.trim();
+        const se = document.getElementById('supportEmailInput').value.trim();
+        await withBtnLock(document.getElementById('saveSupportBtn'), 'Saving...', async function () {
+          if (isGasMode) {
+            try {
+              const res = await runGas('saveSupportSettings', sessionAuth.userId, sessionAuth.password, sp, se);
+              if (res && res.success) { applyServerPayload(res, false); showToast('Support contact saved!', false); }
+            } catch (err) { showToast(err.message || 'Failed to save support contact', true); }
+            return;
+          }
+          supportPhoneSetting = sp; supportEmailSetting = se;
+          showToast('Support contact saved (demo)', false);
+        });
+      });
+
+      /* ---------- Account Created WhatsApp Share Modal ---------- */
+      function showAccountCreatedModal(info) {
+        const modal = document.getElementById('accountCreatedModal');
+        const body = document.getElementById('accCreatedModalBody');
+        const portalLink = (appUrlSetting && appUrlSetting.trim()) ? appUrlSetting.trim() : window.location.href;
+        const digits = String(info.mobile || '').replace(/\D/g, '');
+        const waPhone = digits.length === 10 ? ('91' + digits) : (digits.length >= 11 ? digits : '');
+        const shareText = 'Hello ' + info.name + ',\n\nYour A.R ENTERPRISES Stock Manager account is ready!\n\nUser ID: ' + info.userId + '\nPassword: ' + info.password + '\nPortal Link: ' + portalLink + '\n\nPlease log in and update your stock regularly.';
+        const waUrl = waPhone
+          ? ('https://wa.me/' + waPhone + '?text=' + encodeURIComponent(shareText))
+          : ('https://wa.me/?text=' + encodeURIComponent(shareText));
+
+        body.innerHTML =
+          '<div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-1 text-xs">' +
+            '<div>Name: <b>' + esc(info.name) + '</b></div>' +
+            '<div>User ID: <b class="text-indigo-700 select-text">' + esc(info.userId) + '</b></div>' +
+            '<div>Password: <b class="text-purple-700 font-mono select-text">' + esc(info.password) + '</b></div>' +
+            (info.mobile ? '<div>Mobile: <b>' + esc(info.mobile) + '</b></div>' : '') +
+          '</div>' +
+          '<div class="flex flex-wrap gap-2">' +
+            '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-2.5 text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm">Send on WhatsApp</a>' +
+            '<button type="button" id="copyCreatedCredsBtn" class="px-4 py-2.5 text-xs font-bold text-indigo-900 bg-indigo-100 hover:bg-indigo-200 rounded-xl cursor-pointer">Copy Text</button>' +
+          '</div>';
+
+        document.getElementById('copyCreatedCredsBtn').addEventListener('click', function () {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(shareText).then(function () { showToast('Copied to clipboard!', false); });
+          }
+        });
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      document.getElementById('closeAccCreatedModalBtn').addEventListener('click', function () {
+        const m = document.getElementById('accountCreatedModal'); m.classList.add('hidden'); m.classList.remove('flex');
+      });
+      document.getElementById('accountCreatedModal').addEventListener('click', function (e) {
+        if (e.target === this) { this.classList.add('hidden'); this.classList.remove('flex'); }
+      });
+
+      /* ---------- Manager Invest Toggle & Account Block/Unblock Delegation ---------- */
+      document.getElementById('adminAccountsList').addEventListener('click', async function (e) {
+        const invBtn = e.target.closest('[data-toggle-mgr-invest]');
+        if (invBtn) {
+          const uid = invBtn.getAttribute('data-toggle-mgr-invest');
+          const nextVal = invBtn.getAttribute('data-next-invest') === '1';
+          await withBtnLock(invBtn, 'Saving...', async function () {
+            if (isGasMode) {
+              try {
+                const res = await runGas('toggleManagerInvestAccess', sessionAuth.userId, sessionAuth.password, uid, nextVal);
+                if (res && res.success) { applyServerPayload(res, false); showToast('Manager investment access ' + (nextVal ? 'enabled' : 'disabled'), false); }
+              } catch (err) { showToast(err.message || 'Failed to update', true); }
+            }
+          });
+          return;
+        }
+        const blkBtn = e.target.closest('[data-toggle-block]');
+        if (blkBtn) {
+          const uid = blkBtn.getAttribute('data-toggle-block');
+          const nextVal = blkBtn.getAttribute('data-next-block') === '1';
+          await withBtnLock(blkBtn, 'Saving...', async function () {
+            if (isGasMode) {
+              try {
+                const res = await runGas('toggleAccountBlock', sessionAuth.userId, sessionAuth.password, uid, nextVal);
+                if (res && res.success) { applyServerPayload(res, false); showToast('Account @' + uid + (nextVal ? ' blocked' : ' unblocked'), false); }
+              } catch (err) { showToast(err.message || 'Failed to update', true); }
+            }
+          });
+        }
+      });
+
+      /* ---------- Hub to Seller 1-Click Stock Transfer ---------- */
+      function renderTransferSizeInputs() {
+        const itemId = document.getElementById('trItemSelect').value;
+        const grid = document.getElementById('trSizesGrid');
+        const item = (designs || []).find(function (d) { return d.id === itemId; });
+        if (!item) { grid.innerHTML = ''; return; }
+        const szObj = item.sizes || {};
+        grid.innerHTML = SIZES.map(function (sz) {
+          const avail = Number(szObj[sz]) || 0;
+          return '<div class="p-2 rounded-xl bg-slate-50 border border-slate-200 text-center">' +
+            '<div class="text-[11px] font-extrabold text-indigo-900">Sz ' + sz + '</div>' +
+            '<div class="text-[10px] font-bold text-slate-500 mb-1">Avail: ' + avail + '</div>' +
+            '<input type="number" min="0" max="' + avail + '" value="0" data-tr-sz="' + sz + '" ' + (avail <= 0 ? 'disabled' : '') + ' class="w-full px-2 py-1 text-xs font-extrabold text-center bg-white border border-indigo-200 rounded-lg disabled:opacity-40 select-text">' +
+          '</div>';
+        }).join('');
+      }
+
+      document.getElementById('openTransferModalBtn').addEventListener('click', function () {
+        if (!currentUser || (currentUser.role !== 'hub' && currentUser.role !== 'master_hub' && currentUser.role !== 'admin')) return;
+        const isMasterMode = (currentUser.role === 'master_hub' || currentUser.role === 'admin');
+        const ownerIdLower = getManagedOwnerId().toLowerCase();
+        const myItems = (designs || []).filter(function (d) { return String(d.ownerId || '').toLowerCase() === ownerIdLower && designTotal(d) > 0; });
+        const targets = isMasterMode
+          ? (users || []).filter(function (u) { return u.role === 'hub' && !u.isBlocked; })
+          : (users || []).filter(function (u) { return u.role === 'seller' && !u.isBlocked; });
+
+        if (myItems.length === 0) { showToast('No stock available to transfer.', true); return; }
+        if (targets.length === 0) { showToast(isMasterMode ? 'No active Main Hubs found.' : 'No active Sellers found under your Hub.', true); return; }
+
+        const modalEl = document.getElementById('transferStockModal');
+        modalEl.querySelector('h3').textContent = isMasterMode ? 'Master Hub AR Enterprise — Transfer to Hub' : 'Transfer Stock to Seller';
+        modalEl.querySelector('p').textContent = isMasterMode
+          ? 'Deducts from Master Hub stock and adds directly to the selected Main Hub'
+          : 'Deducts from Hub stock and adds directly to Seller stock';
+        modalEl.querySelector('label[for="trItemSelect"]').textContent = isMasterMode ? 'Select Master Hub Item' : 'Select Hub Item';
+        modalEl.querySelector('label[for="trSellerSelect"]').textContent = isMasterMode ? 'Select Target Main Hub' : 'Select Target Seller';
+
+        const itemSel = document.getElementById('trItemSelect');
+        itemSel.innerHTML = myItems.map(function (d) {
+          return '<option value="' + esc(d.id) + '">' + esc(d.category) + (d.code ? (' - ' + esc(d.code)) : '') + (d.color ? (' (' + esc(d.color) + ')') : '') + ' [' + designTotal(d) + ' pcs]</option>';
+        }).join('');
+
+        const selSel = document.getElementById('trSellerSelect');
+        selSel.innerHTML = targets.map(function (t) {
+          return '<option value="' + esc(t.userId) + '">' + esc(t.name) + ' (@' + esc(t.userId) + ')</option>';
+        }).join('');
+
+        document.getElementById('trRemarkInput').value = '';
+        renderTransferSizeInputs();
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
+      });
+
+      document.getElementById('trItemSelect').addEventListener('change', renderTransferSizeInputs);
+      document.getElementById('closeTransferModalBtn').addEventListener('click', function () {
+        const m = document.getElementById('transferStockModal'); m.classList.add('hidden'); m.classList.remove('flex');
+      });
+      document.getElementById('cancelTransferBtn').addEventListener('click', function () {
+        const m = document.getElementById('transferStockModal'); m.classList.add('hidden'); m.classList.remove('flex');
+      });
+
+      document.getElementById('transferStockForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const itemId = document.getElementById('trItemSelect').value;
+        const targetSellerId = document.getElementById('trSellerSelect').value;
+        const remark = document.getElementById('trRemarkInput').value.trim();
+        const changes = {};
+        let total = 0;
+        document.querySelectorAll('[data-tr-sz]').forEach(function (inp) {
+          const v = Math.max(0, parseInt(inp.value, 10) || 0);
+          if (v > 0) { changes[inp.getAttribute('data-tr-sz')] = v; total += v; }
+        });
+        if (total <= 0) { showToast('Enter at least 1 piece to transfer.', true); return; }
+
+        const isMasterMode = (currentUser.role === 'master_hub' || currentUser.role === 'admin');
+        await withBtnLock(document.getElementById('submitTransferBtn'), 'Transferring...', async function () {
+          if (isGasMode) {
+            try {
+              const res = isMasterMode
+                ? await runGas('transferStockToHub', sessionAuth.userId, sessionAuth.password, {
+                    itemId: itemId, targetHubId: targetSellerId, changes: changes, remark: remark
+                  })
+                : await runGas('transferStockToSeller', sessionAuth.userId, sessionAuth.password, {
+                    itemId: itemId, targetSellerId: targetSellerId, changes: changes, remark: remark
+                  });
+              if (res && res.success) {
+                applyServerPayload(res, false);
+                const m = document.getElementById('transferStockModal'); m.classList.add('hidden'); m.classList.remove('flex');
+                showToast('Transferred ' + total + ' pcs to ' + (isMasterMode ? 'Main Hub' : 'Seller') + ' successfully!', false);
+              }
+            } catch (err) { showToast(err.message || 'Transfer failed', true); }
+          }
+        });
+      });
+
       /* ---------- Admin Settings, Alerts & Backup ---------- */
       document.getElementById('alertEmailForm').addEventListener('submit', async function (e) {
         e.preventDefault();
@@ -3632,6 +4191,164 @@
           }
           showToast('Demo: Daily Alert (8:00 AM) & Auto-Backup (2:00 AM) enabled', false);
         });
+      });
+
+      /* ---------- Daily Seller Stock Reminders (4 PM & 7 PM Email + WhatsApp) ---------- */
+      let waReminderFilter = 'all';
+      const waSentSet = new Set();
+
+      function getSellerTodayUpdateMap() {
+        const map = {};
+        const now = new Date();
+        const todayKey = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        (history || []).forEach(function (h) {
+          if (!h || !h.ownerId || !h.timestamp) return;
+          const d = new Date(h.timestamp);
+          if (isNaN(d.getTime())) return;
+          const dKey = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          if (dKey === todayKey) {
+            const key = String(h.ownerId).toLowerCase();
+            if (!map[key]) {
+              map[key] = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+          }
+        });
+        return map;
+      }
+
+      function renderWaReminderList() {
+        const listEl = document.getElementById('waReminderList');
+        const countEl = document.getElementById('waReminderCountBadge');
+        if (!listEl) return;
+
+        const hubNameById = {};
+        (users || []).forEach(function (u) {
+          if (u.role === 'hub') hubNameById[String(u.userId).toLowerCase()] = u.name;
+        });
+
+        const updatedTodayMap = getSellerTodayUpdateMap();
+        const allSellers = (users || []).filter(function (u) { return u.role === 'seller'; });
+        const filtered = waReminderFilter === 'pending'
+          ? allSellers.filter(function (s) { return !updatedTodayMap[String(s.userId).toLowerCase()]; })
+          : allSellers;
+
+        if (countEl) {
+          const pendingCount = allSellers.filter(function (s) { return !updatedTodayMap[String(s.userId).toLowerCase()]; }).length;
+          countEl.textContent = 'Showing ' + filtered.length + ' of ' + allSellers.length + ' Sellers (' + pendingCount + ' pending today)';
+        }
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="text-center py-8 text-sm font-bold text-slate-400">No Sellers to show in this filter.</div>';
+          return;
+        }
+
+        const portalLink = (appUrlSetting && appUrlSetting.trim()) ? appUrlSetting.trim() : window.location.href;
+
+        listEl.innerHTML = filtered.map(function (s) {
+          const sKey = String(s.userId).toLowerCase();
+          const lastTime = updatedTodayMap[sKey] || '';
+          const hubLabel = hubNameById[String(s.parentHub || '').toLowerCase()] || s.parentHub || 'Hub';
+          const digits = String(s.mobile || '').replace(/\D/g, '');
+          const waPhone = digits.length === 10 ? ('91' + digits) : (digits.length >= 11 ? digits : '');
+          const msg = 'Hello ' + s.name + ',\n\nFriendly reminder from A.R ENTERPRISES: Please update your latest stock and today\'s sales on the portal now.\n\nPortal Link: ' + portalLink + '\n\nThank you!';
+          const waUrl = waPhone ? ('https://wa.me/' + waPhone + '?text=' + encodeURIComponent(msg)) : '';
+          const isSent = waSentSet.has(sKey);
+
+          return '<div class="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs">' +
+            '<div class="min-w-0">' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                '<span class="font-extrabold text-sm text-indigo-950">' + esc(s.name) + '</span>' +
+                '<span class="text-[11px] font-bold text-slate-400">@' + esc(s.userId) + '</span>' +
+                (lastTime
+                  ? '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-800">Updated ' + esc(lastTime) + '</span>'
+                  : '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800">Not Updated Today</span>') +
+              '</div>' +
+              '<div class="text-xs text-slate-500 mt-0.5">Hub: <b>' + esc(hubLabel) + '</b> • Mobile: <b>' + esc(s.mobile || 'Not set') + '</b></div>' +
+            '</div>' +
+            (waUrl
+              ? '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" data-wa-seller="' + esc(sKey) + '" class="wa-send-btn px-3.5 py-2 text-xs font-bold rounded-xl shadow-sm ' + (isSent ? 'bg-slate-200 text-slate-700' : 'bg-emerald-600 hover:bg-emerald-700 text-white') + '">' + (isSent ? 'Sent ✓' : 'Send WhatsApp') + '</a>'
+              : '<span class="px-3 py-1.5 text-[11px] font-bold text-rose-600 bg-rose-50 rounded-xl">No Mobile</span>') +
+          '</div>';
+        }).join('');
+
+        listEl.querySelectorAll('.wa-send-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const k = btn.getAttribute('data-wa-seller');
+            if (k) {
+              waSentSet.add(k);
+              btn.textContent = 'Sent ✓';
+              btn.className = 'wa-send-btn px-3.5 py-2 text-xs font-bold rounded-xl shadow-sm bg-slate-200 text-slate-700';
+            }
+          });
+        });
+      }
+
+      document.getElementById('enableSellerRemindersBtn').addEventListener('click', async function () {
+        await withBtnLock(document.getElementById('enableSellerRemindersBtn'), 'Enabling...', async function () {
+          if (isGasMode) {
+            try {
+              const res = await runGas('setupSellerReminderTriggersFromUI', sessionAuth.userId, sessionAuth.password);
+              if (res && res.triggersActive) triggersActive = res.triggersActive;
+              renderAccounts();
+              showToast((res && res.message) || '4 PM & 7 PM Reminders Enabled', false);
+            } catch (err) { showToast(err.message || 'Failed to enable reminders', true); }
+            return;
+          }
+          triggersActive.dailyReminder4PM = true;
+          triggersActive.dailyReminder7PM = true;
+          renderAccounts();
+          showToast('4 PM & 7 PM reminders enabled (demo)', false);
+        });
+      });
+
+      document.getElementById('sendSellerReminderNowBtn').addEventListener('click', async function () {
+        await withBtnLock(document.getElementById('sendSellerReminderNowBtn'), 'Sending...', async function () {
+          if (isGasMode) {
+            try {
+              const res = await runGas('sendSellerReminderNow', sessionAuth.userId, sessionAuth.password);
+              showToast((res && res.message) || 'Reminder emails sent', false);
+            } catch (err) { showToast(err.message || 'Failed to send reminders', true); }
+            return;
+          }
+          showToast('Reminder emails sent (demo)', false);
+        });
+      });
+
+      document.getElementById('openWaRemindersBtn').addEventListener('click', function () {
+        waReminderFilter = 'all';
+        document.getElementById('waFilterAllBtn').className = 'px-3 py-1 rounded-lg bg-emerald-600 text-white cursor-pointer';
+        document.getElementById('waFilterPendingBtn').className = 'px-3 py-1 rounded-lg text-emerald-800 cursor-pointer';
+        renderWaReminderList();
+        const modal = document.getElementById('waReminderModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      document.getElementById('closeWaReminderModalBtn').addEventListener('click', function () {
+        const modal = document.getElementById('waReminderModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      document.getElementById('waReminderModal').addEventListener('click', function (e) {
+        if (e.target === this) {
+          this.classList.add('hidden');
+          this.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('waFilterAllBtn').addEventListener('click', function () {
+        waReminderFilter = 'all';
+        this.className = 'px-3 py-1 rounded-lg bg-emerald-600 text-white cursor-pointer';
+        document.getElementById('waFilterPendingBtn').className = 'px-3 py-1 rounded-lg text-emerald-800 cursor-pointer';
+        renderWaReminderList();
+      });
+
+      document.getElementById('waFilterPendingBtn').addEventListener('click', function () {
+        waReminderFilter = 'pending';
+        this.className = 'px-3 py-1 rounded-lg bg-emerald-600 text-white cursor-pointer';
+        document.getElementById('waFilterAllBtn').className = 'px-3 py-1 rounded-lg text-emerald-800 cursor-pointer';
+        renderWaReminderList();
       });
 
       document.getElementById('runBackupNowBtn').addEventListener('click', async function () {
@@ -3716,6 +4433,14 @@
                 if (previewEl) previewEl.textContent = '';
                 const mailMsg = email ? (res.emailSent ? ' & login link emailed!' : ' (email failed)') : '';
                 showToast('Account @' + (res.createdUserId || formattedId) + ' created' + mailMsg, false);
+                showAccountCreatedModal({
+                  userId: res.createdUserId || formattedId,
+                  name: name,
+                  password: password,
+                  mobile: mobile,
+                  email: email,
+                  role: role
+                });
               }
             } catch (err) { showToast(err.message || 'Failed to create', true); }
             return;
