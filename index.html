@@ -1379,6 +1379,12 @@
         return (users || []).find(function (u) { return u.role === 'master_hub'; }) || null;
       }
 
+      function isMasterHubOwner(ownerId) {
+        const mh = getMasterHubAccount();
+        const mhId = mh ? String(mh.userId || '').toLowerCase() : 'mhub';
+        return String(ownerId || '').trim().toLowerCase() === mhId;
+      }
+
       function getManagedOwnerId() {
         if (!currentUser) return '';
         if (currentUser.role === 'admin') {
@@ -2209,7 +2215,7 @@
       /* ---------- Category & Investment Aggregations ---------- */
       function getRateVaultItems() {
         if (!currentUser) return [];
-        if (currentUser.role === 'admin' || currentUser.role === 'manager') return designs.slice();
+        if (currentUser.role === 'admin' || currentUser.role === 'manager') return designs.filter(function (d) { return !isMasterHubOwner(d.ownerId); });
         if (currentUser.role === 'hub') return designs.slice();
         if (currentUser.role === 'seller') return myManagedDesigns();
         return [];
@@ -2730,6 +2736,7 @@
           return;
         }
         const matched = designs.filter(function (d) {
+          if (isMasterHubOwner(d.ownerId)) return false;
           const ownerMeta = findUserMeta(d.ownerId);
           const hay = (getItemCode(d) + ' ' + d.category + ' ' + getItemColor(d) + ' ' + d.ownerId + ' ' + (ownerMeta ? ownerMeta.name + ' ' + ownerMeta.mobile : '')).toLowerCase();
           return hay.includes(q);
@@ -2899,17 +2906,19 @@
 
         let grandStock = 0, lowCount = 0;
         designs.forEach(function (d) {
+          if (isMasterHubOwner(d.ownerId)) return;
           grandStock += designTotal(d);
           const sm = getItemSizesMap(d);
           getItemSizes(d).forEach(function (z) { if ((Number(sm[z]) || 0) < lowStockThreshold) lowCount++; });
         });
 
         let plus = 0, minus = 0;
-        if (todayStats && currentUser.role !== 'admin') {
+        if (todayStats) {
           plus = todayStats.plus || 0;
           minus = todayStats.minus || 0;
         } else {
           history.forEach(function (h) {
+            if (isMasterHubOwner(h.ownerId)) return;
             if (getItemDateKey(h) !== today) return;
             if (h.type === 'PLUS') plus += Math.abs(Number(h.totalDelta) || 0);
             if (h.type === 'MINUS') minus += Math.abs(Number(h.totalDelta) || 0);
@@ -3810,7 +3819,7 @@
 
         const now = new Date();
         const todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-        const isGlobal = isGlobalMonitorRole();
+        const isGlobal = isGlobalMonitorRole() && activeTabId !== 'stock';
         const managedId = currentUser ? (currentUser.role === 'hub_staff' ? currentUser.parentHub : (currentUser.role === 'seller_staff' ? currentUser.parentSeller : currentUser.userId)) : '';
 
         if (kind === 'plus' || kind === 'minus') {
@@ -3826,6 +3835,7 @@
             if (isNaN(d.getTime())) return false;
             const dKey = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
             if (dKey !== todayStr) return false;
+            if (isGlobal && isMasterHubOwner(h.ownerId)) return false;
             if (!isGlobal && String(h.ownerId || '').toLowerCase() !== String(managedId || '').toLowerCase()) return false;
             const delta = Number(h.totalDelta) || 0;
             return isPlus ? (delta > 0) : (delta < 0);
@@ -3866,7 +3876,7 @@
           title.textContent = 'Low Stock Alert Details (Sizes below ' + lowStockThreshold + ')';
 
           const scopeDesigns = isGlobal
-            ? (designs || [])
+            ? (designs || []).filter(function (d) { return !isMasterHubOwner(d.ownerId); })
             : (designs || []).filter(function (d) { return String(d.ownerId || '').toLowerCase() === String(managedId || '').toLowerCase(); });
 
           const lowRows = [];
