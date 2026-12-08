@@ -2904,7 +2904,7 @@
         });
 
         let plus = 0, minus = 0;
-        if (todayStats) {
+        if (todayStats && currentUser.role !== 'admin') {
           plus = todayStats.plus || 0;
           minus = todayStats.minus || 0;
         } else {
@@ -3049,7 +3049,7 @@
 
       /* ---------- Own Stock & Entry View ---------- */
       function renderOwnStockArea() {
-        if (!currentUser || isGlobalMonitorRole()) return;
+        if (!currentUser || currentUser.role === 'manager') return;
         const canEdit = canCurrentUserEditStock();
         openAddModalBtn.classList.toggle('hidden', !canEdit);
         document.getElementById('ownLowLabel').textContent = 'Sizes below ' + lowStockThreshold;
@@ -4054,12 +4054,13 @@
         const item = (designs || []).find(function (d) { return d.id === itemId; });
         if (!item) { grid.innerHTML = ''; return; }
         const szObj = item.sizes || {};
-        grid.innerHTML = SIZES.map(function (sz) {
+        const itemSizes = getItemSizes(item);
+        grid.innerHTML = itemSizes.map(function (sz) {
           const avail = Number(szObj[sz]) || 0;
           return '<div class="p-2 rounded-xl bg-slate-50 border border-slate-200 text-center">' +
-            '<div class="text-[11px] font-extrabold text-indigo-900">Sz ' + sz + '</div>' +
+            '<div class="text-[11px] font-extrabold text-indigo-900">Sz ' + esc(sz) + '</div>' +
             '<div class="text-[10px] font-bold text-slate-500 mb-1">Avail: ' + avail + '</div>' +
-            '<input type="number" min="0" max="' + avail + '" value="0" data-tr-sz="' + sz + '" ' + (avail <= 0 ? 'disabled' : '') + ' class="w-full px-2 py-1 text-xs font-extrabold text-center bg-white border border-indigo-200 rounded-lg disabled:opacity-40 select-text">' +
+            '<input type="number" min="0" max="' + avail + '" value="0" data-tr-sz="' + esc(sz) + '" ' + (avail <= 0 ? 'disabled' : '') + ' class="w-full px-2 py-1 text-xs font-extrabold text-center bg-white border border-indigo-200 rounded-lg disabled:opacity-40 select-text">' +
           '</div>';
         }).join('');
       }
@@ -4289,14 +4290,14 @@
             try {
               const res = await runGas('setupSellerReminderTriggersFromUI', sessionAuth.userId, sessionAuth.password);
               if (res && res.triggersActive) triggersActive = res.triggersActive;
-              renderAccounts();
+              renderActiveTab();
               showToast((res && res.message) || '4 PM & 7 PM Reminders Enabled', false);
             } catch (err) { showToast(err.message || 'Failed to enable reminders', true); }
             return;
           }
           triggersActive.dailyReminder4PM = true;
           triggersActive.dailyReminder7PM = true;
-          renderAccounts();
+          renderActiveTab();
           showToast('4 PM & 7 PM reminders enabled (demo)', false);
         });
       });
