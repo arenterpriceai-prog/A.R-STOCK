@@ -1142,7 +1142,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label for="trSellerSelect" class="block text-xs font-bold text-indigo-900 mb-1">Select Target Seller</label>
-              <select id="trSellerSelect" required class="w-full px-3 py-2 text-sm font-bold bg-emerald-50/70 border border-emerald-200 rounded-xl"></select>
+              <select id="trSellerSelect" class="w-full px-3 py-2 text-sm font-bold bg-rose-50/70 border-2 border-rose-400 text-rose-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
             </div>
             <div>
               <label for="trSearchInput" class="block text-xs font-bold text-indigo-900 mb-1">Search Code or Color</label>
@@ -1173,6 +1173,28 @@
           </div>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Transfer Confirmation Modal (Double Safety) -->
+  <div id="transferConfirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-indigo-950/70 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-amber-300 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white">
+        <h3 class="text-base font-extrabold">Confirm Stock Transfer</h3>
+        <p class="text-[11px] text-amber-100">Please verify the recipient before sending stock</p>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5 text-sm">
+          <div class="text-xs font-bold text-amber-800 uppercase tracking-wide">Sending To</div>
+          <div id="trConfirmTarget" class="text-lg font-extrabold text-indigo-950"></div>
+          <div id="trConfirmSummary" class="text-xs font-bold text-emerald-800 pt-1"></div>
+          <div id="trConfirmRemark" class="text-xs text-slate-600 hidden"></div>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" id="cancelTrConfirmBtn" class="px-4 py-2.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">Cancel / Change</button>
+          <button type="button" id="confirmTrExecuteBtn" class="px-5 py-2.5 text-xs font-extrabold text-white bg-gradient-to-r from-teal-600 to-emerald-600 hover:brightness-105 disabled:opacity-60 rounded-xl shadow-sm cursor-pointer">Yes, Send Now</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -3134,17 +3156,13 @@
         });
 
         let plus = 0, minus = 0;
-        if (todayStats) {
-          plus = todayStats.plus || 0;
-          minus = todayStats.minus || 0;
-        } else {
-          history.forEach(function (h) {
-            if (String(h.ownerId || '').toLowerCase() !== ownerLower) return;
-            if (getItemDateKey(h) !== today) return;
-            if (h.type === 'PLUS') plus += Math.abs(Number(h.totalDelta) || 0);
-            if (h.type === 'MINUS') minus += Math.abs(Number(h.totalDelta) || 0);
-          });
-        }
+        (history || []).forEach(function (h) {
+          if (String(h.ownerId || '').toLowerCase() !== ownerLower) return;
+          if (getItemDateKey(h) !== today) return;
+          const delta = Number(h.totalDelta) || 0;
+          if (h.type === 'PLUS' || delta > 0) plus += Math.abs(delta);
+          else if (h.type === 'MINUS' || delta < 0) minus += Math.abs(delta);
+        });
 
         document.getElementById('kpiTotalStock').textContent = totalStock;
         document.getElementById('kpiItemCount').textContent = own.length + (own.length === 1 ? ' item' : ' items');
@@ -3869,7 +3887,7 @@
         const now = new Date();
         const todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
         const isGlobal = isGlobalMonitorRole() && activeTabId !== 'stock';
-        const managedId = currentUser ? (currentUser.role === 'hub_staff' ? currentUser.parentHub : (currentUser.role === 'seller_staff' ? currentUser.parentSeller : currentUser.userId)) : '';
+        const managedId = getManagedOwnerId();
 
         if (kind === 'plus' || kind === 'minus') {
           const isPlus = (kind === 'plus');
@@ -4142,6 +4160,30 @@
         return { totalPcs: totalPcs, colorCount: colorCount, codeCount: Object.keys(codeSet).length };
       }
 
+      function updateTransferTargetUI() {
+        const selSel = document.getElementById('trSellerSelect');
+        const subBtn = document.getElementById('submitTransferBtn');
+        if (!selSel) return;
+        const targetId = selSel.value;
+        const isMasterMode = currentUser && (currentUser.role === 'master_hub' || currentUser.role === 'admin');
+        if (!targetId) {
+          selSel.className = 'w-full px-3 py-2 text-sm font-bold bg-rose-50/70 border-2 border-rose-400 text-rose-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500';
+        } else {
+          selSel.className = 'w-full px-3 py-2 text-sm font-bold bg-emerald-50/80 border-2 border-emerald-500 text-emerald-950 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500';
+        }
+        if (subBtn) {
+          const st = getTransferDraftStats();
+          const pcsSuffix = st.totalPcs > 0 ? (' (' + st.totalPcs + ' pcs)') : '';
+          if (!targetId) {
+            subBtn.textContent = (isMasterMode ? 'Select Hub First' : 'Select Seller First') + pcsSuffix;
+          } else {
+            const targetObj = (users || []).find(function (u) { return String(u.userId || '').toLowerCase() === targetId.toLowerCase(); });
+            const targetLabel = targetObj ? targetObj.name : targetId;
+            subBtn.textContent = 'Send to ' + targetLabel + pcsSuffix;
+          }
+        }
+      }
+
       function updateTransferLiveSummary() {
         const st = getTransferDraftStats();
         const sumEl = document.getElementById('trLiveSummary');
@@ -4155,6 +4197,7 @@
             ? 'px-3 py-1 text-xs font-extrabold rounded-xl bg-emerald-600 text-white shadow-sm cursor-pointer shrink-0'
             : 'px-3 py-1 text-xs font-extrabold rounded-xl border border-emerald-300 bg-white text-emerald-800 hover:bg-emerald-50 cursor-pointer shrink-0';
         }
+        updateTransferTargetUI();
       }
 
       function renderTransferModalBody() {
@@ -4330,9 +4373,11 @@
         modalEl.querySelector('label[for="trSellerSelect"]').textContent = isMasterMode ? 'Select Target Main Hub' : 'Select Target Seller';
 
         const selSel = document.getElementById('trSellerSelect');
-        selSel.innerHTML = targets.map(function (t) {
+        const placeholderLabel = isMasterMode ? '-- Select Target Main Hub --' : '-- Select Target Seller --';
+        selSel.innerHTML = '<option value="">' + placeholderLabel + '</option>' + targets.map(function (t) {
           return '<option value="' + esc(t.userId) + '">' + esc(t.name) + ' (@' + esc(t.userId) + ')</option>';
         }).join('');
+        selSel.value = '';
 
         trDraftMap = {};
         trCodeFilter = 'all';
@@ -4360,6 +4405,10 @@
       document.getElementById('trSelectedOnlyBtn').addEventListener('click', function () {
         trSelectedOnly = !trSelectedOnly;
         renderTransferModalBody();
+      });
+
+      document.getElementById('trSellerSelect').addEventListener('change', function () {
+        updateTransferTargetUI();
       });
 
       document.getElementById('trClearDraftBtn').addEventListener('click', function () {
@@ -4409,9 +4458,30 @@
         const m = document.getElementById('transferStockModal'); m.classList.add('hidden'); m.classList.remove('flex');
       });
 
-      document.getElementById('transferStockForm').addEventListener('submit', async function (e) {
+      let pendingTransferPayload = null;
+
+      document.getElementById('cancelTrConfirmBtn').addEventListener('click', function () {
+        pendingTransferPayload = null;
+        const m = document.getElementById('transferConfirmModal');
+        m.classList.add('hidden'); m.classList.remove('flex');
+      });
+      document.getElementById('transferConfirmModal').addEventListener('click', function (e) {
+        if (e.target === this) {
+          pendingTransferPayload = null;
+          this.classList.add('hidden'); this.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('transferStockForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        const targetId = document.getElementById('trSellerSelect').value;
+        const selSel = document.getElementById('trSellerSelect');
+        const targetId = selSel.value;
+        const isMasterMode = (currentUser.role === 'master_hub' || currentUser.role === 'admin');
+        if (!targetId) {
+          showToast(isMasterMode ? 'Please select a Target Main Hub first!' : 'Please select a Target Seller first!', true);
+          selSel.focus();
+          return;
+        }
         const remark = document.getElementById('trRemarkInput').value.trim();
         const myItems = getTransferSourceItems();
         const batchItems = [];
@@ -4437,10 +4507,39 @@
           return;
         }
 
-        const isMasterMode = (currentUser.role === 'master_hub' || currentUser.role === 'admin');
+        const targetObj = (users || []).find(function (u) { return String(u.userId || '').toLowerCase() === targetId.toLowerCase(); });
+        const targetLabel = (targetObj ? targetObj.name : targetId) + ' (@' + targetId + ')';
+        const st = getTransferDraftStats();
+        pendingTransferPayload = {
+          targetId: targetId,
+          remark: remark,
+          batchItems: batchItems,
+          total: total,
+          isMasterMode: isMasterMode
+        };
+
+        document.getElementById('trConfirmTarget').textContent = targetLabel;
+        document.getElementById('trConfirmSummary').textContent = 'Total: ' + total + ' pcs • ' + st.codeCount + ' ' + (st.codeCount === 1 ? 'code' : 'codes') + ' • ' + st.colorCount + ' ' + (st.colorCount === 1 ? 'color' : 'colors');
+        const remEl = document.getElementById('trConfirmRemark');
+        if (remark) {
+          remEl.textContent = 'Remark: ' + remark;
+          remEl.classList.remove('hidden');
+        } else {
+          remEl.textContent = '';
+          remEl.classList.add('hidden');
+        }
+        const cm = document.getElementById('transferConfirmModal');
+        cm.classList.remove('hidden'); cm.classList.add('flex');
+      });
+
+      document.getElementById('confirmTrExecuteBtn').addEventListener('click', async function () {
+        if (!pendingTransferPayload) return;
+        const { targetId, remark, batchItems, total, isMasterMode } = pendingTransferPayload;
         const apiItems = batchItems.map(function (b) { return { itemId: b.itemId, changes: b.changes }; });
 
-        await withBtnLock(document.getElementById('submitTransferBtn'), 'Transferring...', async function () {
+        await withBtnLock(document.getElementById('confirmTrExecuteBtn'), 'Sending...', async function () {
+          const cm = document.getElementById('transferConfirmModal');
+          const closeConfirm = function () { cm.classList.add('hidden'); cm.classList.remove('flex'); pendingTransferPayload = null; };
           if (isGasMode) {
             try {
               const res = isMasterMode
@@ -4451,12 +4550,15 @@
                     targetSellerId: targetId, items: apiItems, remark: remark
                   });
               if (res && res.success) {
+                closeConfirm();
                 applyServerPayload(res, false);
                 const m = document.getElementById('transferStockModal'); m.classList.add('hidden'); m.classList.remove('flex');
                 showToast('Transferred ' + total + ' pcs (' + batchItems.length + ' items) successfully!', false);
                 if (res.transferSummary) showTransferSuccessSlip(res.transferSummary, isMasterMode);
+              } else {
+                closeConfirm();
               }
-            } catch (err) { showToast(err.message || 'Transfer failed', true); }
+            } catch (err) { closeConfirm(); showToast(err.message || 'Transfer failed', true); }
             return;
           }
 
@@ -4515,6 +4617,7 @@
           });
 
           saveLocalDB(db);
+          closeConfirm();
           applyServerPayload(buildLocalScopedPayload(db, currentUser), false);
           const m = document.getElementById('transferStockModal'); m.classList.add('hidden'); m.classList.remove('flex');
           showToast('Transferred ' + total + ' pcs (' + batchItems.length + ' items) successfully!', false);
