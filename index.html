@@ -274,8 +274,11 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-between gap-2 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 no-print">
           <h2 class="text-base font-extrabold text-indigo-950">Select a Hub to Inspect Live Stock, Sellers &amp; Staff</h2>
+          <button type="button" id="openNotUpdatedSellersBtn" class="px-3.5 py-2 text-xs font-extrabold rounded-xl bg-rose-50 text-rose-800 border border-rose-300 hover:bg-rose-100 shadow-xs cursor-pointer transition">
+            Not Updated Today (0)
+          </button>
         </div>
 
         <div id="adminHubCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -302,6 +305,7 @@
 
         <div id="admDetailTeamBox" class="bg-white rounded-2xl p-4 shadow-sm border border-indigo-100 space-y-3 no-print"></div>
         <div id="adminOwnerPills" class="flex flex-wrap gap-2 no-print"></div>
+        <div id="admSellerUpdateBanner" class="hidden rounded-2xl p-3.5 border flex flex-wrap items-center justify-between gap-2 no-print"></div>
 
         <!-- Code-Wise Clickable Stock Chart Switcher (Admin & Manager) -->
         <div class="bg-white rounded-2xl p-3 shadow-sm border border-indigo-100 space-y-2 no-print">
@@ -1173,6 +1177,24 @@
           </div>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Seller Daily Stock Update Tracker Modal -->
+  <div id="sellerActivityModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-rose-200 w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-rose-600 to-orange-500 text-white flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 class="text-base font-extrabold">Seller Daily Stock Update Report</h3>
+          <p id="saModalSub" class="text-[11px] text-rose-100">Sellers who have not done Plus/Minus today</p>
+        </div>
+        <button type="button" id="closeSellerActivityBtn" class="px-3 py-1.5 text-xs font-bold bg-white/20 hover:bg-white/30 rounded-lg cursor-pointer">Close</button>
+      </div>
+      <div class="px-4 pt-3 pb-2 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" id="saTabNotUpdated" class="px-3.5 py-1.5 text-xs font-extrabold rounded-xl bg-rose-600 text-white cursor-pointer">Not Updated Today (0)</button>
+        <button type="button" id="saTabUpdated" class="px-3.5 py-1.5 text-xs font-extrabold rounded-xl bg-white text-emerald-800 border border-emerald-300 cursor-pointer">Updated Today (0)</button>
+      </div>
+      <div id="saModalBody" class="p-4 space-y-2.5 overflow-y-auto flex-1 bg-slate-50/50"></div>
     </div>
   </div>
 
@@ -2314,6 +2336,18 @@
 
       function computeHubInvestmentSummary() {
         const hubs = users.filter(function (u) { return u.role === 'hub'; });
+        const notUpdBtn = document.getElementById('openNotUpdatedSellersBtn');
+        if (notUpdBtn) {
+          const activeSellers = (users || []).filter(function (u) { return u.role === 'seller' && !u.isBlocked; });
+          const notUpdCount = activeSellers.filter(function (s) { return !getSellerUpdateStatus(s).updatedToday; }).length;
+          if (notUpdCount > 0) {
+            notUpdBtn.textContent = 'Not Updated Today (' + notUpdCount + ' ' + (notUpdCount === 1 ? 'Seller' : 'Sellers') + ')';
+            notUpdBtn.className = 'px-3.5 py-2 text-xs font-extrabold rounded-xl bg-rose-50 text-rose-800 border border-rose-300 hover:bg-rose-100 shadow-xs cursor-pointer transition';
+          } else {
+            notUpdBtn.textContent = 'All Sellers Updated Today ✅';
+            notUpdBtn.className = 'px-3.5 py-2 text-xs font-extrabold rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 shadow-xs cursor-pointer transition';
+          }
+        }
         const sellers = users.filter(function (u) { return u.role === 'seller'; });
         return hubs.map(function (hub) {
           const hid = hub.userId.toLowerCase();
@@ -2938,6 +2972,109 @@
         }).join('');
       }
 
+      function getSellerUpdateStatus(sellerUser) {
+        const sid = String(sellerUser && sellerUser.userId || '').toLowerCase();
+        const staffIds = {};
+        (users || []).forEach(function (u) {
+          if (u.role === 'seller_staff' && String(u.parentSeller || '').toLowerCase() === sid) {
+            staffIds[String(u.userId || '').toLowerCase()] = true;
+          }
+        });
+        const today = todayKey();
+        const sellerEntries = (history || []).filter(function (h) {
+          if (!h || String(h.ownerId || '').toLowerCase() !== sid) return false;
+          const by = String(h.updatedBy || '').toLowerCase();
+          return !by || by === sid || !!staffIds[by];
+        }).sort(function (a, b) {
+          return (new Date(b.timestamp).getTime() || 0) - (new Date(a.timestamp).getTime() || 0);
+        });
+
+        const todayEntries = sellerEntries.filter(function (h) { return getItemDateKey(h) === today; });
+        const lastEntry = sellerEntries[0] || null;
+        let lastTimeStr = '';
+        let lastFullStr = 'No updates recorded';
+        if (todayEntries[0] && todayEntries[0].timestamp) {
+          const d = new Date(todayEntries[0].timestamp);
+          if (!isNaN(d.getTime())) lastTimeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        if (lastEntry && lastEntry.timestamp) {
+          const d = new Date(lastEntry.timestamp);
+          if (!isNaN(d.getTime())) {
+            lastFullStr = d.toLocaleDateString([], { day: '2-digit', month: 'short' }) + ', ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          }
+        }
+        return {
+          updatedToday: todayEntries.length > 0,
+          todayCount: todayEntries.length,
+          lastTimeStr: lastTimeStr,
+          lastFullStr: lastFullStr
+        };
+      }
+
+      let saModalTab = 'not_updated';
+      function renderSellerActivityModal() {
+        const sellers = (users || []).filter(function (u) { return u.role === 'seller' && !u.isBlocked; });
+        const notUpdated = [];
+        const updated = [];
+        sellers.forEach(function (s) {
+          const st = getSellerUpdateStatus(s);
+          if (st.updatedToday) updated.push({ seller: s, st: st });
+          else notUpdated.push({ seller: s, st: st });
+        });
+
+        const tNot = document.getElementById('saTabNotUpdated');
+        const tUpd = document.getElementById('saTabUpdated');
+        const body = document.getElementById('saModalBody');
+        if (tNot) {
+          tNot.textContent = 'Not Updated Today (' + notUpdated.length + ')';
+          tNot.className = saModalTab === 'not_updated'
+            ? 'px-3.5 py-1.5 text-xs font-extrabold rounded-xl bg-rose-600 text-white shadow-sm cursor-pointer'
+            : 'px-3.5 py-1.5 text-xs font-extrabold rounded-xl bg-white text-rose-800 border border-rose-300 cursor-pointer';
+        }
+        if (tUpd) {
+          tUpd.textContent = 'Updated Today (' + updated.length + ')';
+          tUpd.className = saModalTab === 'updated'
+            ? 'px-3.5 py-1.5 text-xs font-extrabold rounded-xl bg-emerald-600 text-white shadow-sm cursor-pointer'
+            : 'px-3.5 py-1.5 text-xs font-extrabold rounded-xl bg-white text-emerald-800 border border-emerald-300 cursor-pointer';
+        }
+
+        const list = saModalTab === 'not_updated' ? notUpdated : updated;
+        if (!body) return;
+        if (list.length === 0) {
+          body.innerHTML = saModalTab === 'not_updated'
+            ? '<div class="text-center py-10 text-sm font-extrabold text-emerald-700">🎉 All active sellers have updated their stock today!</div>'
+            : '<div class="text-center py-10 text-sm font-bold text-slate-400">No sellers have updated stock today yet.</div>';
+          return;
+        }
+
+        body.innerHTML = list.map(function (row) {
+          const s = row.seller;
+          const st = row.st;
+          const parentHubObj = (users || []).find(function (u) { return String(u.userId || '').toLowerCase() === String(s.parentHub || '').toLowerCase(); });
+          const hubLabel = parentHubObj ? parentHubObj.name : (s.parentHub || 'Unassigned');
+          const digits = String(s.mobile || '').replace(/\D/g, '');
+          const waPhone = digits.length === 10 ? ('91' + digits) : (digits.length >= 11 ? digits : '');
+          const waMsg = encodeURIComponent('Hello ' + s.name + ', please update your stock for today in A.R ENTERPRISES portal.');
+          const waUrl = waPhone ? ('https://wa.me/' + waPhone + '?text=' + waMsg) : '';
+
+          return '<div class="bg-white rounded-2xl p-3.5 border ' + (st.updatedToday ? 'border-emerald-200' : 'border-rose-200') + ' shadow-xs flex flex-wrap items-center justify-between gap-3">' +
+            '<div class="space-y-0.5">' +
+              '<div class="text-sm font-extrabold text-indigo-950">' + esc(s.name) + ' <span class="text-xs font-semibold text-indigo-500">@' + esc(s.userId) + '</span></div>' +
+              '<div class="text-xs text-slate-600">Hub: <b>' + esc(hubLabel) + '</b>' + (s.mobile ? ' &bull; 📞 <b>' + esc(s.mobile) + '</b>' : ' &bull; <span class="text-rose-500">No mobile</span>') + '</div>' +
+              '<div class="text-[11px] font-bold ' + (st.updatedToday ? 'text-emerald-700' : 'text-rose-700') + '">' +
+                (st.updatedToday ? ('✅ Updated Today at ' + esc(st.lastTimeStr) + ' (' + st.todayCount + (st.todayCount === 1 ? ' entry' : ' entries') + ')') : ('⚠️ Not updated today • Last: ' + esc(st.lastFullStr))) +
+              '</div>' +
+            '</div>' +
+            (s.mobile ? (
+              '<div class="flex items-center gap-1.5 shrink-0">' +
+                '<a href="tel:' + esc(s.mobile) + '" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700">📞 Call</a>' +
+                (waUrl ? '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">WhatsApp</a>' : '') +
+              '</div>'
+            ) : '') +
+          '</div>';
+        }).join('');
+      }
+
       function renderAdminView() {
         if (!isGlobalMonitorRole()) return;
 
@@ -3061,8 +3198,12 @@
                 '<div><p class="text-[11px] font-extrabold uppercase text-emerald-700 mb-1.5">Sellers Under Hub (' + hubSellers.length + ')</p>' +
                   (hubSellers.length === 0 ? '<p class="text-xs text-slate-400">No sellers yet</p>' :
                     '<div class="flex flex-wrap gap-1.5">' + hubSellers.map(function (s) {
-                      return '<span class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">' +
-                        esc(s.name) + ' <span class="text-emerald-600">@' + esc(s.userId) + '</span>' + (s.mobile ? ' &bull; 📞 ' + esc(s.mobile) : '') + '</span>';
+                      const stInfo = getSellerUpdateStatus(s);
+                      const dot = stInfo.updatedToday
+                        ? '<span class="inline-block w-2 h-2 rounded-full bg-emerald-500" title="Updated Today"></span>'
+                        : '<span class="inline-block w-2 h-2 rounded-full bg-rose-500" title="Not Updated Today"></span>';
+                      return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">' +
+                        dot + esc(s.name) + ' <span class="text-emerald-600">@' + esc(s.userId) + '</span>' + (s.mobile ? ' &bull; 📞 ' + esc(s.mobile) : '') + '</span>';
                     }).join('') + '</div>') +
                 '</div>' +
                 '<div><p class="text-[11px] font-extrabold uppercase text-purple-700 mb-1.5">Staff Under Hub (' + hubStaff.length + ')</p>' +
@@ -3074,13 +3215,42 @@
                 '</div>' +
               '</div>';
 
-            const pills = [{ id: 'all', label: 'All (' + hub.name + ' + Sellers)' }, { id: hub.userId, label: hub.name + ' (Hub Own)' }]
-              .concat(hubSellers.map(function (s) { return { id: s.userId, label: s.name + (s.mobile ? ' (' + s.mobile + ')' : '') }; }));
+            const pills = [{ id: 'all', label: 'All (' + hub.name + ' + Sellers)', dot: '' }, { id: hub.userId, label: hub.name + ' (Hub Own)', dot: '' }]
+              .concat(hubSellers.map(function (s) {
+                const stInfo = getSellerUpdateStatus(s);
+                return {
+                  id: s.userId,
+                  label: s.name + (s.mobile ? ' (' + s.mobile + ')' : ''),
+                  dot: stInfo.updatedToday ? '🟢 ' : '🔴 '
+                };
+              }));
             document.getElementById('adminOwnerPills').innerHTML = pills.map(function (p) {
               const on = adminSelectedOwnerFilter === p.id;
               return '<button type="button" data-owner-pill="' + esc(p.id) + '" class="px-3.5 py-2 text-xs font-bold rounded-xl border transition cursor-pointer ' +
-                (on ? 'brand-gradient text-white border-transparent shadow-sm' : 'bg-white text-indigo-800 border-indigo-200 hover:bg-indigo-50') + '">' + esc(p.label) + '</button>';
+                (on ? 'brand-gradient text-white border-transparent shadow-sm' : 'bg-white text-indigo-800 border-indigo-200 hover:bg-indigo-50') + '">' + p.dot + esc(p.label) + '</button>';
             }).join('');
+
+            const bannerEl = document.getElementById('admSellerUpdateBanner');
+            if (bannerEl) {
+              const selSeller = hubSellers.find(function (s) { return String(s.userId || '').toLowerCase() === String(adminSelectedOwnerFilter || '').toLowerCase(); });
+              if (selSeller) {
+                const stInfo = getSellerUpdateStatus(selSeller);
+                bannerEl.classList.remove('hidden');
+                if (stInfo.updatedToday) {
+                  bannerEl.className = 'rounded-2xl p-3.5 border border-emerald-300 bg-emerald-50 flex flex-wrap items-center justify-between gap-2 no-print';
+                  bannerEl.innerHTML =
+                    '<div class="text-xs font-extrabold text-emerald-900">✅ ' + esc(selSeller.name) + ' updated stock today &bull; <span class="text-emerald-700">Last update: ' + esc(stInfo.lastTimeStr) + ' (' + stInfo.todayCount + (stInfo.todayCount === 1 ? ' entry' : ' entries') + ' today)</span></div>' +
+                    (selSeller.mobile ? '<a href="tel:' + esc(selSeller.mobile) + '" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">📞 Call ' + esc(selSeller.mobile) + '</a>' : '');
+                } else {
+                  bannerEl.className = 'rounded-2xl p-3.5 border border-rose-300 bg-rose-50 flex flex-wrap items-center justify-between gap-2 no-print';
+                  bannerEl.innerHTML =
+                    '<div class="text-xs font-extrabold text-rose-900">⚠️ ' + esc(selSeller.name) + ' has NOT updated stock today &bull; <span class="text-rose-700 font-bold">Last update: ' + esc(stInfo.lastFullStr) + '</span></div>' +
+                    (selSeller.mobile ? '<a href="tel:' + esc(selSeller.mobile) + '" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-rose-600 text-white hover:bg-rose-700">📞 Call ' + esc(selSeller.mobile) + '</a>' : '');
+                }
+              } else {
+                bannerEl.classList.add('hidden');
+              }
+            }
 
             adminSelectedCodeFilter = renderCodePills(document.getElementById('adminCodePills'), getAdminDetailOwnerItems(), adminSelectedCodeFilter, 'data-adm-code-pill');
             const filtered = getAdminDetailFilteredItems();
@@ -4346,6 +4516,26 @@
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       }
+
+      document.getElementById('openNotUpdatedSellersBtn').addEventListener('click', function () {
+        saModalTab = 'not_updated';
+        renderSellerActivityModal();
+        const m = document.getElementById('sellerActivityModal'); m.classList.remove('hidden'); m.classList.add('flex');
+      });
+      document.getElementById('closeSellerActivityBtn').addEventListener('click', function () {
+        const m = document.getElementById('sellerActivityModal'); m.classList.add('hidden'); m.classList.remove('flex');
+      });
+      document.getElementById('sellerActivityModal').addEventListener('click', function (e) {
+        if (e.target === this) { this.classList.add('hidden'); this.classList.remove('flex'); }
+      });
+      document.getElementById('saTabNotUpdated').addEventListener('click', function () {
+        saModalTab = 'not_updated';
+        renderSellerActivityModal();
+      });
+      document.getElementById('saTabUpdated').addEventListener('click', function () {
+        saModalTab = 'updated';
+        renderSellerActivityModal();
+      });
 
       document.getElementById('closeTrSuccessBtn').addEventListener('click', function () {
         const m = document.getElementById('transferSuccessModal'); m.classList.add('hidden'); m.classList.remove('flex');
