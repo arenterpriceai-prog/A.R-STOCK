@@ -2599,6 +2599,11 @@
           const totalAlerts = rd.restockList.length + rd.inactiveList.length;
           radarBtn.textContent = 'Restock & Radar (' + totalAlerts + ')';
         }
+        const woBtn = document.getElementById('openWeeklyOrdersBtn');
+        if (woBtn && currentUser) {
+          const canSeeOrders = (currentUser.role === 'admin') || (currentUser.role === 'manager' && Boolean(currentUser.canViewOrders));
+          woBtn.classList.toggle('hidden', !canSeeOrders);
+        }
         const sellers = users.filter(function (u) { return u.role === 'seller'; });
         return hubs.map(function (hub) {
           const hid = hub.userId.toLowerCase();
@@ -3200,7 +3205,8 @@
               (isExpanded ? 'Hide ▲' : 'Team (' + teamCount + ') ▼') + '</button>';
           }
           const mgrBtn = u.role === 'manager'
-            ? '<button type="button" data-toggle-mgr-invest="' + esc(u.userId) + '" data-next-invest="' + (u.canViewInvest ? '0' : '1') + '" class="px-2 py-1 text-[11px] font-semibold rounded-md cursor-pointer ' + (u.canViewInvest ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' + (u.canViewInvest ? 'Invest: ON' : 'Invest: OFF') + '</button>'
+            ? '<button type="button" data-toggle-mgr-invest="' + esc(u.userId) + '" data-next-invest="' + (u.canViewInvest ? '0' : '1') + '" class="px-2 py-1 text-[11px] font-semibold rounded-md cursor-pointer ' + (u.canViewInvest ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' + (u.canViewInvest ? 'Invest: ON' : 'Invest: OFF') + '</button>' +
+              '<button type="button" data-toggle-mgr-orders="' + esc(u.userId) + '" data-next-orders="' + (u.canViewOrders ? '0' : '1') + '" class="px-2 py-1 text-[11px] font-semibold rounded-md cursor-pointer ' + (u.canViewOrders ? 'bg-indigo-100 text-indigo-800 hover:bg-indigo-200' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' + (u.canViewOrders ? 'Orders: ON' : 'Orders: OFF') + '</button>'
             : '';
           const blkBtn = u.role !== 'admin'
             ? '<button type="button" data-toggle-block="' + esc(u.userId) + '" data-next-block="' + (u.isBlocked ? '0' : '1') + '" class="px-2 py-1 text-[11px] font-semibold rounded-md cursor-pointer ' + (u.isBlocked ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-amber-100 text-amber-900 hover:bg-amber-200') + '">' + (u.isBlocked ? 'Unblock' : 'Block') + '</button>'
@@ -3881,10 +3887,9 @@
           '• Not Updated Today: ' + notUpdCount,
           '• Inactive (3+ Days): ' + rd.inactiveList.length,
           '',
-          '*3. Weekly Orders Highlight (This Week)*',
-          '• Top Seller: ' + topLine,
-          '',
-          '*4. Follow-Up Calls Logged Today: ' + rd.todayLogs.length + '*'
+          (currentUser && (currentUser.role === 'admin' || currentUser.canViewOrders)
+            ? '*3. Weekly Orders Highlight (This Week)*\n• Top Seller: ' + topLine + '\n\n*4. Follow-Up Calls Logged Today: ' + rd.todayLogs.length + '*'
+            : '*3. Follow-Up Calls Logged Today: ' + rd.todayLogs.length + '*')
         ];
         rd.todayLogs.slice(0, 6).forEach(function (c) {
           lines.push('• ' + c.sellerName + ': ' + c.status + (c.note ? ' (' + c.note + ')' : ''));
@@ -5246,6 +5251,20 @@
               try {
                 const res = await runGas('toggleManagerInvestAccess', sessionAuth.userId, sessionAuth.password, uid, nextVal);
                 if (res && res.success) { applyServerPayload(res, false); showToast('Manager investment access ' + (nextVal ? 'enabled' : 'disabled'), false); }
+              } catch (err) { showToast(err.message || 'Failed to update', true); }
+            }
+          });
+          return;
+        }
+        const ordBtn = e.target.closest('[data-toggle-mgr-orders]');
+        if (ordBtn) {
+          const uid = ordBtn.getAttribute('data-toggle-mgr-orders');
+          const nextVal = ordBtn.getAttribute('data-next-orders') === '1';
+          await withBtnLock(ordBtn, 'Saving...', async function () {
+            if (isGasMode) {
+              try {
+                const res = await runGas('toggleManagerOrdersAccess', sessionAuth.userId, sessionAuth.password, uid, nextVal);
+                if (res && res.success) { applyServerPayload(res, false); showToast('Manager Orders Report access ' + (nextVal ? 'enabled' : 'disabled'), false); }
               } catch (err) { showToast(err.message || 'Failed to update', true); }
             }
           });
