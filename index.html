@@ -2579,8 +2579,7 @@
         });
       }
 
-      function computeHubInvestmentSummary() {
-        const hubs = users.filter(function (u) { return u.role === 'hub'; });
+      function updateAdminActionButtons() {
         const notUpdBtn = document.getElementById('openNotUpdatedSellersBtn');
         if (notUpdBtn) {
           const activeSellers = (users || []).filter(function (u) { return u.role === 'seller' && !u.isBlocked; });
@@ -2604,6 +2603,10 @@
           const canSeeOrders = (currentUser.role === 'admin') || (currentUser.role === 'manager' && Boolean(currentUser.canViewOrders));
           woBtn.classList.toggle('hidden', !canSeeOrders);
         }
+      }
+
+      function computeHubInvestmentSummary() {
+        const hubs = users.filter(function (u) { return u.role === 'hub'; });
         const sellers = users.filter(function (u) { return u.role === 'seller'; });
         return hubs.map(function (hub) {
           const hid = hub.userId.toLowerCase();
@@ -3907,6 +3910,7 @@
 
       function renderAdminView() {
         if (!isGlobalMonitorRole()) return;
+        updateAdminActionButtons();
 
         if (currentUser.role === 'admin') {
           document.getElementById('alertEmailInput').value = alertEmail || '';
