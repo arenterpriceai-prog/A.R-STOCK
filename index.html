@@ -21,11 +21,73 @@
       background: #0f172a;
     }
     table { font-variant-numeric: tabular-nums; }
-    .tab-panel { display: none; animation: fadeSlide 0.14s ease-out; }
+    .tab-panel { display: none; animation: fadeSlide 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
     .tab-panel.active { display: block; }
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Smooth Modal Pop-up Entrance (All Modals) */
+    .fixed.inset-0.flex:not(#lockOverlay):not(#appSplash) {
+      animation: modalBackdropIn 0.16s ease-out both;
+    }
+    .fixed.inset-0.flex:not(#lockOverlay):not(#appSplash) > * {
+      animation: modalCardIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: transform, opacity;
+    }
+    @keyframes modalBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalCardIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Login Card & Dashboard Entrance */
+    #lockForm {
+      animation: modalCardIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .app-enter-anim {
+      animation: appEnter 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes appEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Subtle Toast Entrance */
+    #toastWrap > div {
+      animation: toastIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Brief Launch Splash */
+    #appSplash {
+      transition: opacity 0.24s ease-out, visibility 0.24s ease-out;
+    }
+    #appSplash.splash-hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-bar-fill {
+      animation: splashProgress 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes splashProgress {
+      from { transform: scaleX(0.08); }
+      to { transform: scaleX(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
@@ -79,6 +141,22 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen antialiased select-none">
+
+  <!-- ==================== BRIEF LAUNCH SPLASH ==================== -->
+  <div id="appSplash" class="fixed inset-0 z-[95] flex flex-col items-center justify-center bg-slate-950 text-white no-print">
+    <div class="flex flex-col items-center gap-3">
+      <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shadow-lg">
+        <span class="text-lg font-extrabold tracking-tight text-white">AR</span>
+      </div>
+      <div class="text-center">
+        <div class="text-sm font-bold tracking-widest uppercase text-slate-100">A.R ENTERPRISES</div>
+        <div class="text-[11px] font-medium text-slate-400 mt-0.5">Stock &amp; Operations Portal</div>
+      </div>
+      <div class="w-36 h-1 bg-slate-800 rounded-full overflow-hidden mt-1">
+        <div class="h-full w-full bg-emerald-500 origin-left splash-bar-fill"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== TOAST NOTIFICATIONS ==================== -->
   <div id="toastWrap" class="fixed top-4 left-1/2 -translate-x-1/2 z-[80] pointer-events-none w-[92%] max-w-sm flex flex-col items-center gap-2 no-print"></div>
@@ -1589,27 +1667,26 @@
       function renderCodePills(containerEl, items, activeCode, dataAttr) {
         if (!containerEl) return 'all';
         const counts = {};
-        let grandPcs = 0;
         items.forEach(function (d) {
           const k = getItemCodeKey(d);
-          const pcs = designTotal(d);
-          grandPcs += pcs;
-          counts[k] = (counts[k] || 0) + pcs;
+          counts[k] = (counts[k] || 0) + designTotal(d);
         });
         const codeKeys = Object.keys(counts).sort();
-        let nextActive = activeCode;
-        if (nextActive !== 'all' && codeKeys.indexOf(nextActive) === -1) {
-          nextActive = 'all';
+        if (codeKeys.length === 0) {
+          containerEl.innerHTML = '';
+          return 'all';
         }
-        const pills = [{ id: 'all', label: 'All Codes (' + grandPcs + ' pcs)' }].concat(
-          codeKeys.map(function (k) {
-            return { id: k, label: (k === 'UNASSIGNED' ? 'No Code' : 'Code: ' + k) + ' (' + counts[k] + ' pcs)' };
-          })
-        );
+        let nextActive = activeCode;
+        if (!nextActive || nextActive === 'all' || codeKeys.indexOf(nextActive) === -1) {
+          nextActive = codeKeys[0];
+        }
+        const pills = codeKeys.map(function (k) {
+          return { id: k, label: (k === 'UNASSIGNED' ? 'No Code' : 'Code: ' + k) + ' (' + counts[k].toLocaleString('en-IN') + ' pcs)' };
+        });
         containerEl.innerHTML = pills.map(function (p) {
           const on = nextActive === p.id;
-          return '<button type="button" ' + dataAttr + '="' + esc(p.id) + '" class="px-3 py-1.5 text-xs font-extrabold rounded-xl border transition cursor-pointer ' +
-            (on ? 'brand-gradient text-white border-transparent shadow-sm' : 'bg-indigo-50/50 text-indigo-900 border-indigo-200 hover:bg-indigo-100') + '">' +
+          return '<button type="button" ' + dataAttr + '="' + esc(p.id) + '" class="px-3.5 py-1.5 text-xs font-bold rounded-lg border transition cursor-pointer tabular-nums ' +
+            (on ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100') + '">' +
             esc(p.label) + '</button>';
         }).join('');
         return nextActive;
@@ -1921,6 +1998,43 @@
         } finally {
           refreshBtn.disabled = false;
           refreshIcon.classList.remove('spin-anim');
+          lastAutoSyncTs = Date.now();
+        }
+      });
+
+      /* ---------- Smart Silent Auto-Refresh (Every 60s & On Tab Return) ---------- */
+      let autoSyncBusy = false;
+      let lastAutoSyncTs = Date.now();
+      async function silentAutoRefresh() {
+        if (!isGasMode || !sessionAuth || !currentUser || autoSyncBusy || refreshBtn.disabled) return;
+        if (document.hidden) return;
+        if (document.querySelector('.fixed.inset-0.flex:not(#lockOverlay):not(#appSplash)')) return;
+        const activeEl = document.activeElement;
+        if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'SELECT')) return;
+        const entryTab = document.getElementById('tab-entry');
+        if (entryTab && entryTab.classList.contains('active') && designSelect && designSelect.value) return;
+
+        autoSyncBusy = true;
+        refreshIcon.classList.add('spin-anim');
+        try {
+          const res = await runGas('getAppData', sessionAuth.userId, sessionAuth.password);
+          if (res && res.success) {
+            applyServerPayload(res, false);
+            lastAutoSyncTs = Date.now();
+            const tStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            setSyncStatus('online', 'Live • ' + tStr);
+          }
+        } catch (err) {
+          // Silent on transient network hiccups; SESSION_EXPIRED is already handled by runGas
+        } finally {
+          autoSyncBusy = false;
+          refreshIcon.classList.remove('spin-anim');
+        }
+      }
+      setInterval(silentAutoRefresh, 60000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && (Date.now() - lastAutoSyncTs) > 45000) {
+          silentAutoRefresh();
         }
       });
 
@@ -2318,7 +2432,14 @@
             esc(t.label) + '</button>';
         }).join('');
         document.querySelectorAll('[data-tab]').forEach(function (btn) {
-          btn.addEventListener('click', function () { switchTab(btn.getAttribute('data-tab')); });
+          btn.addEventListener('click', function () {
+            const targetTab = btn.getAttribute('data-tab');
+            if (targetTab === 'entry' && designSelect) {
+              designSelect.value = '';
+              renderEntrySizesTable();
+            }
+            switchTab(targetTab);
+          });
         });
         updateRoleHeader();
       }
@@ -3118,9 +3239,19 @@
             lastFullStr = d.toLocaleDateString([], { day: '2-digit', month: 'short' }) + ', ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
           }
         }
+        let todayPlus = 0;
+        let todayMinus = 0;
+        todayEntries.forEach(function (h) {
+          const delta = Number(h.totalDelta) || 0;
+          if (h.type === 'MINUS' || delta < 0) todayMinus += Math.abs(delta);
+          else if (h.type === 'PLUS' || h.type === 'NEW' || delta > 0) todayPlus += Math.abs(delta);
+        });
         return {
           updatedToday: todayEntries.length > 0,
           todayCount: todayEntries.length,
+          todayPlus: todayPlus,
+          todayMinus: todayMinus,
+          todayEntries: todayEntries,
           lastTimeStr: lastTimeStr,
           lastFullStr: lastFullStr
         };
@@ -3222,7 +3353,7 @@
         const pendingList = getPendingYesterdaySellers();
         const scopeOffset = woWeekScope === 'last_week' ? -1 : 0;
         const scopeRep = buildWeeklyReportRows(scopeOffset);
-        const hlCount = scopeRep.rows.filter(function (r) { return r.highlighted; }).length;
+        const hlCount = scopeRep.rows.filter(function (r) { return r.highlighted || r.isTopSeller; }).length;
 
         const tLast = document.getElementById('woTabLastWeek');
         const tThis = document.getElementById('woTabThisWeek');
@@ -3277,20 +3408,20 @@
         const isHlTab = (woModalTab === 'highlighted');
         const rep = scopeRep;
         if (subEl) {
-          subEl.textContent = (isHlTab ? 'Highlighted (<50 Orders or >25 Returns) — ' : '') +
+          subEl.textContent = (isHlTab ? 'Highlighted (Top Orders, <50 Orders, or >25 Returns) — ' : '') +
             (woWeekScope === 'last_week' ? 'Last Week: ' : 'This Week: ') +
             formatShortIso(rep.range.startIso) + ' – ' + formatShortIso(rep.range.endIso);
         }
 
-        const displayRows = isHlTab ? rep.rows.filter(function (r) { return r.highlighted; }) : rep.rows;
+        const displayRows = isHlTab ? rep.rows.filter(function (r) { return r.highlighted || r.isTopSeller; }) : rep.rows;
         if (displayRows.length === 0) {
           body.innerHTML = isHlTab
-            ? '<div class="text-center py-10 text-sm font-bold text-slate-400">No highlighted sellers (Orders &lt; 50 or Returns &gt; 25) for this period yet.</div>'
+            ? '<div class="text-center py-10 text-sm font-bold text-slate-400">No highlighted sellers (Top Orders, Orders &lt; 50, or Returns &gt; 25) for this period yet.</div>'
             : '<div class="text-center py-10 text-sm font-bold text-slate-400">No weekly Order &amp; Return submissions recorded for this period yet.</div>';
           return;
         }
 
-        const topSellers = !isHlTab ? rep.rows.filter(function (r) { return r.isTopSeller; }) : [];
+        const topSellers = rep.rows.filter(function (r) { return r.isTopSeller; });
         const topBanner = topSellers.length > 0
           ? '<div class="mb-3 rounded-xl p-3.5 bg-emerald-50 border-2 border-emerald-300 flex flex-wrap items-center justify-between gap-2">' +
               '<div>' +
@@ -3341,6 +3472,7 @@
       }
 
       let saModalTab = 'not_updated';
+      let saExpandedSellers = {};
       function renderSellerActivityModal() {
         const sellers = (users || []).filter(function (u) { return u.role === 'seller' && !u.isBlocked; });
         const notUpdated = [];
@@ -3386,20 +3518,69 @@
           const waMsg = encodeURIComponent('Hello ' + s.name + ', please update your stock for today in A.R ENTERPRISES portal.');
           const waUrl = waPhone ? ('https://wa.me/' + waPhone + '?text=' + waMsg) : '';
 
-          return '<div class="bg-white rounded-xl p-3.5 border ' + (st.updatedToday ? 'border-emerald-200' : 'border-rose-200') + ' shadow-xs flex flex-wrap items-center justify-between gap-3">' +
-            '<div class="space-y-0.5">' +
-              '<div class="text-sm font-extrabold text-indigo-950">' + esc(s.name) + ' <span class="text-xs font-semibold text-indigo-500">@' + esc(s.userId) + '</span></div>' +
-              '<div class="text-xs text-slate-600">Hub: <b>' + esc(hubLabel) + '</b>' + (s.mobile ? ' &bull; <b>' + esc(s.mobile) + '</b>' : ' &bull; <span class="text-rose-500">No mobile</span>') + '</div>' +
-              '<div class="text-[11px] font-bold ' + (st.updatedToday ? 'text-emerald-700' : 'text-rose-700') + '">' +
-                (st.updatedToday ? ('Updated Today at ' + esc(st.lastTimeStr) + ' (' + st.todayCount + (st.todayCount === 1 ? ' entry' : ' entries') + ')') : ('Not updated today • Last: ' + esc(st.lastFullStr))) +
-              '</div>' +
-            '</div>' +
-            (s.mobile ? (
-              '<div class="flex items-center gap-1.5 shrink-0">' +
-                '<a href="tel:' + esc(s.mobile) + '" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700">Call</a>' +
-                (waUrl ? '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">WhatsApp</a>' : '') +
+          const isExpanded = Boolean(saExpandedSellers[s.userId]);
+          const pmBadges = st.updatedToday
+            ? '<div class="flex flex-wrap items-center gap-1.5 mt-1.5">' +
+                '<span class="px-2 py-0.5 text-[11px] font-extrabold tabular-nums rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200">+' + st.todayPlus + ' Plus</span>' +
+                '<span class="px-2 py-0.5 text-[11px] font-extrabold tabular-nums rounded-md bg-rose-100 text-rose-800 border border-rose-200">-' + st.todayMinus + ' Minus</span>' +
+                '<button type="button" data-sa-toggle-details="' + esc(s.userId) + '" class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 cursor-pointer">' +
+                  (isExpanded ? 'Hide Details ▲' : 'View Entries (' + st.todayCount + ') ▼') +
+                '</button>' +
               '</div>'
-            ) : '') +
+            : '';
+
+          let detailsHtml = '';
+          if (st.updatedToday && isExpanded) {
+            const entriesHtml = (st.todayEntries || []).map(function (h) {
+              const delta = Number(h.totalDelta) || 0;
+              const isMinus = (h.type === 'MINUS' || delta < 0);
+              const absQty = Math.abs(delta);
+              const tStr = h.timestamp ? (function () {
+                const d = new Date(h.timestamp);
+                return isNaN(d.getTime()) ? '' : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+              })() : '';
+              let szSummary = '';
+              if (h.changes && typeof h.changes === 'object') {
+                szSummary = Object.keys(h.changes).filter(function (k) { return Number(h.changes[k]) !== 0; }).map(function (k) {
+                  const v = Number(h.changes[k]);
+                  return k + ': ' + (v > 0 ? '+' + v : v);
+                }).join(', ');
+              }
+              return '<div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px]">' +
+                '<div class="min-w-0">' +
+                  '<span class="font-bold text-slate-900">' + esc(h.itemName || 'Stock Item') + '</span>' +
+                  (szSummary ? ' <span class="text-slate-600">(' + esc(szSummary) + ')</span>' : '') +
+                  (h.remark ? ' <span class="text-slate-500">&bull; ' + esc(h.remark) + '</span>' : '') +
+                '</div>' +
+                '<div class="flex items-center gap-2 shrink-0">' +
+                  (tStr ? '<span class="text-[10px] text-slate-400">' + esc(tStr) + '</span>' : '') +
+                  '<span class="px-1.5 py-0.5 rounded font-extrabold tabular-nums ' + (isMinus ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800') + '">' +
+                    (isMinus ? ('-' + absQty + ' MINUS') : ('+' + absQty + ' PLUS')) +
+                  '</span>' +
+                '</div>' +
+              '</div>';
+            }).join('');
+            detailsHtml = '<div class="w-full mt-2 pt-2 border-t border-slate-100 space-y-1.5">' + entriesHtml + '</div>';
+          }
+
+          return '<div class="bg-white rounded-xl p-3.5 border ' + (st.updatedToday ? 'border-emerald-200' : 'border-rose-200') + ' shadow-xs">' +
+            '<div class="flex flex-wrap items-center justify-between gap-3">' +
+              '<div class="space-y-0.5">' +
+                '<div class="text-sm font-extrabold text-indigo-950">' + esc(s.name) + ' <span class="text-xs font-semibold text-indigo-500">@' + esc(s.userId) + '</span></div>' +
+                '<div class="text-xs text-slate-600">Hub: <b>' + esc(hubLabel) + '</b>' + (s.mobile ? ' &bull; <b>' + esc(s.mobile) + '</b>' : ' &bull; <span class="text-rose-500">No mobile</span>') + '</div>' +
+                '<div class="text-[11px] font-bold ' + (st.updatedToday ? 'text-emerald-700' : 'text-rose-700') + '">' +
+                  (st.updatedToday ? ('Updated Today at ' + esc(st.lastTimeStr) + ' (' + st.todayCount + (st.todayCount === 1 ? ' entry' : ' entries') + ')') : ('Not updated today • Last: ' + esc(st.lastFullStr))) +
+                '</div>' +
+                pmBadges +
+              '</div>' +
+              (s.mobile ? (
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                  '<a href="tel:' + esc(s.mobile) + '" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700">Call</a>' +
+                  (waUrl ? '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">WhatsApp</a>' : '') +
+                '</div>'
+              ) : '') +
+            '</div>' +
+            detailsHtml +
           '</div>';
         }).join('');
       }
@@ -3595,35 +3776,45 @@
 
       function renderReadOnlyStockTable(tblEl, items, showOwnerCol) {
         const sizeCols = collectSizeColumns(items);
-        let html = '<thead><tr class="bg-slate-100 text-slate-700 text-xs uppercase font-extrabold whitespace-nowrap">' +
-          (showOwnerCol ? '<th class="py-3 px-3 border-b border-indigo-100 text-left">Owner (Name &amp; Mobile)</th>' : '') +
-          '<th class="py-3 px-3 border-b border-indigo-100 text-left">Category</th>' +
-          '<th class="py-3 px-3 border-b border-indigo-100 text-left">Code</th>' +
-          '<th class="py-3 px-3 border-b border-indigo-100 text-left">Color</th>' +
-          sizeCols.map(function (z) { return '<th class="py-3 px-2.5 border-b border-indigo-100">' + esc(z) + '</th>'; }).join('') +
-          '<th class="py-3 px-3 border-b border-indigo-100">Total</th>' +
-          '</tr></thead><tbody class="divide-y divide-indigo-50">';
-        const cols = (showOwnerCol ? 5 : 4) + sizeCols.length;
+        let html = '<thead><tr class="bg-slate-100 text-slate-700 text-xs uppercase font-bold whitespace-nowrap">' +
+          (showOwnerCol ? '<th class="py-2.5 px-3 border-b border-slate-200 text-left">Owner</th>' : '') +
+          '<th class="py-2.5 px-3 border-b border-slate-200 text-left">Color</th>' +
+          sizeCols.map(function (z) { return '<th class="py-2.5 px-2.5 border-b border-slate-200">' + esc(z) + '</th>'; }).join('') +
+          '<th class="py-2.5 px-3 border-b border-slate-200">Total</th>' +
+          '</tr></thead><tbody class="divide-y divide-slate-100">';
+        const cols = (showOwnerCol ? 3 : 2) + sizeCols.length;
+        const colTotals = {};
+        sizeCols.forEach(function (z) { colTotals[z] = 0; });
+        let grandTotal = 0;
         if (items.length === 0) {
           html += '<tr><td colspan="' + cols + '" class="py-8 text-slate-400 text-sm">No stock items found</td></tr>';
         } else {
           items.forEach(function (d) {
+            const sm = getItemSizesMap(d);
+            sizeCols.forEach(function (z) { colTotals[z] += (Number(sm[z]) || 0); });
+            const rowTot = designTotal(d);
+            grandTotal += rowTot;
             const ownerMeta = findUserMeta(d.ownerId);
             const ownerCell = ownerMeta
-              ? '<div class="text-xs font-extrabold text-slate-900">' + esc(ownerMeta.name) + ' <span class="text-indigo-500 font-semibold">@' + esc(d.ownerId) + '</span></div>' +
-                (ownerMeta.mobile ? '<div class="text-[10px] font-bold text-slate-500">' + esc(ownerMeta.mobile) + '</div>' : '')
-              : '<div class="text-xs font-extrabold text-slate-800">@' + esc(d.ownerId) + '</div>';
-            html += '<tr class="hover:bg-indigo-50/40 transition whitespace-nowrap">' +
-              (showOwnerCol ? '<td class="py-3 px-3 text-left">' + ownerCell + '</td>' : '') +
-              '<td class="py-3 px-3 text-left"><span class="inline-block px-2.5 py-1 text-[11px] font-bold rounded-full bg-purple-100 text-purple-800">' + esc(d.category) + '</span></td>' +
-              '<td class="py-3 px-3 text-left"><span class="inline-block px-2.5 py-1 text-xs font-extrabold rounded-lg bg-indigo-100 text-indigo-900">' + esc(getItemCode(d)) + '</span></td>' +
-              '<td class="py-3 px-3 text-left font-bold text-slate-800">' + esc(getItemColor(d)) + '</td>' +
+              ? '<div class="text-xs font-bold text-slate-900">' + esc(ownerMeta.name) + ' <span class="text-indigo-600 font-semibold">@' + esc(d.ownerId) + '</span></div>' +
+                (ownerMeta.mobile ? '<div class="text-[10px] font-medium text-slate-500">' + esc(ownerMeta.mobile) + '</div>' : '')
+              : '<div class="text-xs font-bold text-slate-800">@' + esc(d.ownerId) + '</div>';
+            html += '<tr class="hover:bg-slate-50 transition whitespace-nowrap">' +
+              (showOwnerCol ? '<td class="py-2.5 px-3 text-left">' + ownerCell + '</td>' : '') +
+              '<td class="py-2.5 px-3 text-left font-bold text-slate-800">' + esc(getItemColor(d)) + '</td>' +
               renderSizeColumnCells(d, sizeCols) +
-              '<td class="py-3 px-3 font-extrabold text-indigo-950">' + designTotal(d) + '</td>' +
+              '<td class="py-2.5 px-3 font-extrabold text-slate-900 tabular-nums">' + rowTot + '</td>' +
               '</tr>';
           });
         }
         html += '</tbody>';
+        if (items.length > 0) {
+          html += '<tfoot><tr class="bg-slate-100 border-t-2 border-slate-300 font-extrabold text-slate-900 text-xs whitespace-nowrap">' +
+            (showOwnerCol ? '<td class="py-2.5 px-3 text-left">Total (' + items.length + ')</td><td class="py-2.5 px-3"></td>' : '<td class="py-2.5 px-3 text-left">Total (' + items.length + ' Colors)</td>') +
+            sizeCols.map(function (z) { return '<td class="py-2.5 px-2.5 tabular-nums">' + colTotals[z] + '</td>'; }).join('') +
+            '<td class="py-2.5 px-3 text-sm tabular-nums">' + grandTotal + '</td>' +
+            '</tr></tfoot>';
+        }
         tblEl.innerHTML = html;
       }
 
@@ -3764,10 +3955,14 @@
         if (own.length === 0) {
           designSelect.innerHTML = '<option value="">Add an item first</option>';
         } else {
-          designSelect.innerHTML = own.map(function (d) {
+          designSelect.innerHTML = '<option value="">-- Select Item (Code — Color) --</option>' + own.map(function (d) {
             return '<option value="' + esc(d.id) + '">[' + esc(getItemCode(d)) + '] ' + esc(d.category) + ' — ' + esc(getItemColor(d)) + '</option>';
           }).join('');
-          if (prevSel && own.some(function (d) { return d.id === prevSel; })) designSelect.value = prevSel;
+          if (prevSel && own.some(function (d) { return d.id === prevSel; })) {
+            designSelect.value = prevSel;
+          } else {
+            designSelect.value = '';
+          }
         }
         renderEntrySizesTable();
 
@@ -3789,32 +3984,43 @@
         }
 
         const sizeCols = collectSizeColumns(filtered);
-        let html = '<thead><tr class="bg-slate-100 text-slate-700 text-xs uppercase font-extrabold whitespace-nowrap">' +
-          '<th class="py-3 px-3 border-b border-indigo-100 text-left">Category</th>' +
-          '<th class="py-3 px-3 border-b border-indigo-100 text-left">Code</th>' +
-          '<th class="py-3 px-3 border-b border-indigo-100 text-left">Color</th>' +
-          sizeCols.map(function (z) { return '<th class="py-3 px-2.5 border-b border-indigo-100">' + esc(z) + '</th>'; }).join('') +
-          '<th class="py-3 px-3 border-b border-indigo-100">Total</th>' +
-          '<th class="py-3 px-3 border-b border-indigo-100 no-print">Actions</th></tr></thead><tbody class="divide-y divide-indigo-50">';
-        const cols = 5 + sizeCols.length;
+        let html = '<thead><tr class="bg-slate-100 text-slate-700 text-xs uppercase font-bold whitespace-nowrap">' +
+          '<th class="py-2.5 px-3 border-b border-slate-200 text-left">Color</th>' +
+          sizeCols.map(function (z) { return '<th class="py-2.5 px-2.5 border-b border-slate-200">' + esc(z) + '</th>'; }).join('') +
+          '<th class="py-2.5 px-3 border-b border-slate-200">Total</th>' +
+          '<th class="py-2.5 px-3 border-b border-slate-200 no-print">Actions</th></tr></thead><tbody class="divide-y divide-slate-100">';
+        const cols = 3 + sizeCols.length;
+        const colTotals = {};
+        sizeCols.forEach(function (z) { colTotals[z] = 0; });
+        let grandTotal = 0;
         if (filtered.length === 0) {
           html += '<tr><td colspan="' + cols + '" class="py-8 text-slate-400 text-sm">No items found</td></tr>';
         } else {
           filtered.forEach(function (d) {
-            html += '<tr class="hover:bg-indigo-50/40 transition whitespace-nowrap">' +
-              '<td class="py-3 px-3 text-left"><span class="inline-block px-2.5 py-1 text-[11px] font-bold rounded-full bg-purple-100 text-purple-800">' + esc(d.category) + '</span></td>' +
-              '<td class="py-3 px-3 text-left"><span class="inline-block px-2.5 py-1 text-xs font-extrabold rounded-lg bg-indigo-100 text-indigo-900">' + esc(getItemCode(d)) + '</span></td>' +
-              '<td class="py-3 px-3 text-left font-bold text-slate-800">' + esc(getItemColor(d)) + '</td>' +
+            const sm = getItemSizesMap(d);
+            sizeCols.forEach(function (z) { colTotals[z] += (Number(sm[z]) || 0); });
+            const rowTot = designTotal(d);
+            grandTotal += rowTot;
+            html += '<tr class="hover:bg-slate-50 transition whitespace-nowrap">' +
+              '<td class="py-2.5 px-3 text-left font-bold text-slate-900">' + esc(getItemColor(d)) + '</td>' +
               renderSizeColumnCells(d, sizeCols) +
-              '<td class="py-3 px-3 font-extrabold text-indigo-950">' + designTotal(d) + '</td>' +
-              '<td class="py-3 px-3 no-print"><div class="inline-flex items-center gap-1">' +
-                '<button type="button" data-quick="' + esc(d.id) + '" class="px-2.5 py-1.5 text-xs font-extrabold text-emerald-700 bg-emerald-100 hover:bg-emerald-200 rounded-lg cursor-pointer">+/-</button>' +
-                '<button type="button" data-edit="' + esc(d.id) + '" class="px-2.5 py-1.5 text-xs font-bold text-indigo-700 bg-indigo-100 hover:bg-indigo-200 rounded-lg cursor-pointer">Edit</button>' +
-                '<button type="button" data-del="' + esc(d.id) + '" class="px-2.5 py-1.5 text-xs font-bold text-rose-700 bg-rose-100 hover:bg-rose-200 rounded-lg cursor-pointer">Del</button>' +
+              '<td class="py-2.5 px-3 font-extrabold text-slate-900 tabular-nums">' + rowTot + '</td>' +
+              '<td class="py-2.5 px-3 no-print"><div class="inline-flex items-center gap-1">' +
+                '<button type="button" data-quick="' + esc(d.id) + '" class="px-2.5 py-1 text-xs font-bold text-emerald-700 bg-emerald-100 hover:bg-emerald-200 rounded-md cursor-pointer">+/-</button>' +
+                '<button type="button" data-edit="' + esc(d.id) + '" class="px-2.5 py-1 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md cursor-pointer">Edit</button>' +
+                '<button type="button" data-del="' + esc(d.id) + '" class="px-2.5 py-1 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-md cursor-pointer">Del</button>' +
               '</div></td></tr>';
           });
         }
         html += '</tbody>';
+        if (filtered.length > 0) {
+          html += '<tfoot><tr class="bg-slate-100 border-t-2 border-slate-300 font-extrabold text-slate-900 text-xs whitespace-nowrap">' +
+            '<td class="py-2.5 px-3 text-left">Total (' + filtered.length + ' Colors)</td>' +
+            sizeCols.map(function (z) { return '<td class="py-2.5 px-2.5 tabular-nums">' + colTotals[z] + '</td>'; }).join('') +
+            '<td class="py-2.5 px-3 text-sm tabular-nums">' + grandTotal + '</td>' +
+            '<td class="py-2.5 px-3 no-print"></td>' +
+            '</tr></tfoot>';
+        }
         stockTbl.innerHTML = html;
       }
 
@@ -3825,8 +4031,8 @@
         const prefixHint = currentUser.role === 'hub' ? 'hst_' : 'sst_';
         document.getElementById('staffCreateTitle').textContent = currentUser.role === 'hub' ? 'Add Hub Staff Member' : 'Add Seller Staff Member';
         document.getElementById('staffCreateDesc').innerHTML = currentUser.role === 'hub'
-          ? 'Hub Staff IDs use the <b class="text-purple-700">' + prefixHint + '</b> prefix. They manage ONLY your Hub\'s own stock (Sellers hidden). Login details are emailed automatically.'
-          : 'Seller Staff IDs use the <b class="text-amber-700">' + prefixHint + '</b> prefix. They manage ONLY your own stock. Toggle the switch ON/OFF anytime.';
+          ? 'Enter any custom Hub Staff ID (exact case preserved). They manage ONLY your Hub\'s own stock (Sellers hidden). Login details are emailed automatically.'
+          : 'Enter any custom Seller Staff ID (exact case preserved). They manage ONLY your own stock. Toggle the switch ON/OFF anytime.';
 
         const myStaff = users.filter(function (u) { return u.role === staffRole; });
         const listEl = document.getElementById('myStaffList');
@@ -3977,7 +4183,7 @@
       function renderEntrySizesTable() {
         const d = myManagedDesigns().find(function (x) { return x.id === designSelect.value; });
         if (!d) {
-          entrySizesBody.innerHTML = '<tr><td colspan="3" class="py-6 text-slate-400 text-sm">Select or add an item first</td></tr>';
+          entrySizesBody.innerHTML = '<tr><td colspan="3" class="py-6 text-slate-500 text-sm font-semibold">Please select an Item (Code — Color) above first</td></tr>';
           return;
         }
         const isPlus = entryMode === 'plus';
@@ -4299,6 +4505,8 @@
                 resetOtpUI();
                 applyServerPayload(res, true);
                 lockOverlay.classList.add('hidden'); lockOverlay.classList.remove('flex');
+                const mainEl = document.querySelector('main');
+                if (mainEl) { mainEl.classList.remove('app-enter-anim'); void mainEl.offsetWidth; mainEl.classList.add('app-enter-anim'); }
                 setSyncStatus('online', 'Live Synced');
                 showToast('Admin verified! Welcome, ' + currentUser.name, false);
               }
@@ -4314,6 +4522,8 @@
             resetOtpUI();
             applyServerPayload(buildLocalScopedPayload(db, found), true);
             lockOverlay.classList.add('hidden'); lockOverlay.classList.remove('flex');
+                const mainEl = document.querySelector('main');
+                if (mainEl) { mainEl.classList.remove('app-enter-anim'); void mainEl.offsetWidth; mainEl.classList.add('app-enter-anim'); }
             setSyncStatus('online', 'Demo Mode');
             showToast('Admin verified! Welcome, ' + currentUser.name, false);
           }
@@ -4351,6 +4561,8 @@
               resetOtpUI();
               applyServerPayload(res, true);
               lockOverlay.classList.add('hidden'); lockOverlay.classList.remove('flex');
+                const mainEl = document.querySelector('main');
+                if (mainEl) { mainEl.classList.remove('app-enter-anim'); void mainEl.offsetWidth; mainEl.classList.add('app-enter-anim'); }
               setSyncStatus('online', 'Live Synced');
               if (!isSilentRestore) showToast('Welcome, ' + currentUser.name, false);
               return true;
@@ -4378,6 +4590,8 @@
         resetOtpUI();
         applyServerPayload(buildLocalScopedPayload(db, found), true);
         lockOverlay.classList.add('hidden'); lockOverlay.classList.remove('flex');
+                const mainEl = document.querySelector('main');
+                if (mainEl) { mainEl.classList.remove('app-enter-anim'); void mainEl.offsetWidth; mainEl.classList.add('app-enter-anim'); }
         setSyncStatus('online', 'Demo Mode');
         if (!isSilentRestore) showToast('Welcome, ' + currentUser.name, false);
         return true;
@@ -5043,6 +5257,13 @@
       });
       document.getElementById('saTabUpdated').addEventListener('click', function () {
         saModalTab = 'updated';
+        renderSellerActivityModal();
+      });
+      document.getElementById('saModalBody').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-sa-toggle-details]');
+        if (!btn) return;
+        const sid = btn.getAttribute('data-sa-toggle-details');
+        saExpandedSellers[sid] = !saExpandedSellers[sid];
         renderSellerActivityModal();
       });
 
@@ -6022,6 +6243,15 @@
         showLoginScreen();
       }
       init();
+      /* ---------- Dismiss Brief Launch Splash ---------- */
+      (function () {
+        const sp = document.getElementById('appSplash');
+        if (!sp) return;
+        setTimeout(function () {
+          sp.classList.add('splash-hide');
+          setTimeout(function () { sp.style.display = 'none'; }, 260);
+        }, 420);
+      })();
     })();
   </script>
 </body>
