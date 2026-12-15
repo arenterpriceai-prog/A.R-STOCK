@@ -366,6 +366,12 @@
             <button type="button" id="openNotUpdatedSellersBtn" class="px-3.5 py-2 text-xs font-extrabold rounded-xl bg-rose-50 text-rose-800 border border-rose-300 hover:bg-rose-100 shadow-xs cursor-pointer transition">
               Not Updated Today (0)
             </button>
+            <button type="button" id="openManagerRadarBtn" class="px-3.5 py-2 text-xs font-extrabold rounded-xl bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 shadow-xs cursor-pointer transition">
+              Restock &amp; Radar (0)
+            </button>
+            <button type="button" id="sendDailyAdminWaBtn" class="px-3.5 py-2 text-xs font-extrabold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs cursor-pointer transition">
+              Daily WA Summary
+            </button>
           </div>
         </div>
 
@@ -1319,6 +1325,60 @@
     </div>
   </div>
 
+
+  <!-- ==================== MANAGER RESTOCK, INACTIVE & CALL LOG RADAR MODAL ==================== -->
+  <div id="managerRadarModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-3 sm:p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-bold">Restock, Inactive Sellers &amp; Call Follow-Up Radar</h3>
+          <p id="radarModalSub" class="text-xs text-slate-300 mt-0.5">Track low-stock alerts, inactive sellers, and daily call logs</p>
+        </div>
+        <button type="button" id="closeManagerRadarBtn" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-white/15 hover:bg-white/25 text-white cursor-pointer">Close</button>
+      </div>
+      <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center gap-2">
+        <button type="button" id="radarTabRestock" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white cursor-pointer">Needs Restock (0)</button>
+        <button type="button" id="radarTabInactive" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-700 border border-slate-300 cursor-pointer">Inactive 3+ Days (0)</button>
+        <button type="button" id="radarTabCallLogs" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-700 border border-slate-300 cursor-pointer">Today's Call Logs (0)</button>
+      </div>
+      <div id="radarModalBody" class="p-4 space-y-2.5 overflow-y-auto flex-1 bg-slate-50/50"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LOG CALL FOLLOW-UP MODAL ==================== -->
+  <div id="callLogModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold">Log Call Follow-Up</h3>
+          <p id="callLogTargetLabel" class="text-[11px] text-slate-300"></p>
+        </div>
+        <button type="button" id="closeCallLogBtn" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-white/15 hover:bg-white/25 cursor-pointer">Close</button>
+      </div>
+      <form id="callLogForm" class="p-4 space-y-3.5">
+        <input type="hidden" id="callLogTargetId">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Call Status</label>
+          <div id="callStatusPills" class="flex flex-wrap gap-1.5">
+            <button type="button" data-call-status="Called" class="px-3 py-1.5 text-xs font-bold rounded-lg border cursor-pointer bg-slate-900 text-white border-slate-900">Called</button>
+            <button type="button" data-call-status="No Answer" class="px-3 py-1.5 text-xs font-bold rounded-lg border cursor-pointer bg-white text-slate-700 border-slate-300">No Answer</button>
+            <button type="button" data-call-status="Will Update" class="px-3 py-1.5 text-xs font-bold rounded-lg border cursor-pointer bg-white text-slate-700 border-slate-300">Will Update</button>
+            <button type="button" data-call-status="Needs Stock" class="px-3 py-1.5 text-xs font-bold rounded-lg border cursor-pointer bg-white text-slate-700 border-slate-300">Needs Stock</button>
+            <button type="button" data-call-status="Issue" class="px-3 py-1.5 text-xs font-bold rounded-lg border cursor-pointer bg-white text-slate-700 border-slate-300">Issue</button>
+          </div>
+        </div>
+        <div>
+          <label for="callLogNoteInput" class="block text-xs font-bold text-slate-700 mb-1">Short Note (Optional)</label>
+          <input id="callLogNoteInput" type="text" maxlength="160" placeholder="e.g. Will update by 7 PM / Needs Code A Red 32" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500 select-text">
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="cancelCallLogBtn" class="px-3.5 py-2 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">Cancel</button>
+          <button type="submit" id="saveCallLogBtn" class="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg cursor-pointer">Save Follow-Up</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Transfer Confirmation Modal (Double Safety) -->
   <div id="transferConfirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-indigo-950/70 backdrop-blur-sm p-4 no-print">
     <div class="bg-white rounded-xl shadow-2xl border border-amber-300 w-full max-w-md overflow-hidden">
@@ -1433,6 +1493,7 @@
       let users = [];
       let todayStats = null;
       let sellerOrders = [];
+      let callLogs = [];
       let sellerOrderStatus = null;
       let serverTodayDate = '';
       let serverYesterdayDate = '';
@@ -2281,6 +2342,7 @@
         users = Array.isArray(data.users) ? data.users : [];
         todayStats = data.todayStats || null;
         sellerOrders = Array.isArray(data.sellerOrders) ? data.sellerOrders : [];
+        callLogs = Array.isArray(data.callLogs) ? data.callLogs : [];
         sellerOrderStatus = data.sellerOrderStatus || null;
         serverTodayDate = data.todayDate || '';
         serverYesterdayDate = data.yesterdayDate || '';
@@ -2524,6 +2586,12 @@
             notUpdBtn.textContent = 'All Sellers Updated Today';
             notUpdBtn.className = 'px-3.5 py-2 text-xs font-extrabold rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 shadow-xs cursor-pointer transition';
           }
+        }
+        const radarBtn = document.getElementById('openManagerRadarBtn');
+        if (radarBtn && typeof getManagerRadarData === 'function') {
+          const rd = getManagerRadarData();
+          const totalAlerts = rd.restockList.length + rd.inactiveList.length;
+          radarBtn.textContent = 'Restock & Radar (' + totalAlerts + ')';
         }
         const sellers = users.filter(function (u) { return u.role === 'seller'; });
         return hubs.map(function (hub) {
@@ -3572,17 +3640,258 @@
                   (st.updatedToday ? ('Updated Today at ' + esc(st.lastTimeStr) + ' (' + st.todayCount + (st.todayCount === 1 ? ' entry' : ' entries') + ')') : ('Not updated today • Last: ' + esc(st.lastFullStr))) +
                 '</div>' +
                 pmBadges +
+                getTodayCallBadgeHtml(s.userId) +
               '</div>' +
-              (s.mobile ? (
-                '<div class="flex items-center gap-1.5 shrink-0">' +
-                  '<a href="tel:' + esc(s.mobile) + '" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700">Call</a>' +
-                  (waUrl ? '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">WhatsApp</a>' : '') +
-                '</div>'
-              ) : '') +
+              '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+                (s.mobile ? '<a href="tel:' + esc(s.mobile) + '" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">Call</a>' : '') +
+                (waUrl ? '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">WhatsApp</a>' : '') +
+                '<button type="button" data-open-call-log="' + esc(s.userId) + '" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">Log Call</button>' +
+              '</div>' +
             '</div>' +
             detailsHtml +
           '</div>';
         }).join('');
+      }
+
+
+      function getTodayCallBadgeHtml(userId) {
+        const tIso = serverTodayDate || getLocalIsoDate(0);
+        const uid = String(userId || '').toLowerCase();
+        const latest = (callLogs || []).find(function (c) {
+          return c.date === tIso && String(c.sellerId || '').toLowerCase() === uid;
+        });
+        if (!latest) return '';
+        const tStr = latest.updatedAt ? (function () {
+          const d = new Date(latest.updatedAt);
+          return isNaN(d.getTime()) ? '' : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        })() : '';
+        const tone = latest.status === 'No Answer' || latest.status === 'Issue'
+          ? 'bg-amber-100 text-amber-900 border-amber-300'
+          : (latest.status === 'Needs Stock' ? 'bg-sky-100 text-sky-900 border-sky-300' : 'bg-slate-100 text-slate-800 border-slate-300');
+        return '<div class="mt-1.5 inline-flex flex-wrap items-center gap-1 px-2 py-0.5 text-[10px] font-bold rounded-md border ' + tone + '">' +
+          '<span>Follow-Up: ' + esc(latest.status) + '</span>' +
+          (tStr ? '<span class="opacity-75">&bull; ' + esc(tStr) + '</span>' : '') +
+          (latest.note ? '<span class="font-medium">&mdash; ' + esc(latest.note) + '</span>' : '') +
+          (latest.loggedBy ? '<span class="opacity-70">(' + esc(latest.loggedBy.split(' (')[0]) + ')</span>' : '') +
+        '</div>';
+      }
+
+      let radarModalTab = 'restock';
+      function getManagerRadarData() {
+        const tIso = serverTodayDate || getLocalIsoDate(0);
+        const activeAccounts = (users || []).filter(function (u) {
+          return (u.role === 'hub' || u.role === 'seller') && !u.isBlocked;
+        });
+        const restockList = [];
+        activeAccounts.forEach(function (acc) {
+          const oid = acc.userId.toLowerCase();
+          const lowItems = [];
+          (designs || []).forEach(function (d) {
+            if (String(d.ownerId || '').toLowerCase() !== oid) return;
+            const sm = getItemSizesMap(d);
+            const lowSz = getItemSizes(d).filter(function (z) { return (Number(sm[z]) || 0) < lowStockThreshold; });
+            if (lowSz.length > 0) {
+              lowItems.push(getDisplayName(d) + ' [' + lowSz.map(function (z) { return z + ':' + (Number(sm[z]) || 0); }).join(', ') + ']');
+            }
+          });
+          if (lowItems.length > 0) {
+            restockList.push({ user: acc, lowItems: lowItems });
+          }
+        });
+        restockList.sort(function (a, b) { return b.lowItems.length - a.lowItems.length; });
+
+        const threeDaysAgoMs = Date.now() - 3 * 86400000;
+        const activeSellers = (users || []).filter(function (u) { return u.role === 'seller' && !u.isBlocked; });
+        const inactiveList = [];
+        activeSellers.forEach(function (s) {
+          const sid = s.userId.toLowerCase();
+          const lastEntry = (history || []).filter(function (h) {
+            return h && String(h.ownerId || '').toLowerCase() === sid;
+          }).sort(function (a, b) {
+            return (new Date(b.timestamp).getTime() || 0) - (new Date(a.timestamp).getTime() || 0);
+          })[0] || null;
+          const lastMs = lastEntry && lastEntry.timestamp ? (new Date(lastEntry.timestamp).getTime() || 0) : 0;
+          if (!lastMs || lastMs < threeDaysAgoMs) {
+            const lastStr = lastMs ? new Date(lastMs).toLocaleDateString([], { day: '2-digit', month: 'short' }) : 'No recent update';
+            inactiveList.push({ user: s, lastStr: lastStr });
+          }
+        });
+
+        const todayLogs = (callLogs || []).filter(function (c) { return c.date === tIso; });
+        return { restockList: restockList, inactiveList: inactiveList, todayLogs: todayLogs };
+      }
+
+      function renderManagerRadarModal() {
+        const rd = getManagerRadarData();
+        const tRes = document.getElementById('radarTabRestock');
+        const tIna = document.getElementById('radarTabInactive');
+        const tLog = document.getElementById('radarTabCallLogs');
+        const body = document.getElementById('radarModalBody');
+        if (!body) return;
+
+        if (tRes) {
+          tRes.textContent = 'Needs Restock (' + rd.restockList.length + ')';
+          tRes.className = radarModalTab === 'restock' ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white cursor-pointer' : 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-700 border border-slate-300 cursor-pointer';
+        }
+        if (tIna) {
+          tIna.textContent = 'Inactive 3+ Days (' + rd.inactiveList.length + ')';
+          tIna.className = radarModalTab === 'inactive' ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-rose-600 text-white cursor-pointer' : 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-rose-700 border border-rose-300 cursor-pointer';
+        }
+        if (tLog) {
+          tLog.textContent = "Today's Call Logs (" + rd.todayLogs.length + ')';
+          tLog.className = radarModalTab === 'logs' ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white cursor-pointer' : 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-emerald-700 border border-emerald-300 cursor-pointer';
+        }
+
+        if (radarModalTab === 'logs') {
+          if (rd.todayLogs.length === 0) {
+            body.innerHTML = '<div class="py-10 text-center text-sm font-semibold text-slate-400">No follow-up calls logged today yet.</div>';
+            return;
+          }
+          body.innerHTML = rd.todayLogs.map(function (c) {
+            const tStr = c.updatedAt ? (function () {
+              const d = new Date(c.updatedAt);
+              return isNaN(d.getTime()) ? '' : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            })() : '';
+            return '<div class="bg-white rounded-xl p-3.5 border border-slate-200 flex flex-wrap items-center justify-between gap-2">' +
+              '<div class="space-y-0.5">' +
+                '<div class="text-sm font-bold text-slate-900">' + esc(c.sellerName) + ' <span class="text-xs font-semibold text-indigo-600">@' + esc(c.sellerId) + '</span> ' +
+                  '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-slate-900 text-white">' + esc(c.status) + '</span>' +
+                '</div>' +
+                (c.note ? '<div class="text-xs text-slate-700">' + esc(c.note) + '</div>' : '') +
+                '<div class="text-[11px] text-slate-500">Logged by <b>' + esc(c.loggedBy) + '</b>' + (tStr ? ' &bull; ' + esc(tStr) : '') + '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+          return;
+        }
+
+        if (radarModalTab === 'restock') {
+          if (rd.restockList.length === 0) {
+            body.innerHTML = '<div class="py-10 text-center text-sm font-bold text-emerald-700">No Hub or Seller has low stock (&lt;' + lowStockThreshold + ' pcs) right now!</div>';
+            return;
+          }
+          body.innerHTML = rd.restockList.map(function (item) {
+            const u = item.user;
+            const digits = String(u.mobile || '').replace(/\D/g, '');
+            const waPhone = digits.length === 10 ? ('91' + digits) : (digits.length >= 11 ? digits : '');
+            const waMsg = encodeURIComponent('Hello ' + u.name + ', some sizes in your A.R ENTERPRISES stock are running low (' + item.lowItems.slice(0, 3).join('; ') + '). Please let us know if you need restock.');
+            const waUrl = waPhone ? ('https://wa.me/' + waPhone + '?text=' + waMsg) : '';
+            return '<div class="bg-white rounded-xl p-3.5 border border-amber-200 shadow-xs space-y-2">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div>' +
+                  '<div class="text-sm font-bold text-slate-900">' + esc(u.name) + ' <span class="text-xs font-semibold text-indigo-600">@' + esc(u.userId) + '</span> ' +
+                    '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-slate-100 text-slate-700 uppercase">' + esc(u.role) + '</span>' +
+                  '</div>' +
+                  '<div class="text-xs text-slate-500">' + (u.mobile ? esc(u.mobile) : 'No mobile') + ' &bull; <b class="text-amber-700">' + item.lowItems.length + ' low-stock items</b></div>' +
+                  getTodayCallBadgeHtml(u.userId) +
+                '</div>' +
+                '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+                  (u.mobile ? '<a href="tel:' + esc(u.mobile) + '" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">Call</a>' : '') +
+                  (waUrl ? '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">WhatsApp</a>' : '') +
+                  '<button type="button" data-open-call-log="' + esc(u.userId) + '" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">Log Call</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex flex-wrap gap-1.5 pt-1 border-t border-slate-100">' +
+                item.lowItems.slice(0, 8).map(function (txt) {
+                  return '<span class="px-2 py-0.5 text-[11px] font-semibold rounded bg-amber-50 text-amber-900 border border-amber-200">' + esc(txt) + '</span>';
+                }).join('') +
+                (item.lowItems.length > 8 ? '<span class="px-2 py-0.5 text-[11px] font-bold text-slate-500">+' + (item.lowItems.length - 8) + ' more</span>' : '') +
+              '</div>' +
+            '</div>';
+          }).join('');
+          return;
+        }
+
+        if (rd.inactiveList.length === 0) {
+          body.innerHTML = '<div class="py-10 text-center text-sm font-bold text-emerald-700">All active sellers have had stock movement in the last 3 days!</div>';
+          return;
+        }
+        body.innerHTML = rd.inactiveList.map(function (item) {
+          const s = item.user;
+          const parentHubObj = (users || []).find(function (u) { return String(u.userId || '').toLowerCase() === String(s.parentHub || '').toLowerCase(); });
+          const hubLabel = parentHubObj ? parentHubObj.name : (s.parentHub || 'Unassigned');
+          const digits = String(s.mobile || '').replace(/\D/g, '');
+          const waPhone = digits.length === 10 ? ('91' + digits) : (digits.length >= 11 ? digits : '');
+          const waMsg = encodeURIComponent('Hello ' + s.name + ', we noticed no stock updates in your A.R ENTERPRISES account for the last 3 days. Please let us know if you need any stock or help.');
+          const waUrl = waPhone ? ('https://wa.me/' + waPhone + '?text=' + waMsg) : '';
+          return '<div class="bg-white rounded-xl p-3.5 border border-rose-200 shadow-xs flex flex-wrap items-center justify-between gap-2">' +
+            '<div>' +
+              '<div class="text-sm font-bold text-slate-900">' + esc(s.name) + ' <span class="text-xs font-semibold text-indigo-600">@' + esc(s.userId) + '</span></div>' +
+              '<div class="text-xs text-slate-600">Hub: <b>' + esc(hubLabel) + '</b> &bull; Last activity: <b class="text-rose-700">' + esc(item.lastStr) + '</b></div>' +
+              getTodayCallBadgeHtml(s.userId) +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+              (s.mobile ? '<a href="tel:' + esc(s.mobile) + '" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">Call</a>' : '') +
+              (waUrl ? '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">WhatsApp</a>' : '') +
+              '<button type="button" data-open-call-log="' + esc(s.userId) + '" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">Log Call</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      let selectedCallStatus = 'Called';
+      function openCallLogModal(targetUserId) {
+        const u = (users || []).find(function (x) { return String(x.userId || '').toLowerCase() === String(targetUserId || '').toLowerCase(); });
+        if (!u) return;
+        document.getElementById('callLogTargetId').value = u.userId;
+        document.getElementById('callLogTargetLabel').textContent = u.name + ' (@' + u.userId + ')' + (u.mobile ? ' • ' + u.mobile : '');
+        document.getElementById('callLogNoteInput').value = '';
+        selectedCallStatus = 'Called';
+        document.querySelectorAll('[data-call-status]').forEach(function (b) {
+          const on = b.getAttribute('data-call-status') === selectedCallStatus;
+          b.className = 'px-3 py-1.5 text-xs font-bold rounded-lg border cursor-pointer ' +
+            (on ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300');
+        });
+        const m = document.getElementById('callLogModal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+      }
+
+      function sendDailyAdminWhatsAppSummary() {
+        const activeSellers = (users || []).filter(function (u) { return u.role === 'seller' && !u.isBlocked; });
+        let updCount = 0;
+        activeSellers.forEach(function (s) { if (getSellerUpdateStatus(s).updatedToday) updCount++; });
+        const notUpdCount = activeSellers.length - updCount;
+        const rd = getManagerRadarData();
+        const weekRep = buildWeeklyReportRows(0);
+        const topSellers = weekRep.rows.filter(function (r) { return r.isTopSeller; });
+        const topLine = topSellers.length > 0
+          ? topSellers.map(function (t) { return t.seller.name + ' (' + t.orders + ' orders)'; }).join(', ')
+          : 'No submissions yet';
+        const plusVal = document.getElementById('admTodayPlus') ? document.getElementById('admTodayPlus').textContent : '0';
+        const minusVal = document.getElementById('admTodayMinus') ? document.getElementById('admTodayMinus').textContent : '0';
+        const totalStk = document.getElementById('admTotalStock') ? document.getElementById('admTotalStock').textContent : '0';
+
+        const lines = [
+          '*A.R ENTERPRISES — Daily Operations Summary*',
+          'Date: ' + todayKey() + ' | By: ' + (currentUser ? currentUser.name : 'Manager'),
+          '',
+          '*1. Live Network Stock*',
+          '• Total Hub+Seller Stock: ' + totalStk + ' pcs',
+          '• Today Plus: +' + plusVal + ' pcs | Today Minus: -' + minusVal + ' pcs',
+          '• Low-Stock Accounts (<' + lowStockThreshold + '): ' + rd.restockList.length,
+          '',
+          '*2. Seller Daily Updates*',
+          '• Updated Today: ' + updCount + ' / ' + activeSellers.length,
+          '• Not Updated Today: ' + notUpdCount,
+          '• Inactive (3+ Days): ' + rd.inactiveList.length,
+          '',
+          '*3. Weekly Orders Highlight (This Week)*',
+          '• Top Seller: ' + topLine,
+          '',
+          '*4. Follow-Up Calls Logged Today: ' + rd.todayLogs.length + '*'
+        ];
+        rd.todayLogs.slice(0, 6).forEach(function (c) {
+          lines.push('• ' + c.sellerName + ': ' + c.status + (c.note ? ' (' + c.note + ')' : ''));
+        });
+
+        const adminUser = (users || []).find(function (u) { return u.role === 'admin' && u.mobile; });
+        const rawPhone = (adminUser && adminUser.mobile) || supportPhoneSetting || '';
+        const digits = String(rawPhone).replace(/\D/g, '');
+        const waPhone = digits.length === 10 ? ('91' + digits) : (digits.length >= 11 ? digits : '');
+        const url = waPhone
+          ? ('https://wa.me/' + waPhone + '?text=' + encodeURIComponent(lines.join('\n')))
+          : ('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')));
+        window.open(url, '_blank', 'noopener,noreferrer');
       }
 
       function renderAdminView() {
@@ -5260,11 +5569,88 @@
         renderSellerActivityModal();
       });
       document.getElementById('saModalBody').addEventListener('click', function (e) {
+        const logBtn = e.target.closest('[data-open-call-log]');
+        if (logBtn) { openCallLogModal(logBtn.getAttribute('data-open-call-log')); return; }
         const btn = e.target.closest('[data-sa-toggle-details]');
         if (!btn) return;
         const sid = btn.getAttribute('data-sa-toggle-details');
         saExpandedSellers[sid] = !saExpandedSellers[sid];
         renderSellerActivityModal();
+      });
+
+      document.getElementById('openManagerRadarBtn').addEventListener('click', function () {
+        radarModalTab = 'restock';
+        renderManagerRadarModal();
+        const m = document.getElementById('managerRadarModal'); m.classList.remove('hidden'); m.classList.add('flex');
+      });
+      document.getElementById('closeManagerRadarBtn').addEventListener('click', function () {
+        const m = document.getElementById('managerRadarModal'); m.classList.add('hidden'); m.classList.remove('flex');
+      });
+      document.getElementById('managerRadarModal').addEventListener('click', function (e) {
+        if (e.target === this) { this.classList.add('hidden'); this.classList.remove('flex'); }
+      });
+      document.getElementById('radarTabRestock').addEventListener('click', function () { radarModalTab = 'restock'; renderManagerRadarModal(); });
+      document.getElementById('radarTabInactive').addEventListener('click', function () { radarModalTab = 'inactive'; renderManagerRadarModal(); });
+      document.getElementById('radarTabCallLogs').addEventListener('click', function () { radarModalTab = 'logs'; renderManagerRadarModal(); });
+      document.getElementById('radarModalBody').addEventListener('click', function (e) {
+        const logBtn = e.target.closest('[data-open-call-log]');
+        if (logBtn) openCallLogModal(logBtn.getAttribute('data-open-call-log'));
+      });
+
+      document.getElementById('sendDailyAdminWaBtn').addEventListener('click', sendDailyAdminWhatsAppSummary);
+
+      function closeCallLogModal() {
+        const m = document.getElementById('callLogModal'); m.classList.add('hidden'); m.classList.remove('flex');
+      }
+      document.getElementById('closeCallLogBtn').addEventListener('click', closeCallLogModal);
+      document.getElementById('cancelCallLogBtn').addEventListener('click', closeCallLogModal);
+      document.getElementById('callLogModal').addEventListener('click', function (e) {
+        if (e.target === this) closeCallLogModal();
+      });
+      document.getElementById('callStatusPills').addEventListener('click', function (e) {
+        const b = e.target.closest('[data-call-status]');
+        if (!b) return;
+        selectedCallStatus = b.getAttribute('data-call-status');
+        document.querySelectorAll('[data-call-status]').forEach(function (btn) {
+          const on = btn.getAttribute('data-call-status') === selectedCallStatus;
+          btn.className = 'px-3 py-1.5 text-xs font-bold rounded-lg border cursor-pointer ' +
+            (on ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300');
+        });
+      });
+      document.getElementById('callLogForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const targetUserId = document.getElementById('callLogTargetId').value.trim();
+        const note = document.getElementById('callLogNoteInput').value.trim();
+        if (!targetUserId) return;
+        await withBtnLock(document.getElementById('saveCallLogBtn'), 'Saving...', async function () {
+          if (isGasMode) {
+            try {
+              const res = await runGas('saveCallFollowUp', sessionAuth.userId, sessionAuth.password, {
+                targetUserId: targetUserId, status: selectedCallStatus, note: note
+              });
+              if (res && res.success) {
+                applyServerPayload(res, false);
+                closeCallLogModal();
+                renderSellerActivityModal();
+                renderManagerRadarModal();
+                showToast('Call follow-up saved!', false);
+              }
+            } catch (err) { showToast(err.message || 'Failed to save follow-up', true); }
+            return;
+          }
+          const u = (users || []).find(function (x) { return x.userId === targetUserId; });
+          callLogs.unshift({
+            id: 'CL_' + Date.now(), date: serverTodayDate || getLocalIsoDate(0),
+            sellerId: targetUserId, sellerName: u ? u.name : targetUserId,
+            hubId: u ? (u.parentHub || u.userId) : '', status: selectedCallStatus,
+            note: note, loggedBy: currentUser.name + ' (@' + currentUser.userId + ')',
+            updatedAt: new Date().toISOString()
+          });
+          closeCallLogModal();
+          renderSellerActivityModal();
+          renderManagerRadarModal();
+          showToast('Call follow-up saved [Demo]', false);
+        });
       });
 
       document.getElementById('closeTrSuccessBtn').addEventListener('click', function () {
