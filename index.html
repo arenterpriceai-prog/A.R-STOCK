@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#6366f1">
+  <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="A.R ENTERPRISES">
@@ -18,8 +18,9 @@
       -webkit-tap-highlight-color: transparent;
     }
     .brand-gradient {
-      background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+      background: #0f172a;
     }
+    table { font-variant-numeric: tabular-nums; }
     .tab-panel { display: none; animation: fadeSlide 0.14s ease-out; }
     .tab-panel.active { display: block; }
     @keyframes fadeSlide {
@@ -30,8 +31,8 @@
     input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
     input[type="number"] { -moz-appearance: textfield; }
     .thin-scroll::-webkit-scrollbar { height: 6px; }
-    .thin-scroll::-webkit-scrollbar-track { background: #eef2ff; border-radius: 9999px; }
-    .thin-scroll::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 9999px; }
+    .thin-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
 
     .perm-switch {
       position: relative;
@@ -77,7 +78,7 @@
     .print-only-header { display: none; }
   </style>
 </head>
-<body class="bg-gradient-to-br from-indigo-50 via-purple-50/50 to-pink-50/40 text-slate-800 min-h-screen antialiased select-none">
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased select-none">
 
   <!-- ==================== TOAST NOTIFICATIONS ==================== -->
   <div id="toastWrap" class="fixed top-4 left-1/2 -translate-x-1/2 z-[80] pointer-events-none w-[92%] max-w-sm flex flex-col items-center gap-2 no-print"></div>
@@ -89,32 +90,27 @@
   </div>
 
   <!-- ==================== LOGIN SCREEN ==================== -->
-  <div id="lockOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-indigo-950 via-purple-900 to-fuchsia-900 p-4 overflow-y-auto">
-    <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-pink-500/25 blur-3xl"></div>
-      <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-indigo-400/25 blur-3xl"></div>
-    </div>
-
-    <form id="lockForm" class="relative w-full max-w-sm bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/60 p-6 sm:p-7 space-y-5 my-auto">
-      <div class="flex flex-col items-center text-center space-y-2.5">
-        <div class="w-16 h-16 rounded-2xl brand-gradient text-white flex items-center justify-center shadow-lg shadow-purple-500/35 font-extrabold text-xl tracking-tight">
+  <div id="lockOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900 p-4 overflow-y-auto">
+    <form id="lockForm" class="relative w-full max-w-sm bg-white rounded-xl shadow-2xl border border-slate-200 p-6 sm:p-7 space-y-5 my-auto">
+      <div class="flex flex-col items-center text-center space-y-2">
+        <div class="w-12 h-12 rounded-lg bg-slate-900 text-white flex items-center justify-center font-extrabold text-lg tracking-tight">
           AR
         </div>
         <div>
-          <h2 class="text-xl font-extrabold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent tracking-wide">A.R ENTERPRISES</h2>
-          <p class="text-xs font-semibold text-slate-500 mt-0.5">Stock, Hub, Seller &amp; Manager Portal</p>
+          <h2 class="text-lg font-extrabold text-slate-900 tracking-tight">A.R ENTERPRISES</h2>
+          <p class="text-xs font-medium text-slate-500 mt-0.5">Inventory &amp; Distribution Management</p>
         </div>
       </div>
 
       <div class="space-y-3">
         <div>
           <label for="uidInput" class="block text-xs font-bold text-indigo-950 mb-1">User ID</label>
-          <input type="text" id="uidInput" autocomplete="username" placeholder="admin / mhub / hub_ / slr_ / manager" required class="w-full px-4 py-3 text-sm font-semibold bg-indigo-50/60 border border-indigo-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white transition select-text">
+          <input type="text" id="uidInput" autocomplete="username" placeholder="Enter exact User ID (case-sensitive)" required class="w-full px-4 py-3 text-sm font-semibold bg-indigo-50/60 border border-indigo-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white transition select-text">
         </div>
         <div>
           <label for="pwInput" class="block text-xs font-bold text-indigo-950 mb-1">Password</label>
           <div class="relative">
-            <input type="password" id="pwInput" autocomplete="current-password" placeholder="Enter password" required class="w-full px-4 py-3 pr-12 text-sm font-semibold bg-indigo-50/60 border border-indigo-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white transition select-text">
+            <input type="password" id="pwInput" autocomplete="current-password" placeholder="Enter password" required class="w-full px-4 py-3 pr-12 text-sm font-semibold bg-indigo-50/60 border border-indigo-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white transition select-text">
             <button type="button" id="togglePwBtn" aria-label="Show password" class="absolute inset-y-0 right-0 px-4 text-indigo-400 hover:text-purple-600 flex items-center cursor-pointer">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -127,12 +123,12 @@
 
       <p id="lockMsg" class="text-xs font-semibold text-rose-600 min-h-[1rem] text-center"></p>
 
-      <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 px-4 text-sm font-bold text-white brand-gradient hover:brightness-105 active:scale-[0.98] disabled:opacity-60 rounded-2xl shadow-lg shadow-purple-500/30 transition cursor-pointer">
+      <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 px-4 text-sm font-bold text-white brand-gradient hover:brightness-105 active:scale-[0.98] disabled:opacity-60 rounded-xl shadow-lg shadow-purple-500/30 transition cursor-pointer">
         Sign In
       </button>
 
       <!-- Admin 2-Step Gmail OTP Verification Box -->
-      <div id="otpStepBox" class="hidden space-y-3 bg-indigo-50/80 border border-indigo-200 rounded-2xl p-4">
+      <div id="otpStepBox" class="hidden space-y-3 bg-indigo-50/80 border border-indigo-200 rounded-xl p-4">
         <div class="text-center space-y-1">
           <span class="inline-block px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-indigo-600 text-white">2-Step Admin Security</span>
           <p id="otpSentHint" class="text-xs font-bold text-indigo-950">6-digit OTP sent to your Gmail</p>
@@ -151,7 +147,7 @@
       </div>
 
       <!-- 1-Tap Demo Login Buttons (Offline Preview Mode) -->
-      <div id="demoHintBox" class="hidden bg-indigo-50/80 border border-indigo-100 rounded-2xl p-3 text-[11px] text-indigo-950 space-y-2">
+      <div id="demoHintBox" class="hidden bg-indigo-50/80 border border-indigo-100 rounded-xl p-3 text-[11px] text-indigo-950 space-y-2">
         <p class="font-extrabold text-indigo-700 text-center">1-Tap Interactive Demo Login (All 6 Roles)</p>
         <div class="grid grid-cols-2 gap-1.5">
           <button type="button" data-demo-login="admin|143143" class="py-2 px-2 rounded-xl bg-white border border-indigo-200 font-bold text-indigo-700 hover:bg-indigo-100 active:scale-95 transition cursor-pointer">
@@ -178,41 +174,50 @@
   </div>
 
   <!-- ==================== TOP APP BAR ==================== -->
-  <header class="sticky top-0 z-30 brand-gradient text-white shadow-lg shadow-purple-900/15 no-print">
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+  <header class="sticky top-0 z-30 bg-slate-900 border-b border-slate-800 text-white shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center shrink-0 font-extrabold text-sm shadow-inner">AR</div>
+        <div class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 font-bold text-xs tracking-wider text-white">AR</div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-lg font-extrabold tracking-wide leading-tight truncate">A.R ENTERPRISES</h1>
-          <div class="flex items-center gap-1.5 text-[11px] text-white/90">
-            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse shrink-0"></span>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight truncate text-white">A.R ENTERPRISES</h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-300">
+            <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
             <span id="syncText" class="truncate">Connecting...</span>
-            <span class="text-white/50">&bull;</span>
-            <span id="userBadge" class="truncate font-bold text-yellow-200"></span>
+            <span class="text-slate-600">&bull;</span>
+            <span id="userBadge" class="truncate font-semibold text-slate-200"></span>
           </div>
         </div>
       </div>
 
-      <nav id="desktopNav" class="hidden md:flex items-center gap-1 bg-white/15 backdrop-blur-sm p-1 rounded-xl border border-white/20"></nav>
+      <nav id="desktopNav" class="hidden md:flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700"></nav>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" id="refreshBtn" title="Refresh Live Data" class="inline-flex items-center justify-center gap-1 px-2.5 h-9 rounded-xl bg-emerald-400/25 hover:bg-emerald-400/40 border border-emerald-200/50 active:scale-95 disabled:opacity-60 transition cursor-pointer text-xs font-extrabold text-white">
-          <svg id="refreshIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+        <button type="button" id="refreshBtn" title="Refresh Live Data" class="inline-flex items-center justify-center gap-1.5 px-2.5 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 active:scale-95 disabled:opacity-60 transition cursor-pointer text-xs font-semibold text-slate-100">
+          <svg id="refreshIcon" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
           <span class="hidden sm:inline">Refresh</span>
         </button>
-        <button type="button" id="supportHelpBtn" title="Help & Support" class="inline-flex items-center justify-center gap-1 px-2.5 h-9 rounded-xl bg-sky-400/25 hover:bg-sky-400/40 border border-sky-200/50 active:scale-95 transition cursor-pointer text-xs font-extrabold text-white">
-          <span>🎧</span><span class="hidden sm:inline">Help</span>
+        <button type="button" id="supportHelpBtn" title="Help & Support" class="inline-flex items-center justify-center gap-1 px-2.5 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 active:scale-95 transition cursor-pointer text-xs font-semibold text-slate-100">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <span class="hidden sm:inline">Support</span>
         </button>
-        <button type="button" id="installHelpBtn" title="Add to Home Screen" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 active:scale-95 transition cursor-pointer text-base">
-          📱
+        <button type="button" id="installHelpBtn" title="Add to Home Screen" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 active:scale-95 transition cursor-pointer text-slate-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
         </button>
-        <button type="button" id="changePwBtn" title="Change Login Password" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-400/25 hover:bg-amber-400/40 border border-amber-200/50 active:scale-95 transition cursor-pointer text-base">
-          🔑
+        <button type="button" id="changePwBtn" title="Change Login Password" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 active:scale-95 transition cursor-pointer text-slate-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+          </svg>
         </button>
-        <button type="button" id="logoutBtn" title="Logout" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 border border-white/25 active:scale-95 transition cursor-pointer text-base">
-          🚪
+        <button type="button" id="logoutBtn" title="Logout" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-600 border border-slate-700 active:scale-95 transition cursor-pointer text-slate-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
         </button>
       </div>
     </div>
@@ -233,29 +238,29 @@
     <section id="tab-admin-hubs" class="tab-panel space-y-5">
       <div id="adminOverviewView" class="space-y-5">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="bg-gradient-to-br from-indigo-600 to-blue-600 text-white rounded-2xl p-4 shadow-md shadow-indigo-500/20">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Total Stock</p>
-            <p id="admKpiStock" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
-            <p id="admKpiHubs" class="text-[11px] font-medium text-indigo-100/90 mt-0.5">0 Hubs &bull; 0 Sellers</p>
+          <div class="bg-white border border-slate-200 border-l-4 border-l-slate-800 rounded-xl p-4 shadow-xs">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Stock</p>
+            <p id="admKpiStock" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 tabular-nums">0</p>
+            <p id="admKpiHubs" class="text-[11px] font-medium text-slate-500 mt-0.5">0 Hubs &bull; 0 Sellers</p>
           </div>
-          <button type="button" data-kpi-modal="plus" class="text-left bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-4 shadow-md shadow-emerald-500/20 hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Today Plus</p>
-            <p id="admKpiPlus" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
-            <p class="text-[11px] font-medium text-emerald-100/90 mt-0.5">Inward today &bull; View &rarr;</p>
+          <button type="button" data-kpi-modal="plus" class="text-left bg-white border border-slate-200 border-l-4 border-l-emerald-600 rounded-xl p-4 shadow-xs hover:bg-slate-50 active:scale-[0.99] transition cursor-pointer">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Today Plus</p>
+            <p id="admKpiPlus" class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1 tabular-nums">0</p>
+            <p class="text-[11px] font-medium text-emerald-600 mt-0.5">Inward today &rarr;</p>
           </button>
-          <button type="button" data-kpi-modal="minus" class="text-left bg-gradient-to-br from-rose-500 to-pink-600 text-white rounded-2xl p-4 shadow-md shadow-rose-500/20 hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-rose-100">Today Minus</p>
-            <p id="admKpiMinus" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
-            <p class="text-[11px] font-medium text-rose-100/90 mt-0.5">Outward today &bull; View &rarr;</p>
+          <button type="button" data-kpi-modal="minus" class="text-left bg-white border border-slate-200 border-l-4 border-l-rose-600 rounded-xl p-4 shadow-xs hover:bg-slate-50 active:scale-[0.99] transition cursor-pointer">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Today Minus</p>
+            <p id="admKpiMinus" class="text-2xl sm:text-3xl font-bold text-rose-700 mt-1 tabular-nums">0</p>
+            <p class="text-[11px] font-medium text-rose-600 mt-0.5">Outward today &rarr;</p>
           </button>
-          <button type="button" data-kpi-modal="low" class="text-left bg-gradient-to-br from-amber-500 to-orange-500 text-white rounded-2xl p-4 shadow-md shadow-amber-500/20 hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-100">Low Stock</p>
-            <p id="admKpiLow" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
-            <p id="admLowLabel" class="text-[11px] font-medium text-amber-100/90 mt-0.5">Sizes below 5 &bull; View &rarr;</p>
+          <button type="button" data-kpi-modal="low" class="text-left bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-xs hover:bg-slate-50 active:scale-[0.99] transition cursor-pointer">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Low Stock</p>
+            <p id="admKpiLow" class="text-2xl sm:text-3xl font-bold text-amber-700 mt-1 tabular-nums">0</p>
+            <p id="admLowLabel" class="text-[11px] font-medium text-amber-600 mt-0.5">Sizes below 5 &rarr;</p>
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-3 shadow-sm border border-indigo-100 flex flex-wrap items-center gap-2.5 no-print">
+        <div class="bg-white rounded-xl p-3 shadow-sm border border-indigo-100 flex flex-wrap items-center gap-2.5 no-print">
           <input id="globalCodeSearch" type="text" placeholder="Quick search by Product Code, Category, Color, Hub or Seller..." class="flex-1 min-w-[200px] px-3.5 py-2.5 text-sm bg-indigo-50/40 border border-indigo-200/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 select-text">
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" data-export="admin-all-excel" class="px-3 py-2 text-xs font-bold rounded-xl bg-emerald-100 text-emerald-800 hover:bg-emerald-200 cursor-pointer">Excel</button>
@@ -264,7 +269,7 @@
           </div>
         </div>
 
-        <div id="globalSearchResultWrap" class="hidden bg-white rounded-2xl shadow-sm border border-indigo-100 overflow-hidden">
+        <div id="globalSearchResultWrap" class="hidden bg-white rounded-xl shadow-sm border border-indigo-100 overflow-hidden">
           <div class="px-4 py-3 border-b border-indigo-100 bg-indigo-50/70 flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-indigo-950">Matching Stock Across All Hubs &amp; Sellers</h3>
             <span id="globalSearchCount" class="text-xs font-bold text-indigo-700"></span>
@@ -276,9 +281,14 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 no-print">
           <h2 class="text-base font-extrabold text-indigo-950">Select a Hub to Inspect Live Stock, Sellers &amp; Staff</h2>
-          <button type="button" id="openNotUpdatedSellersBtn" class="px-3.5 py-2 text-xs font-extrabold rounded-xl bg-rose-50 text-rose-800 border border-rose-300 hover:bg-rose-100 shadow-xs cursor-pointer transition">
-            Not Updated Today (0)
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="openWeeklyOrdersBtn" class="px-3.5 py-2 text-xs font-extrabold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs cursor-pointer transition">
+              Weekly Orders &amp; Returns
+            </button>
+            <button type="button" id="openNotUpdatedSellersBtn" class="px-3.5 py-2 text-xs font-extrabold rounded-xl bg-rose-50 text-rose-800 border border-rose-300 hover:bg-rose-100 shadow-xs cursor-pointer transition">
+              Not Updated Today (0)
+            </button>
+          </div>
         </div>
 
         <div id="adminHubCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -286,7 +296,7 @@
 
       <!-- Admin / Manager Drill-Down View -->
       <div id="adminHubDetailView" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-indigo-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-white rounded-xl p-4 shadow-sm border border-indigo-100 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <button type="button" id="adminBackToHubsBtn" class="px-3.5 py-2 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl cursor-pointer transition no-print">
               &larr; All Hubs
@@ -303,24 +313,24 @@
           </div>
         </div>
 
-        <div id="admDetailTeamBox" class="bg-white rounded-2xl p-4 shadow-sm border border-indigo-100 space-y-3 no-print"></div>
+        <div id="admDetailTeamBox" class="bg-white rounded-xl p-4 shadow-sm border border-indigo-100 space-y-3 no-print"></div>
         <div id="adminOwnerPills" class="flex flex-wrap gap-2 no-print"></div>
-        <div id="admSellerUpdateBanner" class="hidden rounded-2xl p-3.5 border flex flex-wrap items-center justify-between gap-2 no-print"></div>
+        <div id="admSellerUpdateBanner" class="hidden rounded-xl p-3.5 border flex flex-wrap items-center justify-between gap-2 no-print"></div>
 
         <!-- Code-Wise Clickable Stock Chart Switcher (Admin & Manager) -->
-        <div class="bg-white rounded-2xl p-3 shadow-sm border border-indigo-100 space-y-2 no-print">
+        <div class="bg-white rounded-xl p-3 shadow-sm border border-indigo-100 space-y-2 no-print">
           <p class="text-[11px] font-extrabold uppercase text-purple-900">Select Product Code to View Stock Chart</p>
           <div id="adminCodePills" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <div class="bg-white rounded-2xl p-3 shadow-sm border border-indigo-100 flex flex-wrap items-center gap-2.5 no-print">
+        <div class="bg-white rounded-xl p-3 shadow-sm border border-indigo-100 flex flex-wrap items-center gap-2.5 no-print">
           <input id="admSearchInput" type="text" placeholder="Search by Code, Category, Color, or Owner..." class="flex-1 min-w-[180px] px-3.5 py-2.5 text-sm bg-indigo-50/40 border border-indigo-200/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 select-text">
           <div class="text-xs font-extrabold text-white brand-gradient px-3.5 py-2 rounded-xl shadow-sm">
             Shown: <span id="admDetailTotal">0</span> pcs
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 overflow-hidden">
+        <div class="bg-white rounded-xl shadow-sm border border-indigo-100 overflow-hidden">
           <div class="overflow-x-auto thin-scroll">
             <table id="admDetailStockTbl" class="w-full text-sm text-center border-collapse"></table>
           </div>
@@ -332,7 +342,7 @@
     <section id="tab-admin-manage" class="tab-panel space-y-5">
 
       <!-- Master Categories & Product Codes Manager (Admin Only) -->
-      <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 p-4 sm:p-6 space-y-5">
+      <div class="bg-white rounded-xl shadow-sm border border-indigo-100 p-4 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-indigo-600 to-purple-600"></span>
@@ -348,7 +358,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <!-- Left: Categories -->
-          <div class="bg-indigo-50/50 border border-indigo-100 rounded-2xl p-4 space-y-3">
+          <div class="bg-indigo-50/50 border border-indigo-100 rounded-xl p-4 space-y-3">
             <p class="text-xs font-extrabold uppercase text-indigo-900">1. Approved Categories</p>
             <div id="masterCatChips" class="flex flex-wrap gap-1.5"></div>
             <form id="addMasterCatForm" class="flex items-center gap-2 pt-1">
@@ -358,7 +368,7 @@
           </div>
 
           <!-- Right: Product Codes per Category -->
-          <div class="bg-purple-50/50 border border-purple-100 rounded-2xl p-4 space-y-3">
+          <div class="bg-purple-50/50 border border-purple-100 rounded-xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <p class="text-xs font-extrabold uppercase text-purple-900">2. Approved Product Codes</p>
               <select id="masterCodeCatSelect" class="px-2.5 py-1 text-xs font-extrabold bg-white border border-purple-200 rounded-lg text-purple-900"></select>
@@ -373,7 +383,7 @@
       </div>
 
       <!-- Low-Stock Alerts & Backup -->
-      <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 p-4 sm:p-6 space-y-4">
+      <div class="bg-white rounded-xl shadow-sm border border-indigo-100 p-4 sm:p-6 space-y-4">
         <div>
           <div class="flex items-center gap-2.5 mb-1">
             <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-amber-500 to-rose-500"></span>
@@ -406,7 +416,7 @@
       </div>
 
       <!-- Daily Seller Stock Update Reminders (4:00 PM & 7:00 PM) + WhatsApp -->
-      <div class="bg-white rounded-2xl shadow-sm border border-emerald-200 p-4 sm:p-6 space-y-3">
+      <div class="bg-white rounded-xl shadow-sm border border-emerald-200 p-4 sm:p-6 space-y-3">
         <div>
           <div class="flex items-center gap-2.5 mb-1">
             <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-emerald-500 to-teal-600"></span>
@@ -423,7 +433,7 @@
       </div>
 
       <!-- Admin-Controlled Help & Support Contact (Visible to All Users) -->
-      <div class="bg-white rounded-2xl shadow-sm border border-sky-200 p-4 sm:p-6 space-y-3">
+      <div class="bg-white rounded-xl shadow-sm border border-sky-200 p-4 sm:p-6 space-y-3">
         <div>
           <div class="flex items-center gap-2.5 mb-1">
             <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-sky-500 to-indigo-600"></span>
@@ -447,14 +457,14 @@
       </div>
 
       <!-- Create New Hub OR Manager Form -->
-      <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 p-4 sm:p-6 space-y-4">
+      <div class="bg-white rounded-xl shadow-sm border border-indigo-100 p-4 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-6 rounded-full brand-gradient"></span>
             <h2 class="text-base sm:text-lg font-extrabold text-indigo-950">Create New Hub or Manager ID</h2>
           </div>
           <div class="inline-flex rounded-xl bg-indigo-100/80 p-1 text-xs font-bold">
-            <button type="button" id="createTypeHubBtn" class="px-3.5 py-1.5 rounded-lg brand-gradient text-white shadow-sm cursor-pointer">Main Hub (hub_)</button>
+            <button type="button" id="createTypeHubBtn" class="px-3.5 py-1.5 rounded-lg brand-gradient text-white shadow-sm cursor-pointer">Main Hub</button>
             <button type="button" id="createTypeMgrBtn" class="px-3.5 py-1.5 rounded-lg text-indigo-800 cursor-pointer">Manager</button>
           </div>
         </div>
@@ -488,45 +498,52 @@
         </form>
       </div>
 
-      <!-- All Accounts List with Separate Role Switches / Tabs -->
-      <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 overflow-hidden">
-        <div class="px-4 py-3.5 border-b border-indigo-100 bg-gradient-to-r from-indigo-50/80 via-purple-50/60 to-pink-50/60 space-y-3">
-          <div>
-            <h2 class="text-sm sm:text-base font-extrabold text-indigo-950">All Accounts Directory</h2>
-            <p class="text-[11px] text-slate-500">Switch by role below. Tap any Hub ID to expand and view its Sellers &amp; Staff.</p>
+      <!-- All Accounts Directory (Role Tabs + Search + Table View) -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-4 py-3.5 border-b border-slate-200 bg-slate-50/80 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">All Accounts Directory</h2>
+              <p class="text-[11px] text-slate-500">Filter by role or search by Name, User ID, or Mobile. Max 2 active devices per ID.</p>
+            </div>
+            <div class="w-full sm:w-64">
+              <input id="accountSearchInput" type="search" placeholder="Search Name, ID, Mobile..." class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500 select-text">
+            </div>
           </div>
           <div id="accountRoleTabs" class="flex flex-wrap gap-1.5"></div>
         </div>
-        <div id="adminAccountsList" class="divide-y divide-indigo-50"></div>
+        <div id="adminAccountsList"></div>
       </div>
     </section>
 
     <!-- ==================== HUB / HUB_STAFF / SELLER / SELLER_STAFF: STOCK DASHBOARD ==================== -->
     <section id="tab-stock" class="tab-panel space-y-5">
+      <!-- Seller Daily Yesterday Order & Return Gate -->
+      <div id="sellerOrderGateBox" class="hidden rounded-xl p-4 shadow-sm border no-print"></div>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-gradient-to-br from-indigo-600 to-blue-600 text-white rounded-2xl p-4 shadow-md shadow-indigo-500/20">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Total Stock</p>
-          <p id="kpiTotalStock" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
-          <p id="kpiItemCount" class="text-[11px] font-medium text-indigo-100/90 mt-0.5">0 items</p>
+        <div class="bg-white border border-slate-200 border-l-4 border-l-slate-800 rounded-xl p-4 shadow-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Stock</p>
+          <p id="kpiTotalStock" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 tabular-nums">0</p>
+          <p id="kpiItemCount" class="text-[11px] font-medium text-slate-500 mt-0.5">0 items</p>
         </div>
-        <button type="button" data-kpi-modal="plus" class="text-left bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-4 shadow-md shadow-emerald-500/20 hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Today Plus</p>
-          <p id="todayPlus" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
-          <p class="text-[11px] font-medium text-emerald-100/90 mt-0.5"><span id="todayDate"></span> &bull; View &rarr;</p>
+        <button type="button" data-kpi-modal="plus" class="text-left bg-white border border-slate-200 border-l-4 border-l-emerald-600 rounded-xl p-4 shadow-xs hover:bg-slate-50 active:scale-[0.99] transition cursor-pointer">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Today Plus</p>
+          <p id="todayPlus" class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1 tabular-nums">0</p>
+          <p class="text-[11px] font-medium text-emerald-600 mt-0.5"><span id="todayDate"></span> &rarr;</p>
         </button>
-        <button type="button" data-kpi-modal="minus" class="text-left bg-gradient-to-br from-rose-500 to-pink-600 text-white rounded-2xl p-4 shadow-md shadow-rose-500/20 hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-rose-100">Today Minus</p>
-          <p id="todayMinus" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
-          <p class="text-[11px] font-medium text-rose-100/90 mt-0.5">Outward today &bull; View &rarr;</p>
+        <button type="button" data-kpi-modal="minus" class="text-left bg-white border border-slate-200 border-l-4 border-l-rose-600 rounded-xl p-4 shadow-xs hover:bg-slate-50 active:scale-[0.99] transition cursor-pointer">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Today Minus</p>
+          <p id="todayMinus" class="text-2xl sm:text-3xl font-bold text-rose-700 mt-1 tabular-nums">0</p>
+          <p class="text-[11px] font-medium text-rose-600 mt-0.5">Outward today &rarr;</p>
         </button>
-        <button type="button" data-kpi-modal="low" class="text-left bg-gradient-to-br from-amber-500 to-orange-500 text-white rounded-2xl p-4 shadow-md shadow-amber-500/20 hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-100">Low Stock</p>
-          <p id="kpiLowStock" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
-          <p id="ownLowLabel" class="text-[11px] font-medium text-amber-100/90 mt-0.5">Sizes below 5 &bull; View &rarr;</p>
+        <button type="button" data-kpi-modal="low" class="text-left bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-xs hover:bg-slate-50 active:scale-[0.99] transition cursor-pointer">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Low Stock</p>
+          <p id="kpiLowStock" class="text-2xl sm:text-3xl font-bold text-amber-700 mt-1 tabular-nums">0</p>
+          <p id="ownLowLabel" class="text-[11px] font-medium text-amber-600 mt-0.5">Sizes below 5 &rarr;</p>
         </button>
       </div>
 
-      <div class="bg-white rounded-2xl p-3 shadow-sm border border-indigo-100 flex flex-wrap items-center gap-2.5 no-print">
+      <div class="bg-white rounded-xl p-3 shadow-sm border border-indigo-100 flex flex-wrap items-center gap-2.5 no-print">
         <input id="searchInput" type="text" placeholder="Search by Code, Category, or Color..." class="flex-1 min-w-[160px] px-3.5 py-2.5 text-sm bg-indigo-50/40 border border-indigo-200/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 select-text">
         <select id="categoryFilter" class="px-3 py-2.5 text-xs font-bold bg-indigo-50/60 border border-indigo-200 rounded-xl text-indigo-900">
           <option value="">All Categories</option>
@@ -535,7 +552,7 @@
           <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
           Low Stock
         </button>
-        <button type="button" id="openTransferModalBtn" class="hidden inline-flex items-center gap-1 px-3.5 py-2.5 text-xs font-extrabold text-white bg-gradient-to-r from-teal-600 to-emerald-600 rounded-xl shadow-sm hover:brightness-105 active:scale-95 transition cursor-pointer">
+        <button type="button" id="openTransferModalBtn" class="hidden inline-flex items-center gap-1 px-3.5 py-2.5 text-xs font-extrabold text-white bg-emerald-700 rounded-xl shadow-sm hover:brightness-105 active:scale-95 transition cursor-pointer">
           &#8644; Transfer to Seller
         </button>
         <button type="button" id="openAddModalBtn" class="inline-flex items-center gap-1 px-3.5 py-2.5 text-xs font-extrabold text-white brand-gradient rounded-xl shadow-sm hover:brightness-105 active:scale-95 transition cursor-pointer">
@@ -544,12 +561,12 @@
       </div>
 
       <!-- Code-Wise Clickable Stock Chart Switcher (Hub, Seller & Staff) -->
-      <div class="bg-white rounded-2xl p-3 shadow-sm border border-indigo-100 space-y-2 no-print">
+      <div class="bg-white rounded-xl p-3 shadow-sm border border-indigo-100 space-y-2 no-print">
         <p class="text-[11px] font-extrabold uppercase text-purple-900">Select Product Code to View Stock Chart</p>
         <div id="ownCodePills" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 overflow-hidden">
+      <div class="bg-white rounded-xl shadow-sm border border-indigo-100 overflow-hidden">
         <div class="px-4 py-3.5 border-b border-indigo-100 bg-gradient-to-r from-indigo-50/80 via-purple-50/60 to-pink-50/60 flex flex-wrap items-center justify-between gap-2">
           <h2 id="stockTableHeading" class="text-sm sm:text-base font-extrabold text-indigo-950">Current Inventory</h2>
           <div class="flex flex-wrap items-center gap-1.5 no-print">
@@ -566,7 +583,7 @@
 
     <!-- ==================== STOCK ENTRY (+/-) ==================== -->
     <section id="tab-entry" class="tab-panel space-y-4">
-      <div class="bg-white rounded-2xl shadow-md shadow-indigo-900/5 border border-indigo-100 p-4 sm:p-6 max-w-2xl mx-auto">
+      <div class="bg-white rounded-xl shadow-md shadow-indigo-900/5 border border-indigo-100 p-4 sm:p-6 max-w-2xl mx-auto">
         <div class="mb-4 flex items-center gap-2.5">
           <span class="w-2.5 h-7 rounded-full bg-gradient-to-b from-emerald-500 to-teal-600"></span>
           <div>
@@ -590,10 +607,10 @@
             </button>
           </div>
 
-          <div class="overflow-hidden rounded-2xl border border-indigo-100">
+          <div class="overflow-hidden rounded-xl border border-indigo-100">
             <table class="w-full text-sm text-center border-collapse">
               <thead>
-                <tr class="bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 text-indigo-900 text-xs uppercase font-extrabold">
+                <tr class="bg-slate-100 text-slate-700 text-xs uppercase font-extrabold">
                   <th class="py-3 px-3 border-b border-indigo-100">Size</th>
                   <th class="py-3 px-3 border-b border-indigo-100">Current Stock</th>
                   <th id="entryQtyColHead" class="py-3 px-3 border-b border-indigo-100 text-emerald-700">Add Qty (+)</th>
@@ -614,7 +631,7 @@
             </div>
           </div>
 
-          <button type="submit" id="entrySubmitBtn" class="w-full py-3.5 px-5 text-sm font-bold text-white brand-gradient hover:brightness-105 disabled:opacity-60 rounded-2xl shadow-lg shadow-purple-500/25 transition cursor-pointer">
+          <button type="submit" id="entrySubmitBtn" class="w-full py-3.5 px-5 text-sm font-bold text-white brand-gradient hover:brightness-105 disabled:opacity-60 rounded-xl shadow-lg shadow-purple-500/25 transition cursor-pointer">
             Update Stock
           </button>
         </form>
@@ -624,12 +641,12 @@
     <!-- ==================== MAIN HUB ONLY: MY SELLERS ==================== -->
     <section id="tab-hub-sellers" class="tab-panel space-y-5">
       <div id="hubSellersListView" class="space-y-5">
-        <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 p-4 sm:p-6">
+        <div class="bg-white rounded-xl shadow-sm border border-indigo-100 p-4 sm:p-6">
           <div class="flex items-center gap-2.5 mb-1">
             <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-emerald-500 to-teal-600"></span>
             <h2 class="text-base sm:text-lg font-extrabold text-indigo-950">Create New Seller ID</h2>
           </div>
-          <p class="text-xs text-slate-500 mb-4">Seller IDs automatically use the <b class="text-emerald-700">slr_</b> prefix. User ID, Password &amp; Portal Link are emailed to the Seller's Gmail along with daily Low-Stock Alerts.</p>
+          <p class="text-xs text-slate-500 mb-4">Enter any custom Seller ID (exact uppercase/lowercase is preserved). User ID, Password &amp; Portal Link are emailed to the Seller's Gmail along with daily Low-Stock Alerts.</p>
 
           <form id="createSellerForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
             <div>
@@ -659,7 +676,7 @@
           </form>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 overflow-hidden">
+        <div class="bg-white rounded-xl shadow-sm border border-indigo-100 overflow-hidden">
           <div class="px-4 py-3.5 border-b border-indigo-100 bg-gradient-to-r from-emerald-50/80 via-teal-50/60 to-sky-50/60">
             <h2 class="text-sm sm:text-base font-extrabold text-indigo-950">My Sellers</h2>
             <p class="text-[11px] text-slate-500">Click "View Stock" to inspect live Seller stock (Read-Only)</p>
@@ -669,7 +686,7 @@
       </div>
 
       <div id="hubSellerDetailView" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-indigo-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-white rounded-xl p-4 shadow-sm border border-indigo-100 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <button type="button" id="hubBackToSellersBtn" class="px-3.5 py-2 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl cursor-pointer no-print">
               &larr; All Sellers
@@ -687,12 +704,12 @@
         </div>
 
         <!-- Code-Wise Clickable Stock Chart Switcher (Hub Viewing Seller) -->
-        <div class="bg-white rounded-2xl p-3 shadow-sm border border-indigo-100 space-y-2 no-print">
+        <div class="bg-white rounded-xl p-3 shadow-sm border border-indigo-100 space-y-2 no-print">
           <p class="text-[11px] font-extrabold uppercase text-purple-900">Select Product Code to View Seller Stock Chart</p>
           <div id="hubSellerCodePills" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 overflow-hidden">
+        <div class="bg-white rounded-xl shadow-sm border border-indigo-100 overflow-hidden">
           <div class="overflow-x-auto thin-scroll">
             <table id="hubSellerStockTbl" class="w-full text-sm text-center border-collapse"></table>
           </div>
@@ -702,7 +719,7 @@
 
     <!-- ==================== MY STAFF & PERMISSION SWITCHES ==================== -->
     <section id="tab-my-staff" class="tab-panel space-y-5">
-      <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 p-4 sm:p-6">
+      <div class="bg-white rounded-xl shadow-sm border border-indigo-100 p-4 sm:p-6">
         <div class="flex items-center gap-2.5 mb-1">
           <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-purple-600 to-pink-600"></span>
           <h2 id="staffCreateTitle" class="text-base sm:text-lg font-extrabold text-indigo-950">Add Staff Member</h2>
@@ -737,7 +754,7 @@
         </form>
       </div>
 
-      <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 overflow-hidden">
+      <div class="bg-white rounded-xl shadow-sm border border-indigo-100 overflow-hidden">
         <div class="px-4 py-3.5 border-b border-indigo-100 bg-gradient-to-r from-purple-50/80 via-indigo-50/60 to-pink-50/60 flex items-center justify-between">
           <div>
             <h2 class="text-sm sm:text-base font-extrabold text-indigo-950">My Staff &amp; Permission Switches</h2>
@@ -750,8 +767,8 @@
 
     <!-- ==================== CATEGORY-WISE PRIVATE RATE & INVESTMENT (₹) VAULT ==================== -->
     <section id="tab-private-rates" class="tab-panel space-y-5">
-      <div id="rateLockedView" class="max-w-md mx-auto bg-white rounded-3xl shadow-xl border border-indigo-100 p-6 sm:p-8 text-center space-y-4">
-        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-slate-800 via-indigo-900 to-purple-900 text-amber-300 flex items-center justify-center text-3xl shadow-lg">
+      <div id="rateLockedView" class="max-w-md mx-auto bg-white rounded-xl shadow-xl border border-indigo-100 p-6 sm:p-8 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-xl bg-gradient-to-br from-slate-800 via-indigo-900 to-purple-900 text-amber-300 flex items-center justify-center text-3xl shadow-lg">
           🔒
         </div>
         <div>
@@ -778,7 +795,7 @@
       </div>
 
       <div id="rateUnlockedView" class="hidden space-y-5">
-        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-950 text-white rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-950 text-white rounded-xl p-5 sm:p-6 shadow-xl space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
               <span id="rateScopeBadge" class="inline-block px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-full bg-amber-400/20 text-amber-300 border border-amber-300/40 mb-1.5">
@@ -793,23 +810,23 @@
                 🔑 Change Rate Password
               </button>
               <button type="button" id="lockRateTabBtn" class="px-4 py-2 text-xs font-extrabold rounded-xl bg-rose-500 hover:bg-rose-600 text-white shadow-md cursor-pointer">
-                🔒 Lock Now
+                Lock Now
               </button>
             </div>
           </div>
 
           <div id="hubInvestSubKpis" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-white/15">
-            <div class="bg-white/10 rounded-2xl p-3">
+            <div class="bg-white/10 rounded-xl p-3">
               <p class="text-[10px] font-bold uppercase text-indigo-200">Hub Own Stock Invest</p>
               <p id="hubOwnInvestVal" class="text-lg font-extrabold text-white mt-0.5">₹0</p>
               <p id="hubOwnInvestPcs" class="text-[10px] text-indigo-200">0 pcs</p>
             </div>
-            <div class="bg-emerald-500/20 border border-emerald-400/30 rounded-2xl p-3">
+            <div class="bg-emerald-500/20 border border-emerald-400/30 rounded-xl p-3">
               <p class="text-[10px] font-bold uppercase text-emerald-200">All Sellers Total Invest</p>
               <p id="hubSellersInvestVal" class="text-lg font-extrabold text-emerald-300 mt-0.5">₹0</p>
               <p id="hubSellersInvestPcs" class="text-[10px] text-emerald-200">0 pcs</p>
             </div>
-            <div class="bg-amber-400/15 border border-amber-300/30 rounded-2xl p-3">
+            <div class="bg-amber-400/15 border border-amber-300/30 rounded-xl p-3">
               <p class="text-[10px] font-bold uppercase text-amber-200">Combined Hub + Sellers</p>
               <p id="hubCombinedInvestVal" class="text-lg font-extrabold text-amber-300 mt-0.5">₹0</p>
               <p id="hubCombinedInvestPcs" class="text-[10px] text-amber-200">0 pcs</p>
@@ -817,7 +834,7 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 overflow-hidden">
+        <div class="bg-white rounded-xl shadow-sm border border-indigo-100 overflow-hidden">
           <div class="px-4 py-3.5 border-b border-indigo-100 bg-gradient-to-r from-emerald-50/80 via-teal-50/60 to-indigo-50/60 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 id="rateTableTitle" class="text-sm sm:text-base font-extrabold text-indigo-950">Category-Wise Rate Setup</h3>
@@ -833,7 +850,7 @@
           </div>
         </div>
 
-        <div id="investmentBreakdownCard" class="hidden bg-white rounded-2xl shadow-sm border border-indigo-100 overflow-hidden">
+        <div id="investmentBreakdownCard" class="hidden bg-white rounded-xl shadow-sm border border-indigo-100 overflow-hidden">
           <div class="px-4 py-3.5 border-b border-indigo-100 bg-gradient-to-r from-indigo-50/80 via-purple-50/60 to-pink-50/60">
             <h3 id="breakdownTitle" class="text-sm sm:text-base font-extrabold text-indigo-950">Hub-Wise Investment Summary</h3>
             <p id="breakdownSubtitle" class="text-[11px] text-slate-500">Total investment per Hub including all stock under its Sellers</p>
@@ -845,7 +862,7 @@
 
     <!-- ==================== SHARED: HISTORY TAB ==================== -->
     <section id="tab-history" class="tab-panel space-y-4">
-      <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 overflow-hidden">
+      <div class="bg-white rounded-xl shadow-sm border border-indigo-100 overflow-hidden">
         <div class="px-4 py-3.5 border-b border-indigo-100 bg-gradient-to-r from-indigo-50/80 via-purple-50/60 to-pink-50/60 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-extrabold text-indigo-950">Stock Activity History</h2>
@@ -875,7 +892,7 @@
 
   <!-- ==================== ADD ITEM MODAL (ADMIN-APPROVED CATEGORY & CODE DROPDOWNS) ==================== -->
   <div id="addItemModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
-    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-indigo-100 p-5 sm:p-6">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white rounded-xl shadow-2xl border border-indigo-100 p-5 sm:p-6">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-6 rounded-full brand-gradient"></span>
@@ -903,7 +920,7 @@
           No Product Codes are configured for this Category yet. Please ask Admin to add codes first.
         </p>
 
-        <div class="bg-indigo-50/50 p-3.5 rounded-2xl border border-indigo-100 space-y-3">
+        <div class="bg-indigo-50/50 p-3.5 rounded-xl border border-indigo-100 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <label for="aSizePreset" class="text-xs font-bold text-indigo-900">Size Preset</label>
             <select id="aSizePreset" class="px-3 py-1.5 text-xs font-bold bg-white border border-indigo-200 rounded-xl text-indigo-900">
@@ -933,7 +950,7 @@
 
   <!-- ==================== CHANGE PERSONAL RATE PASSWORD MODAL ==================== -->
   <div id="moneyPwModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/65 backdrop-blur-sm p-4 no-print">
-    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-indigo-100 p-6">
+    <div class="w-full max-w-sm bg-white rounded-xl shadow-2xl border border-indigo-100 p-6">
       <div class="flex items-center justify-between mb-3">
         <div>
           <h3 class="text-base font-extrabold text-indigo-950">🔑 Change Rate (₹) Password</h3>
@@ -966,17 +983,17 @@
 
   <!-- ==================== HOME SCREEN INSTALL GUIDE MODAL ==================== -->
   <div id="installModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
-    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-indigo-100 p-6 space-y-4">
+    <div class="w-full max-w-sm bg-white rounded-xl shadow-2xl border border-indigo-100 p-6 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-indigo-950">📱 Add App Icon to Home Screen</h3>
         <button type="button" id="closeInstallBtn" class="p-1.5 text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer">&times;</button>
       </div>
       <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
-        <div class="bg-indigo-50/70 p-3 rounded-2xl border border-indigo-100">
+        <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-100">
           <p class="font-extrabold text-indigo-900 mb-1">Android (Google Chrome):</p>
           <p>1. Open this link in <b>Chrome</b>.<br>2. Tap the <b>3 dots (&#8942;)</b> at the top-right.<br>3. Tap <b>"Add to Home screen"</b> &rarr; <b>Add</b>.</p>
         </div>
-        <div class="bg-purple-50/70 p-3 rounded-2xl border border-purple-100">
+        <div class="bg-purple-50/70 p-3 rounded-xl border border-purple-100">
           <p class="font-extrabold text-purple-900 mb-1">iPhone (Safari):</p>
           <p>1. Open in <b>Safari</b>.<br>2. Tap the <b>Share</b> button at the bottom.<br>3. Tap <b>"Add to Home Screen"</b> &rarr; <b>Add</b>.</p>
         </div>
@@ -987,7 +1004,7 @@
 
   <!-- ==================== CHANGE LOGIN PASSWORD MODAL ==================== -->
   <div id="changePwModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
-    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-indigo-100 p-6">
+    <div class="w-full max-w-sm bg-white rounded-xl shadow-2xl border border-indigo-100 p-6">
       <div class="flex items-center justify-between mb-3">
         <div>
           <h3 class="text-base font-extrabold text-indigo-950">🔑 Change Login Password</h3>
@@ -1019,7 +1036,7 @@
 
   <!-- ==================== EDIT ITEM MODAL (FIXED CATEGORY & CODE DROPDOWNS) ==================== -->
   <div id="editModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
-    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-indigo-100 p-6">
+    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-xl shadow-2xl border border-indigo-100 p-6">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-base font-extrabold text-indigo-950">Edit Item &amp; Sizes</h3>
         <button type="button" id="closeEditModalBtn" class="p-1.5 text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer">&times;</button>
@@ -1039,7 +1056,7 @@
             <input id="editColor" type="text" required class="w-full px-3 py-2.5 text-sm bg-indigo-50/50 border border-indigo-200 rounded-xl select-text">
           </div>
         </div>
-        <div class="bg-indigo-50/50 p-3 rounded-2xl border border-indigo-100 space-y-2.5">
+        <div class="bg-indigo-50/50 p-3 rounded-xl border border-indigo-100 space-y-2.5">
           <p class="text-xs font-bold text-indigo-900">Active Sizes (tap &times; to remove)</p>
           <div id="editSizesChips" class="flex flex-wrap gap-1.5"></div>
           <div class="flex items-center gap-2 pt-1">
@@ -1057,12 +1074,12 @@
 
   <!-- ==================== UNIVERSAL DELETE CONFIRM MODAL ==================== -->
   <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
-    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-rose-100 p-6 space-y-4">
+    <div class="w-full max-w-sm bg-white rounded-xl shadow-2xl border border-rose-100 p-6 space-y-4">
       <h3 id="deleteModalTitle" class="text-base font-extrabold text-rose-700">Confirm Delete</h3>
       <p id="deleteModalText" class="text-sm text-slate-600"></p>
       <div class="flex justify-end gap-2">
         <button type="button" id="cancelDeleteBtn" class="px-4 py-2.5 text-sm font-semibold text-slate-700 bg-slate-100 rounded-xl cursor-pointer">Cancel</button>
-        <button type="button" id="confirmDeleteBtn" class="px-4 py-2.5 text-sm font-bold text-white bg-gradient-to-r from-rose-600 to-pink-600 disabled:opacity-60 rounded-xl cursor-pointer">Delete</button>
+        <button type="button" id="confirmDeleteBtn" class="px-4 py-2.5 text-sm font-bold text-white bg-rose-700 disabled:opacity-60 rounded-xl cursor-pointer">Delete</button>
       </div>
     </div>
   </div>
@@ -1070,8 +1087,8 @@
   <!-- ==================== EDIT ACCOUNT MODAL ==================== -->
   <!-- WhatsApp Seller Stock Reminders Modal -->
   <div id="waReminderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl border border-emerald-200 w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between gap-3">
+    <div class="bg-white rounded-xl shadow-2xl border border-emerald-200 w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-emerald-700 text-white flex items-center justify-between gap-3">
         <div>
           <h3 class="text-base font-extrabold">WhatsApp Seller Stock Reminders</h3>
           <p class="text-[11px] text-emerald-100">Tap Send next to any Seller to open a ready-made reminder in WhatsApp.</p>
@@ -1091,8 +1108,8 @@
 
   <!-- KPI Detail Modal (Today Plus / Today Minus / Low Stock) -->
   <div id="kpiDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl border border-indigo-200 w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
-      <div id="kpiModalHeader" class="px-5 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white flex items-center justify-between gap-3">
+    <div class="bg-white rounded-xl shadow-2xl border border-indigo-200 w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div id="kpiModalHeader" class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
         <div>
           <h3 id="kpiModalTitle" class="text-base font-extrabold">Details</h3>
           <p id="kpiModalSub" class="text-[11px] text-white/85"></p>
@@ -1105,7 +1122,7 @@
 
   <!-- Help & Support Modal -->
   <div id="supportContactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl border border-sky-200 w-full max-w-md overflow-hidden">
+    <div class="bg-white rounded-xl shadow-2xl border border-sky-200 w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 bg-gradient-to-r from-sky-600 to-indigo-600 text-white flex items-center justify-between">
         <div>
           <h3 class="text-base font-extrabold">Help &amp; Support</h3>
@@ -1119,8 +1136,8 @@
 
   <!-- Account Created WhatsApp Share Modal -->
   <div id="accountCreatedModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl border border-emerald-200 w-full max-w-md overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between">
+    <div class="bg-white rounded-xl shadow-2xl border border-emerald-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 bg-emerald-700 text-white flex items-center justify-between">
         <div>
           <h3 class="text-base font-extrabold">Account Created Successfully</h3>
           <p class="text-[11px] text-emerald-100">Share login details directly on WhatsApp</p>
@@ -1133,8 +1150,8 @@
 
   <!-- Multi-Code & Multi-Color Stock Transfer Modal -->
   <div id="transferStockModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-3 sm:p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl border border-teal-200 w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-teal-600 to-emerald-600 text-white flex items-center justify-between shrink-0">
+    <div class="bg-white rounded-xl shadow-2xl border border-teal-200 w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-emerald-700 text-white flex items-center justify-between shrink-0">
         <div>
           <h3 class="text-base font-extrabold">Transfer Stock to Seller</h3>
           <p class="text-[11px] text-teal-100">Select multiple Codes &amp; Colors and transfer together in 1 click</p>
@@ -1172,7 +1189,7 @@
             <div class="flex items-center gap-2 ml-auto">
               <button type="button" id="trClearDraftBtn" class="px-3 py-2 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl cursor-pointer">Clear</button>
               <button type="button" id="cancelTransferBtn" class="px-3.5 py-2 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">Cancel</button>
-              <button type="submit" id="submitTransferBtn" class="px-4 py-2 text-xs font-extrabold text-white bg-gradient-to-r from-teal-600 to-emerald-600 hover:brightness-105 disabled:opacity-60 rounded-xl shadow-sm cursor-pointer">Transfer Stock Now</button>
+              <button type="submit" id="submitTransferBtn" class="px-4 py-2 text-xs font-extrabold text-white bg-emerald-700 hover:brightness-105 disabled:opacity-60 rounded-xl shadow-sm cursor-pointer">Transfer Stock Now</button>
             </div>
           </div>
         </div>
@@ -1180,10 +1197,36 @@
     </div>
   </div>
 
+  <!-- Admin & Manager Weekly Orders & Returns Report Modal -->
+  <div id="weeklyOrdersModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-3 sm:p-4 no-print">
+    <div class="bg-white rounded-xl shadow-2xl border border-indigo-200 w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 class="text-base font-extrabold">Seller Weekly Orders &amp; Returns Report</h3>
+          <p id="woModalSub" class="text-[11px] text-indigo-100">Alerts: Orders &lt; 50 or Returns &gt; 25 per week</p>
+        </div>
+        <button type="button" id="closeWeeklyOrdersBtn" class="px-3 py-1.5 text-xs font-bold bg-white/20 hover:bg-white/30 rounded-lg cursor-pointer">Close</button>
+      </div>
+      <div class="px-4 pt-3 pb-2.5 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="woTabLastWeek" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-indigo-600 text-white cursor-pointer">Last Week</button>
+          <button type="button" id="woTabThisWeek" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-white text-indigo-800 border border-indigo-200 cursor-pointer">This Week</button>
+          <button type="button" id="woTabHighlighted" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-white text-amber-800 border border-amber-300 cursor-pointer">Highlighted (0)</button>
+          <button type="button" id="woTabPending" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-white text-rose-800 border border-rose-300 cursor-pointer">Pending Yesterday (0)</button>
+        </div>
+        <div id="woActionControls" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="woExportExcelBtn" class="px-2.5 py-1.5 text-xs font-bold rounded-xl bg-emerald-100 text-emerald-800 hover:bg-emerald-200 cursor-pointer">Excel</button>
+          <button type="button" id="woExportWaBtn" class="px-2.5 py-1.5 text-xs font-bold rounded-xl bg-green-600 text-white hover:bg-green-700 cursor-pointer">WhatsApp</button>
+        </div>
+      </div>
+      <div id="woModalBody" class="p-4 space-y-2.5 overflow-y-auto flex-1 bg-slate-50/50"></div>
+    </div>
+  </div>
+
   <!-- Seller Daily Stock Update Tracker Modal -->
   <div id="sellerActivityModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl border border-rose-200 w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-rose-600 to-orange-500 text-white flex items-center justify-between gap-3 shrink-0">
+    <div class="bg-white rounded-xl shadow-2xl border border-rose-200 w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-rose-700 text-white flex items-center justify-between gap-3 shrink-0">
         <div>
           <h3 class="text-base font-extrabold">Seller Daily Stock Update Report</h3>
           <p id="saModalSub" class="text-[11px] text-rose-100">Sellers who have not done Plus/Minus today</p>
@@ -1200,8 +1243,8 @@
 
   <!-- Transfer Confirmation Modal (Double Safety) -->
   <div id="transferConfirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-indigo-950/70 backdrop-blur-sm p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl border border-amber-300 w-full max-w-md overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white">
+    <div class="bg-white rounded-xl shadow-2xl border border-amber-300 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 bg-amber-600 text-white">
         <h3 class="text-base font-extrabold">Confirm Stock Transfer</h3>
         <p class="text-[11px] text-amber-100">Please verify the recipient before sending stock</p>
       </div>
@@ -1214,7 +1257,7 @@
         </div>
         <div class="flex items-center justify-end gap-2">
           <button type="button" id="cancelTrConfirmBtn" class="px-4 py-2.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">Cancel / Change</button>
-          <button type="button" id="confirmTrExecuteBtn" class="px-5 py-2.5 text-xs font-extrabold text-white bg-gradient-to-r from-teal-600 to-emerald-600 hover:brightness-105 disabled:opacity-60 rounded-xl shadow-sm cursor-pointer">Yes, Send Now</button>
+          <button type="button" id="confirmTrExecuteBtn" class="px-5 py-2.5 text-xs font-extrabold text-white bg-emerald-700 hover:brightness-105 disabled:opacity-60 rounded-xl shadow-sm cursor-pointer">Yes, Send Now</button>
         </div>
       </div>
     </div>
@@ -1222,8 +1265,8 @@
 
   <!-- Transfer Complete & WhatsApp Slip Modal -->
   <div id="transferSuccessModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl border border-emerald-200 w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between">
+    <div class="bg-white rounded-xl shadow-2xl border border-emerald-200 w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-emerald-700 text-white flex items-center justify-between">
         <div>
           <h3 class="text-base font-extrabold">Transfer Complete!</h3>
           <p id="trSuccessSub" class="text-[11px] text-emerald-100">Stock moved successfully</p>
@@ -1235,7 +1278,7 @@
   </div>
 
   <div id="editAccModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-indigo-950/60 backdrop-blur-sm p-4 no-print">
-    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-indigo-100 p-6">
+    <div class="w-full max-w-sm bg-white rounded-xl shadow-2xl border border-indigo-100 p-6">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-base font-extrabold text-indigo-950">Edit Account</h3>
         <button type="button" id="closeEditAccBtn" class="p-1.5 text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer">&times;</button>
@@ -1245,7 +1288,7 @@
         <div>
           <label for="eaId" class="block text-xs font-bold text-indigo-900 mb-1">User ID</label>
           <input id="eaId" type="text" required class="w-full px-3.5 py-2.5 text-sm font-bold bg-indigo-50/50 border border-indigo-200 rounded-xl select-text">
-          <p id="eaIdHint" class="text-[10px] font-medium text-slate-500 mt-1 hidden">Admin can rename User ID (role prefix preserved automatically)</p>
+          <p id="eaIdHint" class="text-[10px] font-medium text-slate-500 mt-1 hidden">Admin can rename User ID (exact uppercase/lowercase is preserved)</p>
         </div>
         <div>
           <label for="eaName" class="block text-xs font-bold text-indigo-900 mb-1">Full Name</label>
@@ -1311,6 +1354,10 @@
       let history = [];
       let users = [];
       let todayStats = null;
+      let sellerOrders = [];
+      let sellerOrderStatus = null;
+      let serverTodayDate = '';
+      let serverYesterdayDate = '';
       let catalog = { categories: ['BLOUSE'], codesByCategory: { BLOUSE: [] } };
       let selectedMasterCodeCat = 'BLOUSE';
 
@@ -1439,12 +1486,7 @@
       }
 
       function formatRoleId(raw, role) {
-        const cleaned = String(raw || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').substring(0, 40);
-        if (!cleaned) return '';
-        const prefix = ROLE_PREFIX[role];
-        if (!prefix) return cleaned;
-        const stripped = cleaned.replace(/^(hub_|slr_|hst_|sst_)/, '');
-        return stripped ? (prefix + stripped).substring(0, 40) : '';
+        return cleanIdStr(raw);
       }
 
       function getMasterHubAccount() {
@@ -1500,7 +1542,7 @@
         });
       }
       function cleanIdStr(s) {
-        return String(s || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').substring(0, 40);
+        return String(s || '').trim().replace(/[^a-zA-Z0-9._-]/g, '').substring(0, 40);
       }
       function nowStr() { return new Date().toLocaleString('en-GB'); }
       function todayKey() { return new Date().toLocaleDateString('en-GB'); }
@@ -1637,8 +1679,8 @@
 
       function showToast(msg, isErr) {
         const el = document.createElement('div');
-        el.className = 'px-4 py-3 rounded-2xl shadow-lg text-sm font-bold text-white transition-all duration-300 ' +
-          (isErr ? 'bg-gradient-to-r from-rose-600 to-pink-600' : 'brand-gradient');
+        el.className = 'px-4 py-3 rounded-xl shadow-lg text-sm font-bold text-white transition-all duration-300 ' +
+          (isErr ? 'bg-rose-700' : 'brand-gradient');
         el.textContent = msg;
         toastWrap.appendChild(el);
         setTimeout(function () {
@@ -2091,17 +2133,27 @@
             runner[fnName].apply(runner, args);
           });
         }
+        const stoken = (sessionAuth && sessionAuth.sessionToken) ? sessionAuth.sessionToken : '';
         return fetch(GAS_WEB_APP_URL.trim(), {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ fn: fnName, args: args }),
+          body: JSON.stringify({ fn: fnName, args: args, sessionToken: stoken }),
           redirect: 'follow'
         }).then(function (resp) {
           if (!resp.ok) throw new Error('Server connection error (HTTP ' + resp.status + ')');
           return resp.json();
         }).then(function (json) {
           if (!json || !json.ok) {
-            throw new Error((json && json.error) ? json.error : 'Request failed');
+            const errMsg = (json && json.error) ? String(json.error) : 'Request failed';
+            if (errMsg.indexOf('SESSION_EXPIRED:') === 0) {
+              const cleanMsg = errMsg.replace('SESSION_EXPIRED:', '').trim();
+              clearSession();
+              resetOtpUI();
+              showLoginScreen();
+              if (lockMsg) lockMsg.textContent = cleanMsg;
+              throw new Error(cleanMsg);
+            }
+            throw new Error(errMsg);
           }
           return json.data;
         });
@@ -2114,6 +2166,10 @@
         history = Array.isArray(data.history) ? data.history : [];
         users = Array.isArray(data.users) ? data.users : [];
         todayStats = data.todayStats || null;
+        sellerOrders = Array.isArray(data.sellerOrders) ? data.sellerOrders : [];
+        sellerOrderStatus = data.sellerOrderStatus || null;
+        serverTodayDate = data.todayDate || '';
+        serverYesterdayDate = data.yesterdayDate || '';
         if (data.catalog && Array.isArray(data.catalog.categories)) {
           catalog = data.catalog;
         }
@@ -2233,7 +2289,7 @@
             : 'bg-gradient-to-r from-amber-100 via-orange-100 to-rose-100 text-amber-950 text-xs font-bold text-center py-2 px-4 border-b border-amber-300 no-print';
           roleBanner.textContent = canEdit
             ? 'Hub Staff (Edit ON) — Managing Hub @' + currentUser.parentHub + ' Stock Only'
-            : '🔒 Hub Staff (View-Only Mode) — Stock Edit Permission is OFF by Main Hub @' + currentUser.parentHub;
+            : 'Hub Staff (View-Only Mode) — Stock Edit Permission is OFF by Main Hub @' + currentUser.parentHub;
         } else if (currentUser.role === 'seller') {
           const trHideS = document.getElementById('openTransferModalBtn'); if (trHideS) trHideS.classList.add('hidden');
           userBadge.textContent = currentUser.name + ' (Seller)';
@@ -2247,7 +2303,7 @@
             : 'bg-gradient-to-r from-amber-100 via-orange-100 to-rose-100 text-amber-950 text-xs font-bold text-center py-2 px-4 border-b border-amber-300 no-print';
           roleBanner.textContent = canEdit
             ? 'Seller Staff (Edit ON) — Managing Seller @' + currentUser.parentSeller + ' Stock'
-            : '🔒 Seller Staff (View-Only Mode) — Stock Edit Permission is OFF by Seller @' + currentUser.parentSeller;
+            : 'Seller Staff (View-Only Mode) — Stock Edit Permission is OFF by Seller @' + currentUser.parentSeller;
         }
       }
 
@@ -2344,7 +2400,7 @@
             notUpdBtn.textContent = 'Not Updated Today (' + notUpdCount + ' ' + (notUpdCount === 1 ? 'Seller' : 'Sellers') + ')';
             notUpdBtn.className = 'px-3.5 py-2 text-xs font-extrabold rounded-xl bg-rose-50 text-rose-800 border border-rose-300 hover:bg-rose-100 shadow-xs cursor-pointer transition';
           } else {
-            notUpdBtn.textContent = 'All Sellers Updated Today ✅';
+            notUpdBtn.textContent = 'All Sellers Updated Today';
             notUpdBtn.className = 'px-3.5 py-2 text-xs font-extrabold rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 shadow-xs cursor-pointer transition';
           }
         }
@@ -2625,7 +2681,7 @@
           : 'Valuation summary grouped by Category (Read-Only).';
 
         const tbl = document.getElementById('privateRateTbl');
-        let html = '<thead><tr class="bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 text-indigo-900 text-xs uppercase font-extrabold whitespace-nowrap">' +
+        let html = '<thead><tr class="bg-slate-100 text-slate-700 text-xs uppercase font-extrabold whitespace-nowrap">' +
           '<th class="py-3 px-4 border-b border-indigo-100 text-left">Category</th>' +
           '<th class="py-3 px-3 border-b border-indigo-100">Total Pcs</th>' +
           '<th class="py-3 px-3 border-b border-indigo-100">Rate / Pc (₹)</th>' +
@@ -2675,7 +2731,7 @@
                     '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-sky-100 text-sky-800">MAIN HUB</span>' +
                   '</div>' +
                   '<div class="text-xs text-slate-500 mt-0.5 flex flex-wrap gap-x-3">' +
-                    (h.hub.mobile ? '<span class="font-bold text-slate-700">📞 ' + esc(h.hub.mobile) + '</span>' : '') +
+                    (h.hub.mobile ? '<span class="font-bold text-slate-700">' + esc(h.hub.mobile) + '</span>' : '') +
                     '<span>Total Stock (Hub + ' + h.sellerRows.length + ' Sellers): <b class="text-indigo-900">' + h.totalPcs + ' pcs</b></span>' +
                   '</div>' +
                 '</div>' +
@@ -2703,7 +2759,7 @@
                         '<div class="flex items-center gap-2 flex-wrap">' +
                           '<span class="font-extrabold text-xs sm:text-sm text-slate-900">' + esc(sr.seller.name) + '</span>' +
                           '<span class="text-[11px] font-bold text-emerald-700">@' + esc(sr.seller.userId) + '</span>' +
-                          (sr.seller.mobile ? '<span class="text-[11px] font-semibold text-slate-600">📞 ' + esc(sr.seller.mobile) + '</span>' : '') +
+                          (sr.seller.mobile ? '<span class="text-[11px] font-semibold text-slate-600">' + esc(sr.seller.mobile) + '</span>' : '') +
                         '</div>' +
                         '<p class="text-[11px] text-slate-500">Stock: <b>' + sr.pcs + ' pcs</b></p>' +
                       '</div>' +
@@ -2719,7 +2775,7 @@
                     '<div class="flex items-center gap-2 flex-wrap">' +
                       '<span class="font-extrabold text-base text-slate-900">' + esc(h.hub.name) + '</span>' +
                       '<span class="text-xs font-bold text-indigo-500">@' + esc(h.hub.userId) + '</span>' +
-                      (h.hub.mobile ? '<span class="text-xs font-bold text-slate-600">📞 ' + esc(h.hub.mobile) + '</span>' : '') +
+                      (h.hub.mobile ? '<span class="text-xs font-bold text-slate-600">' + esc(h.hub.mobile) + '</span>' : '') +
                     '</div>' +
                     '<p class="text-xs text-slate-500 mt-0.5">Hub Own: <b>' + h.ownPcs + ' pcs (' + formatINR(h.ownVal) + ')</b> &bull; All Sellers: <b>' + h.sellersPcs + ' pcs (' + formatINR(h.sellersVal) + ')</b></p>' +
                   '</div>' +
@@ -2728,7 +2784,7 @@
                     '<p class="text-lg font-extrabold text-indigo-900">' + formatINR(h.totalVal) + '</p>' +
                   '</div>' +
                 '</div>' +
-                '<div class="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-3 space-y-2">' +
+                '<div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-3 space-y-2">' +
                   '<p class="text-[11px] font-extrabold uppercase text-emerald-800">Sellers Under ' + esc(h.hub.name) + ' (' + h.sellerRows.length + ')</p>' +
                   sellersHtml +
                 '</div>' +
@@ -2759,7 +2815,7 @@
                     '<span class="text-xs font-bold text-emerald-600">@' + esc(s.userId) + '</span>' +
                   '</div>' +
                   '<div class="text-xs text-slate-500 mt-0.5 flex flex-wrap gap-x-3">' +
-                    (s.mobile ? '<span class="font-bold text-slate-700">📞 ' + esc(s.mobile) + '</span>' : '') +
+                    (s.mobile ? '<span class="font-bold text-slate-700">' + esc(s.mobile) + '</span>' : '') +
                     '<span>Stock: <b class="text-indigo-800">' + pcs + ' pcs</b></span>' +
                   '</div>' +
                 '</div>' +
@@ -2851,125 +2907,184 @@
         renderReadOnlyStockTable(document.getElementById('globalSearchTbl'), matched, true);
       }
 
+      let accountSearchQuery = '';
       function renderAdminAccountsDirectory() {
         if (!currentUser || currentUser.role !== 'admin') return;
         const counts = {
           all: users.length,
           admin: users.filter(function (u) { return u.role === 'admin'; }).length,
+          manager: users.filter(function (u) { return u.role === 'manager'; }).length,
           hub: users.filter(function (u) { return u.role === 'hub'; }).length,
           seller: users.filter(function (u) { return u.role === 'seller'; }).length,
-          staff: users.filter(function (u) { return u.role === 'hub_staff' || u.role === 'seller_staff'; }).length,
-          manager: users.filter(function (u) { return u.role === 'manager'; }).length
+          staff: users.filter(function (u) { return u.role === 'hub_staff' || u.role === 'seller_staff'; }).length
         };
 
         const tabDefs = [
           { id: 'all', label: 'All (' + counts.all + ')' },
-          { id: 'admin', label: 'Admin ID (' + counts.admin + ')' },
-          { id: 'hub', label: 'Hubs ID (' + counts.hub + ')' },
-          { id: 'seller', label: 'Seller ID (' + counts.seller + ')' },
-          { id: 'staff', label: 'Staff ID (' + counts.staff + ')' },
-          { id: 'manager', label: 'Manager ID (' + counts.manager + ')' }
+          { id: 'admin', label: 'Admin (' + counts.admin + ')' },
+          { id: 'manager', label: 'Manager (' + counts.manager + ')' },
+          { id: 'hub', label: 'Hubs (' + counts.hub + ')' },
+          { id: 'seller', label: 'Sellers (' + counts.seller + ')' },
+          { id: 'staff', label: 'Staff (' + counts.staff + ')' }
         ];
 
         document.getElementById('accountRoleTabs').innerHTML = tabDefs.map(function (t) {
           const on = accountRoleFilter === t.id;
-          return '<button type="button" data-acc-tab="' + t.id + '" class="px-3 py-1.5 text-xs font-extrabold rounded-xl border transition cursor-pointer ' +
-            (on ? 'brand-gradient text-white border-transparent shadow-sm' : 'bg-white text-indigo-800 border-indigo-200 hover:bg-indigo-50') + '">' +
+          return '<button type="button" data-acc-tab="' + t.id + '" class="px-3 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer ' +
+            (on ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100') + '">' +
             esc(t.label) + '</button>';
         }).join('');
 
-        const order = { admin: 0, manager: 1, hub: 2, seller: 3, hub_staff: 4, seller_staff: 5 };
+        const q = String(accountSearchQuery || '').trim().toLowerCase();
+        const order = { admin: 0, master_hub: 1, manager: 2, hub: 3, seller: 4, hub_staff: 5, seller_staff: 6 };
         let filtered = users.filter(function (u) {
-          if (accountRoleFilter === 'all') return true;
-          if (accountRoleFilter === 'staff') return u.role === 'hub_staff' || u.role === 'seller_staff';
-          return u.role === accountRoleFilter;
+          if (accountRoleFilter === 'staff') {
+            if (u.role !== 'hub_staff' && u.role !== 'seller_staff') return false;
+          } else if (accountRoleFilter !== 'all' && u.role !== accountRoleFilter) {
+            return false;
+          }
+          if (!q) return true;
+          return String(u.name || '').toLowerCase().indexOf(q) !== -1 ||
+            String(u.userId || '').toLowerCase().indexOf(q) !== -1 ||
+            String(u.mobile || '').toLowerCase().indexOf(q) !== -1 ||
+            String(u.email || '').toLowerCase().indexOf(q) !== -1;
         }).sort(function (a, b) { return (order[a.role] || 9) - (order[b.role] || 9); });
 
         const listEl = document.getElementById('adminAccountsList');
         if (filtered.length === 0) {
-          listEl.innerHTML = '<div class="py-8 text-center text-sm text-slate-400">No accounts in this category</div>';
+          listEl.innerHTML = '<div class="py-8 text-center text-sm text-slate-400">No matching accounts found</div>';
           return;
         }
 
-        listEl.innerHTML = filtered.map(function (u) {
-          let badge = '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-slate-100 text-slate-700">' + esc(u.role.toUpperCase()) + '</span>';
-          if (u.role === 'admin') badge = '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full brand-gradient text-white">ADMIN</span>';
-          else if (u.role === 'master_hub') badge = '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-fuchsia-100 text-fuchsia-800">MASTER HUB</span>';
-          else if (u.role === 'manager') badge = '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-cyan-100 text-cyan-800">MANAGER</span>';
-          else if (u.role === 'hub') badge = '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-sky-100 text-sky-800">MAIN HUB</span>';
-          else if (u.role === 'hub_staff') badge = '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-purple-100 text-purple-800">HUB STAFF &bull; @' + esc(u.parentHub) + ' (' + (u.canEditStock ? 'Edit ON' : 'View Only') + ')</span>';
-          else if (u.role === 'seller') badge = '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-emerald-100 text-emerald-800">SELLER &bull; Hub: @' + esc(u.parentHub) + '</span>';
-          else if (u.role === 'seller_staff') badge = '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-amber-100 text-amber-800">SELLER STAFF &bull; @' + esc(u.parentSeller) + ' (' + (u.canEditStock ? 'Edit ON' : 'View Only') + ')</span>';
+        function getRoleBadgeHtml(u) {
+          if (u.role === 'admin') return '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-slate-900 text-white">ADMIN</span>';
+          if (u.role === 'master_hub') return '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-fuchsia-100 text-fuchsia-800">MASTER HUB</span>';
+          if (u.role === 'manager') return '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-cyan-100 text-cyan-800">MANAGER</span>';
+          if (u.role === 'hub') return '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-sky-100 text-sky-800">MAIN HUB</span>';
+          if (u.role === 'hub_staff') return '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-purple-100 text-purple-800">HUB STAFF &bull; @' + esc(u.parentHub) + ' (' + (u.canEditStock ? 'Edit' : 'View') + ')</span>';
+          if (u.role === 'seller') return '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-100 text-emerald-800">SELLER &bull; @' + esc(u.parentHub) + '</span>';
+          if (u.role === 'seller_staff') return '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-100 text-amber-800">SELLER STAFF &bull; @' + esc(u.parentSeller) + ' (' + (u.canEditStock ? 'Edit' : 'View') + ')</span>';
+          return '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-slate-100 text-slate-700">' + esc(u.role.toUpperCase()) + '</span>';
+        }
 
-          let hubExpandHtml = '';
+        function getHubTeamHtml(u) {
+          if (u.role !== 'hub' || !expandedHubAccounts[u.userId]) return '';
+          const hubSellers = users.filter(function (x) { return x.role === 'seller' && String(x.parentHub || '').toLowerCase() === u.userId.toLowerCase(); });
+          const hubStaff = users.filter(function (x) { return x.role === 'hub_staff' && String(x.parentHub || '').toLowerCase() === u.userId.toLowerCase(); });
+          const sellerStaff = users.filter(function (x) { return x.role === 'seller_staff' && String(x.parentHub || '').toLowerCase() === u.userId.toLowerCase(); });
+          const sHtml = hubSellers.length === 0
+            ? '<p class="text-xs text-slate-400">No sellers under this hub</p>'
+            : hubSellers.map(function (s) {
+                return '<div class="flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-1.5 rounded-lg border border-emerald-200 text-xs">' +
+                  '<div><span class="font-bold text-slate-900">' + esc(s.name) + '</span> <span class="text-emerald-700 font-semibold">@' + esc(s.userId) + '</span>' +
+                  (s.mobile ? ' <span class="text-slate-600">&bull; ' + esc(s.mobile) + '</span>' : '') +
+                  '</div><span class="font-mono text-[11px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded">PW: ' + esc(s.password) + '</span></div>';
+              }).join('');
+          const allStaff = hubStaff.concat(sellerStaff);
+          const stHtml = allStaff.length === 0
+            ? '<p class="text-xs text-slate-400">No staff under this hub</p>'
+            : allStaff.map(function (st) {
+                const roleTag = st.role === 'hub_staff' ? 'Hub Staff' : ('Seller Staff of @' + st.parentSeller);
+                return '<div class="flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-1.5 rounded-lg border border-purple-200 text-xs">' +
+                  '<div><span class="font-bold text-slate-900">' + esc(st.name) + '</span> <span class="text-purple-700 font-semibold">@' + esc(st.userId) + '</span> ' +
+                  '<span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-slate-100 text-slate-700">' + esc(roleTag) + '</span>' +
+                  '</div><span class="font-mono text-[11px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded">PW: ' + esc(st.password) + '</span></div>';
+              }).join('');
+          return '<div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5">' +
+            '<div><p class="text-[11px] font-bold uppercase text-emerald-800 mb-1">Sellers Under ' + esc(u.name) + ' (' + hubSellers.length + ')</p><div class="space-y-1">' + sHtml + '</div></div>' +
+            '<div><p class="text-[11px] font-bold uppercase text-purple-800 mb-1">Staff Under ' + esc(u.name) + ' (' + allStaff.length + ')</p><div class="space-y-1">' + stHtml + '</div></div>' +
+          '</div>';
+        }
+
+        function getActionBtns(u) {
           let hubExpandBtn = '';
           if (u.role === 'hub') {
-            const hubSellers = users.filter(function (x) { return x.role === 'seller' && String(x.parentHub || '').toLowerCase() === u.userId.toLowerCase(); });
-            const hubStaff = users.filter(function (x) { return x.role === 'hub_staff' && String(x.parentHub || '').toLowerCase() === u.userId.toLowerCase(); });
-            const sellerStaff = users.filter(function (x) { return x.role === 'seller_staff' && String(x.parentHub || '').toLowerCase() === u.userId.toLowerCase(); });
+            const teamCount = users.filter(function (x) { return (x.role === 'seller' || x.role === 'hub_staff' || x.role === 'seller_staff') && String(x.parentHub || '').toLowerCase() === u.userId.toLowerCase(); }).length;
             const isExpanded = Boolean(expandedHubAccounts[u.userId]);
-            hubExpandBtn = '<button type="button" data-expand-hub="' + esc(u.userId) + '" class="px-2.5 py-1.5 text-xs font-bold text-purple-700 bg-purple-100 hover:bg-purple-200 rounded-lg cursor-pointer">' +
-              (isExpanded ? 'Hide Team ▲' : 'Sellers (' + hubSellers.length + ') & Staff (' + (hubStaff.length + sellerStaff.length) + ') ▼') + '</button>';
-
-            if (isExpanded) {
-              const sHtml = hubSellers.length === 0
-                ? '<p class="text-xs text-slate-400">No sellers under this hub</p>'
-                : hubSellers.map(function (s) {
-                    return '<div class="flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-emerald-100 text-xs">' +
-                      '<div><span class="font-extrabold text-slate-900">' + esc(s.name) + '</span> <span class="text-emerald-700 font-bold">@' + esc(s.userId) + '</span>' +
-                      (s.mobile ? ' <span class="text-slate-600 font-semibold">&bull; 📞 ' + esc(s.mobile) + '</span>' : '') +
-                      (s.email ? ' <span class="text-indigo-600">&bull; ✉️ ' + esc(s.email) + '</span>' : '') +
-                      '</div><span class="font-mono text-[11px] bg-purple-50 text-purple-700 px-1.5 py-0.5 rounded">PW: ' + esc(s.password) + '</span></div>';
-                  }).join('');
-
-              const allStaff = hubStaff.concat(sellerStaff);
-              const stHtml = allStaff.length === 0
-                ? '<p class="text-xs text-slate-400">No staff under this hub</p>'
-                : allStaff.map(function (st) {
-                    const roleTag = st.role === 'hub_staff' ? 'Hub Staff' : ('Seller Staff of @' + st.parentSeller);
-                    return '<div class="flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-purple-100 text-xs">' +
-                      '<div><span class="font-extrabold text-slate-900">' + esc(st.name) + '</span> <span class="text-purple-700 font-bold">@' + esc(st.userId) + '</span> ' +
-                      '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-slate-100 text-slate-700">' + esc(roleTag) + '</span>' +
-                      (st.mobile ? ' <span class="text-slate-600 font-semibold">&bull; 📞 ' + esc(st.mobile) + '</span>' : '') +
-                      '</div><span class="font-mono text-[11px] bg-purple-50 text-purple-700 px-1.5 py-0.5 rounded">PW: ' + esc(st.password) + '</span></div>';
-                  }).join('');
-
-              hubExpandHtml = '<div class="mt-3 p-3 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-2.5">' +
-                '<div><p class="text-[11px] font-extrabold uppercase text-emerald-800 mb-1.5">Sellers Under ' + esc(u.name) + ' (' + hubSellers.length + ')</p><div class="space-y-1.5">' + sHtml + '</div></div>' +
-                '<div><p class="text-[11px] font-extrabold uppercase text-purple-800 mb-1.5">Staff Under ' + esc(u.name) + ' (' + allStaff.length + ')</p><div class="space-y-1.5">' + stHtml + '</div></div>' +
-              '</div>';
-            }
+            hubExpandBtn = '<button type="button" data-expand-hub="' + esc(u.userId) + '" class="px-2 py-1 text-[11px] font-semibold text-purple-700 bg-purple-50 border border-purple-200 hover:bg-purple-100 rounded-md cursor-pointer">' +
+              (isExpanded ? 'Hide ▲' : 'Team (' + teamCount + ') ▼') + '</button>';
           }
+          const mgrBtn = u.role === 'manager'
+            ? '<button type="button" data-toggle-mgr-invest="' + esc(u.userId) + '" data-next-invest="' + (u.canViewInvest ? '0' : '1') + '" class="px-2 py-1 text-[11px] font-semibold rounded-md cursor-pointer ' + (u.canViewInvest ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' + (u.canViewInvest ? 'Invest: ON' : 'Invest: OFF') + '</button>'
+            : '';
+          const blkBtn = u.role !== 'admin'
+            ? '<button type="button" data-toggle-block="' + esc(u.userId) + '" data-next-block="' + (u.isBlocked ? '0' : '1') + '" class="px-2 py-1 text-[11px] font-semibold rounded-md cursor-pointer ' + (u.isBlocked ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-amber-100 text-amber-900 hover:bg-amber-200') + '">' + (u.isBlocked ? 'Unblock' : 'Block') + '</button>'
+            : '';
+          const editBtn = '<button type="button" data-edit-acc="' + esc(u.userId) + '" class="px-2.5 py-1 text-[11px] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md cursor-pointer">Edit</button>';
+          const delBtn = u.role !== 'admin'
+            ? '<button type="button" data-del-acc="' + esc(u.userId) + '" class="px-2 py-1 text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 rounded-md cursor-pointer">Delete</button>'
+            : '';
+          return hubExpandBtn + mgrBtn + blkBtn + editBtn + delBtn;
+        }
 
-          return '<div class="px-4 py-3.5 hover:bg-indigo-50/30 transition">' +
-            '<div class="flex flex-wrap items-center justify-between gap-3">' +
-              '<div class="min-w-0 ' + (u.role === 'hub' ? 'cursor-pointer' : '') + '" ' + (u.role === 'hub' ? 'data-expand-hub="' + esc(u.userId) + '"' : '') + '>' +
-                '<div class="flex items-center gap-2 flex-wrap">' +
-                  '<span class="font-extrabold text-sm text-slate-900">' + esc(u.name) + '</span>' +
-                  '<span class="text-xs font-bold text-indigo-600">@' + esc(u.userId) + '</span>' + badge +
-                  (u.isBlocked ? '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-rose-600 text-white">BLOCKED</span>' : '') +
+        const tableRows = filtered.map(function (u) {
+          const sessCnt = Number(u.activeSessionCount || 0);
+          const sessBadge = '<span class="px-2 py-0.5 text-[11px] font-bold tabular-nums rounded-md ' +
+            (sessCnt >= 2 ? 'bg-amber-100 text-amber-900' : (sessCnt === 1 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500')) + '">' + sessCnt + '/2</span>';
+          const forceOutBtn = sessCnt > 0
+            ? ' <button type="button" data-force-logout="' + esc(u.userId) + '" class="px-2 py-0.5 text-[10px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 rounded cursor-pointer">Logout All</button>'
+            : '';
+          const teamHtml = getHubTeamHtml(u);
+          return '<tr class="hover:bg-slate-50/80 border-b border-slate-100">' +
+            '<td class="px-4 py-2.5 align-middle">' +
+              '<div class="font-bold text-xs text-slate-900">' + esc(u.name) + (u.isBlocked ? ' <span class="ml-1 px-1.5 py-0.5 text-[9px] font-bold rounded bg-rose-600 text-white">BLOCKED</span>' : '') + '</div>' +
+              '<div class="text-[11px] font-semibold text-indigo-700 select-text">@' + esc(u.userId) + '</div>' +
+            '</td>' +
+            '<td class="px-3 py-2.5 align-middle">' + getRoleBadgeHtml(u) + '</td>' +
+            '<td class="px-3 py-2.5 align-middle text-[11px] text-slate-600">' +
+              (u.mobile ? '<div class="font-semibold text-slate-800">' + esc(u.mobile) + '</div>' : '') +
+              (u.email ? '<div class="text-slate-500 truncate max-w-[170px]">' + esc(u.email) + '</div>' : '<div class="text-slate-400">—</div>') +
+            '</td>' +
+            '<td class="px-3 py-2.5 align-middle"><span class="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded select-text">' + esc(u.password) + '</span></td>' +
+            '<td class="px-3 py-2.5 align-middle"><div class="flex items-center gap-1.5">' + sessBadge + forceOutBtn + '</div></td>' +
+            '<td class="px-4 py-2.5 align-middle text-right"><div class="inline-flex flex-wrap items-center justify-end gap-1">' + getActionBtns(u) + '</div></td>' +
+          '</tr>' + (teamHtml ? '<tr class="border-b border-slate-200"><td colspan="6" class="px-4 py-2.5 bg-slate-50/60">' + teamHtml + '</td></tr>' : '');
+        }).join('');
+
+        const desktopHtml = '<div class="hidden md:block overflow-x-auto">' +
+          '<table class="w-full text-left border-collapse">' +
+            '<thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">' +
+              '<th class="px-4 py-2.5">Name &amp; User ID</th>' +
+              '<th class="px-3 py-2.5">Role</th>' +
+              '<th class="px-3 py-2.5">Contact</th>' +
+              '<th class="px-3 py-2.5">Password</th>' +
+              '<th class="px-3 py-2.5">Devices</th>' +
+              '<th class="px-4 py-2.5 text-right">Actions</th>' +
+            '</tr></thead>' +
+            '<tbody>' + tableRows + '</tbody>' +
+          '</table></div>';
+
+        const mobileHtml = '<div class="md:hidden divide-y divide-slate-100">' + filtered.map(function (u) {
+          const sessCnt = Number(u.activeSessionCount || 0);
+          const teamHtml = getHubTeamHtml(u);
+          return '<div class="p-3.5 space-y-2">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div>' +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                  '<span class="font-bold text-sm text-slate-900">' + esc(u.name) + '</span>' +
+                  '<span class="text-xs font-semibold text-indigo-700 select-text">@' + esc(u.userId) + '</span>' +
+                  (u.isBlocked ? '<span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-rose-600 text-white">BLOCKED</span>' : '') +
                 '</div>' +
-                '<div class="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5">' +
-                  (u.mobile ? '<span class="font-bold text-slate-700">📞 ' + esc(u.mobile) + '</span>' : '') +
-                  (u.email ? '<span class="text-indigo-700 font-medium">✉️ ' + esc(u.email) + '</span>' : '<span class="text-slate-400">No email</span>') +
-                  '<span>Password: <span class="font-mono font-bold text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded select-text">' + esc(u.password) + '</span></span>' +
-                '</div>' +
+                '<div class="mt-1">' + getRoleBadgeHtml(u) + '</div>' +
               '</div>' +
-              '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
-                hubExpandBtn +
-                (u.role === 'manager'
-                  ? '<button type="button" data-toggle-mgr-invest="' + esc(u.userId) + '" data-next-invest="' + (u.canViewInvest ? '0' : '1') + '" class="px-2.5 py-1.5 text-xs font-bold rounded-lg cursor-pointer ' + (u.canViewInvest ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-slate-200 text-slate-700 hover:bg-slate-300') + '">' + (u.canViewInvest ? 'Invest (₹): ON' : 'Invest (₹): OFF') + '</button>'
-                  : '') +
-                (u.role !== 'admin'
-                  ? '<button type="button" data-toggle-block="' + esc(u.userId) + '" data-next-block="' + (u.isBlocked ? '0' : '1') + '" class="px-2.5 py-1.5 text-xs font-bold rounded-lg cursor-pointer ' + (u.isBlocked ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-amber-100 text-amber-900 hover:bg-amber-200') + '">' + (u.isBlocked ? 'Unblock' : 'Block') + '</button>'
-                  : '') +
-                '<button type="button" data-edit-acc="' + esc(u.userId) + '" class="px-3 py-1.5 text-xs font-bold text-indigo-700 bg-indigo-100 hover:bg-indigo-200 rounded-lg cursor-pointer">Edit</button>' +
-                (u.role !== 'admin' ? '<button type="button" data-del-acc="' + esc(u.userId) + '" class="px-3 py-1.5 text-xs font-bold text-rose-700 bg-rose-100 hover:bg-rose-200 rounded-lg cursor-pointer">Delete</button>' : '') +
+              '<div class="text-right shrink-0">' +
+                '<span class="px-2 py-0.5 text-[10px] font-bold tabular-nums rounded ' + (sessCnt >= 2 ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700') + '">Devices: ' + sessCnt + '/2</span>' +
               '</div>' +
             '</div>' +
-            hubExpandHtml +
+            '<div class="text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1">' +
+              (u.mobile ? '<span class="font-semibold">' + esc(u.mobile) + '</span>' : '') +
+              (u.email ? '<span class="text-slate-500">' + esc(u.email) + '</span>' : '') +
+              '<span>PW: <span class="font-mono font-bold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded select-text">' + esc(u.password) + '</span></span>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-1.5 pt-1">' +
+              getActionBtns(u) +
+              (sessCnt > 0 ? '<button type="button" data-force-logout="' + esc(u.userId) + '" class="px-2 py-1 text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-md cursor-pointer">Logout All</button>' : '') +
+            '</div>' +
+            (teamHtml ? '<div class="pt-1">' + teamHtml + '</div>' : '') +
           '</div>';
-        }).join('');
+        }).join('') + '</div>';
+
+        listEl.innerHTML = desktopHtml + mobileHtml;
       }
 
       function getSellerUpdateStatus(sellerUser) {
@@ -3011,6 +3126,220 @@
         };
       }
 
+      let woModalTab = 'last_week';
+      let woWeekScope = 'last_week';
+
+      function getLocalIsoDate(offsetDays) {
+        const d = new Date(Date.now() + (offsetDays || 0) * 86400000);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function getWeekRangeIso(baseIso, offsetWeeks) {
+        const parts = String(baseIso || getLocalIsoDate(0)).split('-');
+        const dt = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+        const dow = dt.getUTCDay();
+        const daysSinceMon = (dow === 0) ? 6 : (dow - 1);
+        const thisMonMs = dt.getTime() - daysSinceMon * 86400000;
+        const startMs = thisMonMs + (offsetWeeks || 0) * 7 * 86400000;
+        const endMs = startMs + 6 * 86400000;
+        const fmt = function (ms) {
+          const x = new Date(ms);
+          return x.getUTCFullYear() + '-' + String(x.getUTCMonth() + 1).padStart(2, '0') + '-' + String(x.getUTCDate()).padStart(2, '0');
+        };
+        return { startIso: fmt(startMs), endIso: fmt(endMs) };
+      }
+
+      function formatShortIso(iso) {
+        const parts = String(iso || '').split('-');
+        if (parts.length !== 3) return iso;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return isNaN(d.getTime()) ? iso : d.toLocaleDateString([], { day: '2-digit', month: 'short' });
+      }
+
+      function getPendingYesterdaySellers() {
+        const yIso = serverYesterdayDate || getLocalIsoDate(-1);
+        if (yIso < '2026-12-15') return [];
+        const tIso = serverTodayDate || getLocalIsoDate(0);
+        const activeSellers = (users || []).filter(function (u) { return u.role === 'seller' && !u.isBlocked; });
+        return activeSellers.filter(function (s) {
+          if (s.createdAt) {
+            const cIso = String(s.createdAt).slice(0, 10);
+            if (cIso >= tIso) return false;
+          }
+          return !(sellerOrders || []).some(function (o) {
+            return o.date === yIso && String(o.sellerId || '').toLowerCase() === String(s.userId || '').toLowerCase();
+          });
+        });
+      }
+
+      function buildWeeklyReportRows(offsetWeeks) {
+        const tIso = serverTodayDate || getLocalIsoDate(0);
+        const range = getWeekRangeIso(tIso, offsetWeeks);
+        const activeSellers = (users || []).filter(function (u) { return u.role === 'seller' && !u.isBlocked; });
+        const rows = activeSellers.map(function (s) {
+          const sid = String(s.userId || '').toLowerCase();
+          let orders = 0, returns = 0, daysSubmitted = 0;
+          (sellerOrders || []).forEach(function (o) {
+            if (String(o.sellerId || '').toLowerCase() === sid && o.date >= range.startIso && o.date <= range.endIso) {
+              orders += Number(o.ordersCount || 0);
+              returns += Number(o.returnsCount || 0);
+              daysSubmitted++;
+            }
+          });
+          const parentHubObj = (users || []).find(function (u) { return String(u.userId || '').toLowerCase() === String(s.parentHub || '').toLowerCase(); });
+          const hubName = parentHubObj ? parentHubObj.name : (s.parentHub || 'Unassigned');
+          const lowOrders = orders < 50;
+          const highReturns = returns > 25;
+          return {
+            seller: s,
+            hubName: hubName,
+            orders: orders,
+            returns: returns,
+            daysSubmitted: daysSubmitted,
+            lowOrders: lowOrders,
+            highReturns: highReturns,
+            highlighted: lowOrders || highReturns
+          };
+        });
+        const submittedRows = rows.filter(function (r) { return r.daysSubmitted > 0; });
+        let maxOrders = 0;
+        submittedRows.forEach(function (r) {
+          if (r.orders > maxOrders) maxOrders = r.orders;
+        });
+        submittedRows.forEach(function (r) {
+          r.isTopSeller = (maxOrders > 0 && r.orders === maxOrders);
+        });
+        submittedRows.sort(function (a, b) {
+          if (a.isTopSeller !== b.isTopSeller) return a.isTopSeller ? -1 : 1;
+          if (a.highlighted !== b.highlighted) return a.highlighted ? -1 : 1;
+          return b.orders - a.orders;
+        });
+        return { range: range, rows: submittedRows, maxOrders: maxOrders };
+      }
+
+      function renderWeeklyOrdersModal() {
+        const yIso = serverYesterdayDate || getLocalIsoDate(-1);
+        const pendingList = getPendingYesterdaySellers();
+        const scopeOffset = woWeekScope === 'last_week' ? -1 : 0;
+        const scopeRep = buildWeeklyReportRows(scopeOffset);
+        const hlCount = scopeRep.rows.filter(function (r) { return r.highlighted; }).length;
+
+        const tLast = document.getElementById('woTabLastWeek');
+        const tThis = document.getElementById('woTabThisWeek');
+        const tHigh = document.getElementById('woTabHighlighted');
+        const tPend = document.getElementById('woTabPending');
+        const ctrl = document.getElementById('woActionControls');
+        const subEl = document.getElementById('woModalSub');
+        const body = document.getElementById('woModalBody');
+        if (!body) return;
+
+        if (tLast) tLast.className = woModalTab === 'last_week' ? 'px-3 py-1.5 text-xs font-extrabold rounded-xl bg-indigo-600 text-white cursor-pointer' : 'px-3 py-1.5 text-xs font-extrabold rounded-xl bg-white text-indigo-800 border border-indigo-200 cursor-pointer';
+        if (tThis) tThis.className = woModalTab === 'this_week' ? 'px-3 py-1.5 text-xs font-extrabold rounded-xl bg-indigo-600 text-white cursor-pointer' : 'px-3 py-1.5 text-xs font-extrabold rounded-xl bg-white text-indigo-800 border border-indigo-200 cursor-pointer';
+        if (tHigh) {
+          tHigh.textContent = 'Highlighted (' + hlCount + ')';
+          tHigh.className = woModalTab === 'highlighted' ? 'px-3 py-1.5 text-xs font-extrabold rounded-xl bg-amber-500 text-white shadow-sm cursor-pointer' : 'px-3 py-1.5 text-xs font-extrabold rounded-xl bg-white text-amber-800 border border-amber-300 cursor-pointer';
+        }
+        if (tPend) {
+          tPend.textContent = 'Pending Yesterday (' + pendingList.length + ')';
+          tPend.className = woModalTab === 'pending' ? 'px-3 py-1.5 text-xs font-extrabold rounded-xl bg-rose-600 text-white cursor-pointer' : 'px-3 py-1.5 text-xs font-extrabold rounded-xl bg-white text-rose-800 border border-rose-300 cursor-pointer';
+        }
+
+        if (woModalTab === 'pending') {
+          if (ctrl) ctrl.classList.add('hidden');
+          if (subEl) subEl.textContent = 'Sellers who have not submitted for ' + formatShortIso(yIso) + ' (' + yIso + ')';
+          if (pendingList.length === 0) {
+            body.innerHTML = '<div class="text-center py-10 text-sm font-extrabold text-emerald-700">All active sellers have submitted yesterday\'s Orders &amp; Returns!</div>';
+            return;
+          }
+          body.innerHTML = pendingList.map(function (s) {
+            const parentHubObj = (users || []).find(function (u) { return String(u.userId || '').toLowerCase() === String(s.parentHub || '').toLowerCase(); });
+            const hubName = parentHubObj ? parentHubObj.name : (s.parentHub || 'Unassigned');
+            const digits = String(s.mobile || '').replace(/\D/g, '');
+            const waPhone = digits.length === 10 ? ('91' + digits) : (digits.length >= 11 ? digits : '');
+            const waMsg = encodeURIComponent('Hello ' + s.name + ', please submit yesterday (' + yIso + ') Orders & Returns in A.R ENTERPRISES portal (enter 0 if none).');
+            const waUrl = waPhone ? ('https://wa.me/' + waPhone + '?text=' + waMsg) : '';
+            return '<div class="bg-white rounded-xl p-3.5 border border-rose-200 shadow-xs flex flex-wrap items-center justify-between gap-2.5">' +
+              '<div>' +
+                '<div class="text-sm font-extrabold text-indigo-950">' + esc(s.name) + ' <span class="text-xs font-semibold text-indigo-500">@' + esc(s.userId) + '</span></div>' +
+                '<div class="text-xs text-slate-600">Hub: <b>' + esc(hubName) + '</b>' + (s.mobile ? ' &bull; <b>' + esc(s.mobile) + '</b>' : ' &bull; <span class="text-rose-500">No mobile</span>') + '</div>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+                (s.mobile ? '<a href="tel:' + esc(s.mobile) + '" class="px-2.5 py-1.5 text-xs font-extrabold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700">Call</a>' : '') +
+                (waUrl ? '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 text-xs font-extrabold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">WhatsApp</a>' : '') +
+                '<button type="button" data-mark-zero-seller="' + esc(s.userId) + '" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-amber-500 text-white hover:bg-amber-600 cursor-pointer">Mark 0 / 0</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+          return;
+        }
+
+        if (ctrl) ctrl.classList.remove('hidden');
+        const isHlTab = (woModalTab === 'highlighted');
+        const rep = scopeRep;
+        if (subEl) {
+          subEl.textContent = (isHlTab ? 'Highlighted (<50 Orders or >25 Returns) — ' : '') +
+            (woWeekScope === 'last_week' ? 'Last Week: ' : 'This Week: ') +
+            formatShortIso(rep.range.startIso) + ' – ' + formatShortIso(rep.range.endIso);
+        }
+
+        const displayRows = isHlTab ? rep.rows.filter(function (r) { return r.highlighted; }) : rep.rows;
+        if (displayRows.length === 0) {
+          body.innerHTML = isHlTab
+            ? '<div class="text-center py-10 text-sm font-bold text-slate-400">No highlighted sellers (Orders &lt; 50 or Returns &gt; 25) for this period yet.</div>'
+            : '<div class="text-center py-10 text-sm font-bold text-slate-400">No weekly Order &amp; Return submissions recorded for this period yet.</div>';
+          return;
+        }
+
+        const topSellers = !isHlTab ? rep.rows.filter(function (r) { return r.isTopSeller; }) : [];
+        const topBanner = topSellers.length > 0
+          ? '<div class="mb-3 rounded-xl p-3.5 bg-emerald-50 border-2 border-emerald-300 flex flex-wrap items-center justify-between gap-2">' +
+              '<div>' +
+                '<div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Top Seller of the Week (Highest Orders)</div>' +
+                '<div class="text-sm font-extrabold text-slate-900 mt-0.5">' +
+                  topSellers.map(function (t) { return esc(t.seller.name) + ' (@' + esc(t.seller.userId) + ')'; }).join(', ') +
+                '</div>' +
+              '</div>' +
+              '<div class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold tabular-nums">' + rep.maxOrders + ' Orders</div>' +
+            '</div>'
+          : '';
+
+        body.innerHTML = topBanner + displayRows.map(function (r) {
+          const s = r.seller;
+          const cardCls = r.isTopSeller && !r.highlighted
+            ? 'bg-emerald-50/60 border-2 border-emerald-400'
+            : (r.highlighted ? 'bg-rose-50/70 border-2 border-rose-300' : 'bg-white border border-slate-200');
+          const badges = [];
+          if (r.isTopSeller) badges.push('<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-emerald-600 text-white">Top Orders</span>');
+          if (r.lowOrders) badges.push('<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-amber-100 text-amber-900 border border-amber-300">Low Orders (&lt;50)</span>');
+          if (r.highReturns) badges.push('<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-rose-100 text-rose-900 border border-rose-300">High Returns (&gt;25)</span>');
+          if (!r.highlighted && !r.isTopSeller) badges.push('<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-emerald-100 text-emerald-800">Good</span>');
+
+          return '<div class="' + cardCls + ' rounded-xl p-3.5 shadow-xs flex flex-wrap items-center justify-between gap-3">' +
+            '<div class="space-y-1">' +
+              '<div class="flex flex-wrap items-center gap-1.5">' +
+                '<span class="text-sm font-extrabold text-indigo-950">' + esc(s.name) + '</span>' +
+                '<span class="text-xs font-semibold text-indigo-500">@' + esc(s.userId) + '</span>' +
+                badges.join(' ') +
+              '</div>' +
+              '<div class="text-xs text-slate-600">Hub: <b>' + esc(r.hubName) + '</b>' +
+                (s.mobile ? ' &bull; <a href="tel:' + esc(s.mobile) + '" class="font-bold text-indigo-700 hover:underline">' + esc(s.mobile) + '</a>' : '') +
+                ' &bull; Days submitted: <b>' + r.daysSubmitted + '/7</b>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 shrink-0">' +
+              '<div class="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-center min-w-[74px]">' +
+                '<div class="text-[10px] font-bold text-indigo-600 uppercase">Orders</div>' +
+                '<div class="text-sm font-extrabold ' + (r.lowOrders ? 'text-rose-700' : 'text-indigo-950') + '">' + r.orders + '</div>' +
+              '</div>' +
+              '<div class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-center min-w-[74px]">' +
+                '<div class="text-[10px] font-bold text-rose-600 uppercase">Returns</div>' +
+                '<div class="text-sm font-extrabold ' + (r.highReturns ? 'text-rose-700' : 'text-slate-800') + '">' + r.returns + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
       let saModalTab = 'not_updated';
       function renderSellerActivityModal() {
         const sellers = (users || []).filter(function (u) { return u.role === 'seller' && !u.isBlocked; });
@@ -3042,7 +3371,7 @@
         if (!body) return;
         if (list.length === 0) {
           body.innerHTML = saModalTab === 'not_updated'
-            ? '<div class="text-center py-10 text-sm font-extrabold text-emerald-700">🎉 All active sellers have updated their stock today!</div>'
+            ? '<div class="text-center py-10 text-sm font-extrabold text-emerald-700">All active sellers have updated their stock today!</div>'
             : '<div class="text-center py-10 text-sm font-bold text-slate-400">No sellers have updated stock today yet.</div>';
           return;
         }
@@ -3057,17 +3386,17 @@
           const waMsg = encodeURIComponent('Hello ' + s.name + ', please update your stock for today in A.R ENTERPRISES portal.');
           const waUrl = waPhone ? ('https://wa.me/' + waPhone + '?text=' + waMsg) : '';
 
-          return '<div class="bg-white rounded-2xl p-3.5 border ' + (st.updatedToday ? 'border-emerald-200' : 'border-rose-200') + ' shadow-xs flex flex-wrap items-center justify-between gap-3">' +
+          return '<div class="bg-white rounded-xl p-3.5 border ' + (st.updatedToday ? 'border-emerald-200' : 'border-rose-200') + ' shadow-xs flex flex-wrap items-center justify-between gap-3">' +
             '<div class="space-y-0.5">' +
               '<div class="text-sm font-extrabold text-indigo-950">' + esc(s.name) + ' <span class="text-xs font-semibold text-indigo-500">@' + esc(s.userId) + '</span></div>' +
-              '<div class="text-xs text-slate-600">Hub: <b>' + esc(hubLabel) + '</b>' + (s.mobile ? ' &bull; 📞 <b>' + esc(s.mobile) + '</b>' : ' &bull; <span class="text-rose-500">No mobile</span>') + '</div>' +
+              '<div class="text-xs text-slate-600">Hub: <b>' + esc(hubLabel) + '</b>' + (s.mobile ? ' &bull; <b>' + esc(s.mobile) + '</b>' : ' &bull; <span class="text-rose-500">No mobile</span>') + '</div>' +
               '<div class="text-[11px] font-bold ' + (st.updatedToday ? 'text-emerald-700' : 'text-rose-700') + '">' +
-                (st.updatedToday ? ('✅ Updated Today at ' + esc(st.lastTimeStr) + ' (' + st.todayCount + (st.todayCount === 1 ? ' entry' : ' entries') + ')') : ('⚠️ Not updated today • Last: ' + esc(st.lastFullStr))) +
+                (st.updatedToday ? ('Updated Today at ' + esc(st.lastTimeStr) + ' (' + st.todayCount + (st.todayCount === 1 ? ' entry' : ' entries') + ')') : ('Not updated today • Last: ' + esc(st.lastFullStr))) +
               '</div>' +
             '</div>' +
             (s.mobile ? (
               '<div class="flex items-center gap-1.5 shrink-0">' +
-                '<a href="tel:' + esc(s.mobile) + '" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700">📞 Call</a>' +
+                '<a href="tel:' + esc(s.mobile) + '" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700">Call</a>' +
                 (waUrl ? '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">WhatsApp</a>' : '') +
               '</div>'
             ) : '') +
@@ -3087,8 +3416,8 @@
           const trigEl = document.getElementById('triggerStatusBadge');
           if (isGasMode) {
             trigEl.textContent = (triggersActive.dailyAlert && triggersActive.dailyBackup)
-              ? '✅ Daily Alert & Auto-Backup Active'
-              : '⚠️ Auto Alert/Backup Not Enabled Yet';
+              ? 'Daily Alert & Auto-Backup Active'
+              : 'Auto Alert/Backup Not Enabled Yet';
           } else {
             trigEl.textContent = 'Demo Mode';
           }
@@ -3096,8 +3425,8 @@
           if (remBadge) {
             if (isGasMode) {
               remBadge.textContent = (triggersActive.dailyReminder4PM && triggersActive.dailyReminder7PM)
-                ? '✅ 4:00 PM & 7:00 PM Daily Reminders Active'
-                : '⚠️ 4 PM & 7 PM Reminders Not Enabled Yet';
+                ? '4:00 PM & 7:00 PM Daily Reminders Active'
+                : '4 PM & 7 PM Reminders Not Enabled Yet';
             } else {
               remBadge.textContent = 'Demo Mode';
             }
@@ -3143,7 +3472,7 @@
 
         const grid = document.getElementById('adminHubCardsGrid');
         if (hubs.length === 0) {
-          grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-indigo-400 border border-indigo-100">No Hubs available yet.</div>';
+          grid.innerHTML = '<div class="col-span-full bg-white rounded-xl p-8 text-center text-sm text-indigo-400 border border-indigo-100">No Hubs available yet.</div>';
         } else {
           grid.innerHTML = hubs.map(function (hub, idx) {
             const theme = HUB_THEMES[idx % HUB_THEMES.length];
@@ -3156,14 +3485,14 @@
               if (String(d.ownerId || '').toLowerCase() === hid) hubOwnStock += tot;
               else if (String(d.hubId || '').toLowerCase() === hid) sellersStock += tot;
             });
-            return '<div data-open-hub="' + esc(hub.userId) + '" class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg border border-indigo-100 hover:-translate-y-0.5 transition cursor-pointer group">' +
+            return '<div data-open-hub="' + esc(hub.userId) + '" class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg border border-indigo-100 hover:-translate-y-0.5 transition cursor-pointer group">' +
               '<div class="h-2 bg-gradient-to-r ' + theme + '"></div>' +
               '<div class="p-5">' +
                 '<div class="flex items-start justify-between gap-2">' +
                   '<div class="min-w-0">' +
                     '<h3 class="text-base font-extrabold text-slate-900 group-hover:text-indigo-700 truncate">' + esc(hub.name) + '</h3>' +
                     '<p class="text-xs font-semibold text-indigo-500">@' + esc(hub.userId) + '</p>' +
-                    (hub.mobile ? '<p class="text-xs font-bold text-slate-600 mt-0.5">📞 ' + esc(hub.mobile) + '</p>' : '') +
+                    (hub.mobile ? '<p class="text-xs font-bold text-slate-600 mt-0.5">' + esc(hub.mobile) + '</p>' : '') +
                   '</div>' +
                   '<span class="px-2.5 py-0.5 text-[10px] font-extrabold rounded-full bg-emerald-100 text-emerald-700 shrink-0">MAIN HUB</span>' +
                 '</div>' +
@@ -3203,14 +3532,14 @@
                         ? '<span class="inline-block w-2 h-2 rounded-full bg-emerald-500" title="Updated Today"></span>'
                         : '<span class="inline-block w-2 h-2 rounded-full bg-rose-500" title="Not Updated Today"></span>';
                       return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">' +
-                        dot + esc(s.name) + ' <span class="text-emerald-600">@' + esc(s.userId) + '</span>' + (s.mobile ? ' &bull; 📞 ' + esc(s.mobile) : '') + '</span>';
+                        dot + esc(s.name) + ' <span class="text-emerald-600">@' + esc(s.userId) + '</span>' + (s.mobile ? ' &bull; ' + esc(s.mobile) : '') + '</span>';
                     }).join('') + '</div>') +
                 '</div>' +
                 '<div><p class="text-[11px] font-extrabold uppercase text-purple-700 mb-1.5">Staff Under Hub (' + hubStaff.length + ')</p>' +
                   (hubStaff.length === 0 ? '<p class="text-xs text-slate-400">No staff yet</p>' :
                     '<div class="flex flex-wrap gap-1.5">' + hubStaff.map(function (st) {
                       return '<span class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-xl bg-purple-50 border border-purple-200 text-purple-900">' +
-                        esc(st.name) + ' <span class="text-purple-600">@' + esc(st.userId) + '</span>' + (st.mobile ? ' &bull; 📞 ' + esc(st.mobile) : '') + '</span>';
+                        esc(st.name) + ' <span class="text-purple-600">@' + esc(st.userId) + '</span>' + (st.mobile ? ' &bull; ' + esc(st.mobile) : '') + '</span>';
                     }).join('') + '</div>') +
                 '</div>' +
               '</div>';
@@ -3221,7 +3550,7 @@
                 return {
                   id: s.userId,
                   label: s.name + (s.mobile ? ' (' + s.mobile + ')' : ''),
-                  dot: stInfo.updatedToday ? '🟢 ' : '🔴 '
+                  dot: stInfo.updatedToday ? '<span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1.5 align-middle"></span>' : '<span class="inline-block w-2 h-2 rounded-full bg-rose-500 mr-1.5 align-middle"></span>'
                 };
               }));
             document.getElementById('adminOwnerPills').innerHTML = pills.map(function (p) {
@@ -3237,15 +3566,15 @@
                 const stInfo = getSellerUpdateStatus(selSeller);
                 bannerEl.classList.remove('hidden');
                 if (stInfo.updatedToday) {
-                  bannerEl.className = 'rounded-2xl p-3.5 border border-emerald-300 bg-emerald-50 flex flex-wrap items-center justify-between gap-2 no-print';
+                  bannerEl.className = 'rounded-xl p-3.5 border border-emerald-300 bg-emerald-50 flex flex-wrap items-center justify-between gap-2 no-print';
                   bannerEl.innerHTML =
-                    '<div class="text-xs font-extrabold text-emerald-900">✅ ' + esc(selSeller.name) + ' updated stock today &bull; <span class="text-emerald-700">Last update: ' + esc(stInfo.lastTimeStr) + ' (' + stInfo.todayCount + (stInfo.todayCount === 1 ? ' entry' : ' entries') + ' today)</span></div>' +
-                    (selSeller.mobile ? '<a href="tel:' + esc(selSeller.mobile) + '" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">📞 Call ' + esc(selSeller.mobile) + '</a>' : '');
+                    '<div class="text-xs font-extrabold text-emerald-900">' + esc(selSeller.name) + ' updated stock today &bull; <span class="text-emerald-700">Last update: ' + esc(stInfo.lastTimeStr) + ' (' + stInfo.todayCount + (stInfo.todayCount === 1 ? ' entry' : ' entries') + ' today)</span></div>' +
+                    (selSeller.mobile ? '<a href="tel:' + esc(selSeller.mobile) + '" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">Call ' + esc(selSeller.mobile) + '</a>' : '');
                 } else {
-                  bannerEl.className = 'rounded-2xl p-3.5 border border-rose-300 bg-rose-50 flex flex-wrap items-center justify-between gap-2 no-print';
+                  bannerEl.className = 'rounded-xl p-3.5 border border-rose-300 bg-rose-50 flex flex-wrap items-center justify-between gap-2 no-print';
                   bannerEl.innerHTML =
-                    '<div class="text-xs font-extrabold text-rose-900">⚠️ ' + esc(selSeller.name) + ' has NOT updated stock today &bull; <span class="text-rose-700 font-bold">Last update: ' + esc(stInfo.lastFullStr) + '</span></div>' +
-                    (selSeller.mobile ? '<a href="tel:' + esc(selSeller.mobile) + '" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-rose-600 text-white hover:bg-rose-700">📞 Call ' + esc(selSeller.mobile) + '</a>' : '');
+                    '<div class="text-xs font-extrabold text-rose-900">' + esc(selSeller.name) + ' has NOT updated stock today &bull; <span class="text-rose-700 font-bold">Last update: ' + esc(stInfo.lastFullStr) + '</span></div>' +
+                    (selSeller.mobile ? '<a href="tel:' + esc(selSeller.mobile) + '" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-rose-600 text-white hover:bg-rose-700">Call ' + esc(selSeller.mobile) + '</a>' : '');
                 }
               } else {
                 bannerEl.classList.add('hidden');
@@ -3266,7 +3595,7 @@
 
       function renderReadOnlyStockTable(tblEl, items, showOwnerCol) {
         const sizeCols = collectSizeColumns(items);
-        let html = '<thead><tr class="bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 text-indigo-900 text-xs uppercase font-extrabold whitespace-nowrap">' +
+        let html = '<thead><tr class="bg-slate-100 text-slate-700 text-xs uppercase font-extrabold whitespace-nowrap">' +
           (showOwnerCol ? '<th class="py-3 px-3 border-b border-indigo-100 text-left">Owner (Name &amp; Mobile)</th>' : '') +
           '<th class="py-3 px-3 border-b border-indigo-100 text-left">Category</th>' +
           '<th class="py-3 px-3 border-b border-indigo-100 text-left">Code</th>' +
@@ -3282,7 +3611,7 @@
             const ownerMeta = findUserMeta(d.ownerId);
             const ownerCell = ownerMeta
               ? '<div class="text-xs font-extrabold text-slate-900">' + esc(ownerMeta.name) + ' <span class="text-indigo-500 font-semibold">@' + esc(d.ownerId) + '</span></div>' +
-                (ownerMeta.mobile ? '<div class="text-[10px] font-bold text-slate-500">📞 ' + esc(ownerMeta.mobile) + '</div>' : '')
+                (ownerMeta.mobile ? '<div class="text-[10px] font-bold text-slate-500">' + esc(ownerMeta.mobile) + '</div>' : '')
               : '<div class="text-xs font-extrabold text-slate-800">@' + esc(d.ownerId) + '</div>';
             html += '<tr class="hover:bg-indigo-50/40 transition whitespace-nowrap">' +
               (showOwnerCol ? '<td class="py-3 px-3 text-left">' + ownerCell + '</td>' : '') +
@@ -3299,7 +3628,97 @@
       }
 
       /* ---------- Own Stock & Entry View ---------- */
+      function isSellerOrderUnlocked() {
+        if (!currentUser || (currentUser.role !== 'seller' && currentUser.role !== 'seller_staff')) return true;
+        if (!sellerOrderStatus) return true;
+        return Boolean(sellerOrderStatus.yesterdaySubmitted);
+      }
+
+      function renderSellerOrderGate() {
+        const box = document.getElementById('sellerOrderGateBox');
+        if (!box) return;
+        if (!currentUser || (currentUser.role !== 'seller' && currentUser.role !== 'seller_staff')) {
+          box.classList.add('hidden');
+          return;
+        }
+        const yDate = (sellerOrderStatus && sellerOrderStatus.yesterdayDate) || serverYesterdayDate || 'Yesterday';
+        const unlocked = isSellerOrderUnlocked();
+        box.classList.remove('hidden');
+
+        if (unlocked) {
+          box.className = 'rounded-xl px-4 py-3 shadow-xs border border-emerald-300 bg-emerald-50 flex flex-wrap items-center justify-between gap-2 no-print';
+          box.innerHTML =
+            '<div class="text-xs font-extrabold text-emerald-900">Yesterday\'s Orders &amp; Returns Submitted (' + esc(yDate) + ') &bull; <span class="text-emerald-700 font-bold">Stock Update Unlocked</span></div>';
+        } else {
+          box.className = 'rounded-xl p-4 shadow-md border-2 border-rose-400 bg-gradient-to-r from-rose-50 to-amber-50 space-y-3 no-print';
+          box.innerHTML =
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<div>' +
+                '<h3 class="text-sm font-extrabold text-rose-900">Submit Yesterday\'s Orders &amp; Returns (' + esc(yDate) + ')</h3>' +
+                '<p class="text-xs font-bold text-rose-700">Stock Update is locked until you submit yesterday\'s counts. Enter <b>0</b> if there were no orders or returns.</p>' +
+              '</div>' +
+            '</div>' +
+            '<form id="sellerOrderGateForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">' +
+              '<div>' +
+                '<label for="soOrdersInput" class="block text-xs font-extrabold text-indigo-950 mb-1">Yesterday Orders Sent</label>' +
+                '<input id="soOrdersInput" type="number" min="0" step="1" required placeholder="Enter 0 if none" class="w-full px-3.5 py-2.5 text-sm font-bold bg-white border-2 border-rose-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 select-text">' +
+              '</div>' +
+              '<div>' +
+                '<label for="soReturnsInput" class="block text-xs font-extrabold text-indigo-950 mb-1">Yesterday Returns Came</label>' +
+                '<input id="soReturnsInput" type="number" min="0" step="1" required placeholder="Enter 0 if none" class="w-full px-3.5 py-2.5 text-sm font-bold bg-white border-2 border-rose-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 select-text">' +
+              '</div>' +
+              '<button type="submit" id="soSubmitBtn" class="w-full px-4 py-2.5 text-xs font-extrabold text-white bg-rose-700 hover:brightness-105 disabled:opacity-60 rounded-xl shadow-sm cursor-pointer">Submit &amp; Unlock Stock</button>' +
+            '</form>';
+
+          const formEl = document.getElementById('sellerOrderGateForm');
+          if (formEl) {
+            formEl.addEventListener('submit', async function (e) {
+              e.preventDefault();
+              const ordVal = document.getElementById('soOrdersInput').value.trim();
+              const retVal = document.getElementById('soReturnsInput').value.trim();
+              if (ordVal === '' || retVal === '') {
+                showToast('Please enter both Orders and Returns (enter 0 if none).', true);
+                return;
+              }
+              const ordNum = parseInt(ordVal, 10);
+              const retNum = parseInt(retVal, 10);
+              if (isNaN(ordNum) || ordNum < 0 || isNaN(retNum) || retNum < 0) {
+                showToast('Orders and Returns must be 0 or greater.', true);
+                return;
+              }
+              await withBtnLock(document.getElementById('soSubmitBtn'), 'Submitting...', async function () {
+                if (isGasMode) {
+                  try {
+                    const res = await runGas('submitSellerOrders', sessionAuth.userId, sessionAuth.password, {
+                      ordersCount: ordNum,
+                      returnsCount: retNum
+                    });
+                    if (res && res.success) {
+                      applyServerPayload(res, false);
+                      showToast('Submitted! Stock Update is now unlocked.', false);
+                    }
+                  } catch (err) { showToast(err.message || 'Submission failed', true); }
+                  return;
+                }
+                sellerOrderStatus = { yesterdayDate: yDate, yesterdaySubmitted: true };
+                renderSellerOrderGate();
+                showToast('Submitted! Stock Update is now unlocked [Demo].', false);
+              });
+            });
+          }
+        }
+      }
+
+      function requireSellerOrderUnlocked() {
+        if (isSellerOrderUnlocked()) return true;
+        showToast("Please submit Yesterday's Orders & Returns first to unlock Stock Update!", true);
+        const box = document.getElementById('sellerOrderGateBox');
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+      }
+
       function renderOwnStockArea() {
+        renderSellerOrderGate();
         if (!currentUser || currentUser.role === 'manager') return;
         const canEdit = canCurrentUserEditStock();
         openAddModalBtn.classList.toggle('hidden', !canEdit);
@@ -3370,7 +3789,7 @@
         }
 
         const sizeCols = collectSizeColumns(filtered);
-        let html = '<thead><tr class="bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 text-indigo-900 text-xs uppercase font-extrabold whitespace-nowrap">' +
+        let html = '<thead><tr class="bg-slate-100 text-slate-700 text-xs uppercase font-extrabold whitespace-nowrap">' +
           '<th class="py-3 px-3 border-b border-indigo-100 text-left">Category</th>' +
           '<th class="py-3 px-3 border-b border-indigo-100 text-left">Code</th>' +
           '<th class="py-3 px-3 border-b border-indigo-100 text-left">Color</th>' +
@@ -3427,7 +3846,7 @@
                 '</span>' +
               '</div>' +
               '<p class="text-[11px] text-slate-500 mt-0.5 flex flex-wrap gap-x-2">' +
-                (st.mobile ? '<span class="font-bold text-slate-700">📞 ' + esc(st.mobile) + '</span>' : '') +
+                (st.mobile ? '<span class="font-bold text-slate-700">' + esc(st.mobile) + '</span>' : '') +
                 (st.email ? '<span class="text-indigo-600 font-medium">✉️ ' + esc(st.email) + '</span>' : '') +
               '</p>' +
             '</div>' +
@@ -3507,7 +3926,7 @@
             });
             let tot = 0;
             sFiltered.forEach(function (d) { tot += designTotal(d); });
-            document.getElementById('hubSellerDetailMeta').innerHTML = (s.mobile ? '📞 ' + esc(s.mobile) + ' &bull; ' : '') + 'Read-only &mdash; Shown: <b id="hubSellerDetailTotal">' + tot + '</b> pcs';
+            document.getElementById('hubSellerDetailMeta').innerHTML = (s.mobile ? '' + esc(s.mobile) + ' &bull; ' : '') + 'Read-only &mdash; Shown: <b id="hubSellerDetailTotal">' + tot + '</b> pcs';
             renderReadOnlyStockTable(document.getElementById('hubSellerStockTbl'), sFiltered, false);
             return;
           }
@@ -3528,7 +3947,7 @@
               '<div class="flex items-center gap-2 flex-wrap"><span class="font-extrabold text-sm text-slate-900">' + esc(s.name) + '</span><span class="text-xs font-semibold text-emerald-600">@' + esc(s.userId) + '</span></div>' +
               '<div class="text-xs text-slate-500 mt-0.5 flex flex-wrap gap-x-3">' +
                 '<span>Stock: <b class="text-indigo-700">' + tot + ' pcs</b></span>' +
-                (s.mobile ? '<span class="font-bold text-slate-700">📞 ' + esc(s.mobile) + '</span>' : '') +
+                (s.mobile ? '<span class="font-bold text-slate-700">' + esc(s.mobile) + '</span>' : '') +
                 (s.email ? '<span class="text-indigo-600 font-medium">✉️ ' + esc(s.email) + '</span>' : '<span class="text-amber-600">No email</span>') +
               '</div>' +
             '</div>' +
@@ -3675,6 +4094,7 @@
 
       addForm.addEventListener('submit', async function (e) {
         e.preventDefault();
+        if (!requireSellerOrderUnlocked()) return;
         if (!canCurrentUserEditStock()) return;
         const category = aCategorySel.value.trim().toUpperCase();
         const code = aCodeSel.value.trim().toUpperCase();
@@ -3740,6 +4160,7 @@
 
       entryForm.addEventListener('submit', async function (e) {
         e.preventDefault();
+        if (!requireSellerOrderUnlocked()) return;
         if (!canCurrentUserEditStock()) return;
         const itemId = designSelect.value;
         const target = myManagedDesigns().find(function (d) { return d.id === itemId; });
@@ -3804,7 +4225,7 @@
       /* ---------- Auth & Auto-Restore Session on Browser Refresh ---------- */
       function showLoginScreen() {
         sessionAuth = null; currentUser = null; isMoneyUnlocked = false;
-        designs = []; history = []; users = []; todayStats = null;
+        designs = []; history = []; users = []; todayStats = null; sellerOrders = []; sellerOrderStatus = null; serverTodayDate = ''; serverYesterdayDate = '';
         adminSelectedHubId = null; hubSelectedSellerId = null;
         closeChangePwModal(); closeMoneyModal(); closeAddModal(); closeEditModal(); closeEditAccModal(); closeDeleteModal();
         lockOverlay.classList.remove('hidden'); lockOverlay.classList.add('flex');
@@ -3873,7 +4294,7 @@
             try {
               const res = await runGas('verifyAdminOtp', pendingOtpCreds.userId, pendingOtpCreds.password, code);
               if (res && res.success) {
-                sessionAuth = { userId: res.user.userId, password: pendingOtpCreds.password, deviceToken: res.deviceToken || '' };
+                sessionAuth = { userId: res.user.userId, password: pendingOtpCreds.password, deviceToken: res.deviceToken || '', sessionToken: res.sessionToken || '' };
                 saveSession(sessionAuth);
                 resetOtpUI();
                 applyServerPayload(res, true);
@@ -3925,7 +4346,7 @@
               return false;
             }
             if (res && res.success) {
-              sessionAuth = { userId: res.user.userId, password: password, deviceToken: res.deviceToken || tokenToSend };
+              sessionAuth = { userId: res.user.userId, password: password, deviceToken: res.deviceToken || tokenToSend, sessionToken: res.sessionToken || '' };
               saveSession(sessionAuth);
               resetOtpUI();
               applyServerPayload(res, true);
@@ -3942,7 +4363,7 @@
         }
 
         const db = getLocalDB();
-        const found = db.users.find(function (u) { return u.userId.toLowerCase() === userId.toLowerCase() && u.password === password; });
+        const found = db.users.find(function (u) { return u.userId === userId && u.password === password; });
         if (!found) {
           if (isSilentRestore) { clearSession(); showLoginScreen(); }
           else lockMsg.textContent = 'Invalid User ID or Password';
@@ -4062,8 +4483,8 @@
         if (kind === 'plus' || kind === 'minus') {
           const isPlus = (kind === 'plus');
           header.className = isPlus
-            ? 'px-5 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between gap-3'
-            : 'px-5 py-4 bg-gradient-to-r from-rose-600 to-pink-600 text-white flex items-center justify-between gap-3';
+            ? 'px-5 py-4 bg-emerald-700 text-white flex items-center justify-between gap-3'
+            : 'px-5 py-4 bg-rose-700 text-white flex items-center justify-between gap-3';
           title.textContent = isPlus ? 'Today Plus (Inward Details)' : 'Today Minus (Outward / Sales Details)';
 
           const rows = (history || []).filter(function (h) {
@@ -4109,7 +4530,7 @@
             }).join('');
           }
         } else {
-          header.className = 'px-5 py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white flex items-center justify-between gap-3';
+          header.className = 'px-5 py-4 bg-amber-600 text-white flex items-center justify-between gap-3';
           title.textContent = 'Low Stock Alert Details (Sizes below ' + lowStockThreshold + ')';
 
           const scopeDesigns = isGlobal
@@ -4292,8 +4713,28 @@
               } catch (err) { showToast(err.message || 'Failed to update', true); }
             }
           });
+          return;
+        }
+        const forceBtn = e.target.closest('[data-force-logout]');
+        if (forceBtn) {
+          const uid = forceBtn.getAttribute('data-force-logout');
+          await withBtnLock(forceBtn, 'Logging out...', async function () {
+            if (isGasMode) {
+              try {
+                const res = await runGas('forceLogoutUser', sessionAuth.userId, sessionAuth.password, uid);
+                if (res && res.success) { applyServerPayload(res, false); showToast('All devices logged out for @' + uid, false); }
+              } catch (err) { showToast(err.message || 'Failed to logout devices', true); }
+            }
+          });
         }
       });
+      const accSearchEl = document.getElementById('accountSearchInput');
+      if (accSearchEl) {
+        accSearchEl.addEventListener('input', function (e) {
+          accountSearchQuery = e.target.value || '';
+          renderAdminAccountsDirectory();
+        });
+      }
 
       /* ---------- Multi-Code & Multi-Color Stock Transfer + WhatsApp Slip ---------- */
       let trDraftMap = {};
@@ -4441,7 +4882,7 @@
             '</div>';
           }).join('');
 
-          html += '<div data-tr-card="' + esc(d.id) + '" class="bg-white rounded-2xl p-3 border-2 transition ' + (draftTot > 0 ? 'border-emerald-400 shadow-sm' : 'border-slate-200') + '">' +
+          html += '<div data-tr-card="' + esc(d.id) + '" class="bg-white rounded-xl p-3 border-2 transition ' + (draftTot > 0 ? 'border-emerald-400 shadow-sm' : 'border-slate-200') + '">' +
             '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
               '<div class="flex items-center gap-2">' +
                 '<span class="px-2 py-0.5 text-xs font-extrabold rounded-lg bg-indigo-100 text-indigo-900">' + esc(getItemCode(d)) + '</span>' +
@@ -4516,6 +4957,74 @@
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       }
+
+      document.getElementById('openWeeklyOrdersBtn').addEventListener('click', function () {
+        woModalTab = 'last_week';
+        woWeekScope = 'last_week';
+        renderWeeklyOrdersModal();
+        const m = document.getElementById('weeklyOrdersModal'); m.classList.remove('hidden'); m.classList.add('flex');
+      });
+      document.getElementById('closeWeeklyOrdersBtn').addEventListener('click', function () {
+        const m = document.getElementById('weeklyOrdersModal'); m.classList.add('hidden'); m.classList.remove('flex');
+      });
+      document.getElementById('weeklyOrdersModal').addEventListener('click', function (e) {
+        if (e.target === this) { this.classList.add('hidden'); this.classList.remove('flex'); }
+      });
+      document.getElementById('woTabLastWeek').addEventListener('click', function () { woModalTab = 'last_week'; woWeekScope = 'last_week'; renderWeeklyOrdersModal(); });
+      document.getElementById('woTabThisWeek').addEventListener('click', function () { woModalTab = 'this_week'; woWeekScope = 'this_week'; renderWeeklyOrdersModal(); });
+      document.getElementById('woTabHighlighted').addEventListener('click', function () { woModalTab = 'highlighted'; renderWeeklyOrdersModal(); });
+      document.getElementById('woTabPending').addEventListener('click', function () { woModalTab = 'pending'; renderWeeklyOrdersModal(); });
+
+      document.getElementById('woExportExcelBtn').addEventListener('click', function () {
+        const offsetWeeks = woWeekScope === 'last_week' ? -1 : 0;
+        const rep = buildWeeklyReportRows(offsetWeeks);
+        const list = (woModalTab === 'highlighted') ? rep.rows.filter(function (r) { return r.highlighted; }) : rep.rows;
+        const rows = list.map(function (r) {
+          return [r.seller.name, '@' + r.seller.userId, r.seller.mobile || '', r.hubName, r.orders, r.returns, r.daysSubmitted + '/7', r.highlighted ? ((r.lowOrders ? 'Low Orders (<50) ' : '') + (r.highReturns ? 'High Returns (>25)' : '')).trim() : 'OK'];
+        });
+        downloadCSV('Weekly_Orders_Returns_' + rep.range.startIso + '_to_' + rep.range.endIso + '.csv', ['Seller', 'ID', 'Mobile', 'Hub', 'Orders', 'Returns', 'Days', 'Alert'], rows);
+      });
+
+      document.getElementById('woExportWaBtn').addEventListener('click', function () {
+        const offsetWeeks = woWeekScope === 'last_week' ? -1 : 0;
+        const rep = buildWeeklyReportRows(offsetWeeks);
+        const list = (woModalTab === 'highlighted') ? rep.rows.filter(function (r) { return r.highlighted; }) : rep.rows;
+        const lines = ['*A.R ENTERPRISES - Weekly Orders & Returns*', formatShortIso(rep.range.startIso) + ' to ' + formatShortIso(rep.range.endIso), ''];
+        list.forEach(function (r, idx) {
+          const tag = r.highlighted ? ' ⚠️' : '';
+          lines.push((idx + 1) + '. *' + r.seller.name + '* (' + r.hubName + ') — Orders: *' + r.orders + '*, Returns: *' + r.returns + '*' + tag);
+        });
+        window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('woModalBody').addEventListener('click', async function (e) {
+        const btn = e.target.closest('[data-mark-zero-seller]');
+        if (!btn) return;
+        const sid = btn.getAttribute('data-mark-zero-seller');
+        const yIso = serverYesterdayDate || getLocalIsoDate(-1);
+        await withBtnLock(btn, 'Saving...', async function () {
+          if (isGasMode) {
+            try {
+              const res = await runGas('submitSellerOrders', sessionAuth.userId, sessionAuth.password, {
+                targetSellerId: sid,
+                date: yIso,
+                ordersCount: 0,
+                returnsCount: 0,
+                remark: 'Marked 0/0 by ' + (currentUser ? currentUser.name : 'Manager')
+              });
+              if (res && res.success) {
+                applyServerPayload(res, false);
+                renderWeeklyOrdersModal();
+                showToast('Marked 0 / 0 for @' + sid, false);
+              }
+            } catch (err) { showToast(err.message || 'Failed to mark 0/0', true); }
+            return;
+          }
+          sellerOrders.push({ id: 'SO_DEMO_' + Date.now(), date: yIso, sellerId: sid, ordersCount: 0, returnsCount: 0 });
+          renderWeeklyOrdersModal();
+          showToast('Marked 0 / 0 for @' + sid + ' [Demo]', false);
+        });
+      });
 
       document.getElementById('openNotUpdatedSellersBtn').addEventListener('click', function () {
         saModalTab = 'not_updated';
@@ -4627,7 +5136,7 @@
         const badge = document.querySelector('[data-tr-badge="' + CSS.escape(itemId) + '"]');
         const tot = getItemDraftTotal(itemId);
         if (card) {
-          card.className = 'bg-white rounded-2xl p-3 border-2 transition ' + (tot > 0 ? 'border-emerald-400 shadow-sm' : 'border-slate-200');
+          card.className = 'bg-white rounded-xl p-3 border-2 transition ' + (tot > 0 ? 'border-emerald-400 shadow-sm' : 'border-slate-200');
         }
         if (badge) {
           if (tot > 0) {
@@ -5222,9 +5731,7 @@
         const email = document.getElementById('eaEmail').value.trim();
         const pwVal = document.getElementById('eaPw').value.trim();
         const targetUser = users.find(function (x) { return x.userId === oldUserId; });
-        const newUserId = targetUser && targetUser.role !== 'admin'
-          ? formatRoleId(rawNewId, targetUser.role)
-          : cleanIdStr(rawNewId);
+        const newUserId = cleanIdStr(rawNewId);
         if (!newUserId) { showToast('Invalid User ID', true); return; }
 
         await withBtnLock(document.getElementById('saveEditAccBtn'), 'Saving...', async function () {
@@ -5360,6 +5867,7 @@
 
       document.getElementById('editForm').addEventListener('submit', async function (e) {
         e.preventDefault();
+        if (!requireSellerOrderUnlocked()) return;
         if (!activeEditId || !canCurrentUserEditStock()) return;
         const category = editCategorySel.value.trim().toUpperCase();
         const code = editCodeSel.value.trim().toUpperCase();
