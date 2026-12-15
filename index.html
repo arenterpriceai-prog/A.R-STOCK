@@ -360,7 +360,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 no-print">
           <h2 class="text-base font-extrabold text-indigo-950">Select a Hub to Inspect Live Stock, Sellers &amp; Staff</h2>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="openWeeklyOrdersBtn" class="px-3.5 py-2 text-xs font-extrabold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs cursor-pointer transition">
+            <button type="button" id="openWeeklyOrdersBtn" style="display:none" class="hidden px-3.5 py-2 text-xs font-extrabold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs cursor-pointer transition">
               Weekly Orders &amp; Returns
             </button>
             <button type="button" id="openNotUpdatedSellersBtn" class="px-3.5 py-2 text-xs font-extrabold rounded-xl bg-rose-50 text-rose-800 border border-rose-300 hover:bg-rose-100 shadow-xs cursor-pointer transition">
@@ -566,7 +566,7 @@
           </div>
           <div>
             <label for="hNewMobile" class="block text-xs font-bold text-indigo-900 mb-1">Mobile Number</label>
-            <input id="hNewMobile" type="tel" placeholder="e.g. 9876543210" required class="w-full px-3.5 py-2.5 text-sm bg-indigo-50/40 border border-indigo-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 select-text">
+            <input id="hNewMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile (e.g. 9876543210)" required class="w-full px-3.5 py-2.5 text-sm bg-indigo-50/40 border border-indigo-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 select-text">
           </div>
           <div>
             <label for="hNewEmail" class="block text-xs font-bold text-indigo-900 mb-1">Gmail ID</label>
@@ -744,7 +744,7 @@
             </div>
             <div>
               <label for="sNewMobile" class="block text-xs font-bold text-indigo-900 mb-1">Mobile Number</label>
-              <input id="sNewMobile" type="tel" placeholder="e.g. 9876543210" required class="w-full px-3.5 py-2.5 text-sm bg-indigo-50/40 border border-indigo-200 rounded-xl select-text">
+              <input id="sNewMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile (e.g. 9876543210)" required class="w-full px-3.5 py-2.5 text-sm bg-indigo-50/40 border border-indigo-200 rounded-xl select-text">
             </div>
             <div>
               <label for="sNewEmail" class="block text-xs font-bold text-indigo-900 mb-1">Gmail ID</label>
@@ -822,7 +822,7 @@
           </div>
           <div>
             <label for="stNewMobile" class="block text-xs font-bold text-indigo-900 mb-1">Mobile Number</label>
-            <input id="stNewMobile" type="tel" placeholder="e.g. 9876543210" required class="w-full px-3.5 py-2.5 text-sm bg-indigo-50/40 border border-indigo-200 rounded-xl select-text">
+            <input id="stNewMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile (e.g. 9876543210)" required class="w-full px-3.5 py-2.5 text-sm bg-indigo-50/40 border border-indigo-200 rounded-xl select-text">
           </div>
           <div>
             <label for="stNewEmail" class="block text-xs font-bold text-indigo-900 mb-1">Gmail ID</label>
@@ -1286,7 +1286,7 @@
     <div class="bg-white rounded-xl shadow-2xl border border-indigo-200 w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between gap-3 shrink-0">
         <div>
-          <h3 class="text-base font-extrabold">Seller Weekly Orders &amp; Returns Report</h3>
+          <h3 id="woModalTitle" class="text-base font-extrabold">Seller Weekly Orders &amp; Returns Report</h3>
           <p id="woModalSub" class="text-[11px] text-indigo-100">Alerts: Orders &lt; 50 or Returns &gt; 25 per week</p>
         </div>
         <button type="button" id="closeWeeklyOrdersBtn" class="px-3 py-1.5 text-xs font-bold bg-white/20 hover:bg-white/30 rounded-lg cursor-pointer">Close</button>
@@ -1379,6 +1379,11 @@
     </div>
   </div>
 
+
+  <!-- ==================== FULL-SCREEN ONE-TIME PROFILE UPDATE LOCK MODAL ==================== -->
+  <div id="profileCompleteOverlay" class="fixed inset-0 z-[46] hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 no-print">
+    <div id="profileCompleteCard" class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden"></div>
+  </div>
 
   <!-- ==================== FULL-SCREEN SELLER YESTERDAY ORDER & RETURN LOCK MODAL ==================== -->
   <div id="sellerOrderGateOverlay" class="fixed inset-0 z-[45] hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 no-print">
@@ -2372,6 +2377,7 @@
           buildNav();
           renderActiveTab();
         }
+        renderProfileCompleteGate();
       }
 
       function getRoleTabs() {
@@ -2600,8 +2606,24 @@
         }
         const woBtn = document.getElementById('openWeeklyOrdersBtn');
         if (woBtn && currentUser) {
-          const canSeeOrders = (currentUser.role === 'admin') || (currentUser.role === 'manager' && Boolean(currentUser.canViewOrders));
-          woBtn.classList.toggle('hidden', !canSeeOrders);
+          const canSeeFullOrders = (currentUser.role === 'admin') || (currentUser.role === 'manager' && currentUser.canViewOrders === true);
+          const isManagerPendingOnly = (currentUser.role === 'manager' && !canSeeFullOrders);
+          const showBtn = canSeeFullOrders || isManagerPendingOnly;
+          woBtn.classList.toggle('hidden', !showBtn);
+          woBtn.style.display = showBtn ? '' : 'none';
+          if (canSeeFullOrders) {
+            woBtn.textContent = 'Weekly Orders & Returns';
+            woBtn.className = 'px-3.5 py-2 text-xs font-extrabold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs cursor-pointer transition';
+          } else if (isManagerPendingOnly) {
+            const pendCount = typeof getPendingYesterdaySellers === 'function' ? getPendingYesterdaySellers().length : 0;
+            if (pendCount > 0) {
+              woBtn.textContent = 'Orders Pending Yesterday (' + pendCount + ')';
+              woBtn.className = 'px-3.5 py-2 text-xs font-extrabold rounded-xl bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 shadow-xs cursor-pointer transition';
+            } else {
+              woBtn.textContent = 'Yesterday Orders: All Submitted';
+              woBtn.className = 'px-3.5 py-2 text-xs font-extrabold rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 shadow-xs cursor-pointer transition';
+            }
+          }
         }
       }
 
@@ -3432,12 +3454,19 @@
       }
 
       function renderWeeklyOrdersModal() {
+        const canSeeFullWeekly = Boolean(currentUser && ((currentUser.role === 'admin') || (currentUser.role === 'manager' && currentUser.canViewOrders === true)));
+        if (!canSeeFullWeekly) woModalTab = 'pending';
+
         const yIso = serverYesterdayDate || getLocalIsoDate(-1);
         const pendingList = getPendingYesterdaySellers();
         const scopeOffset = woWeekScope === 'last_week' ? -1 : 0;
-        const scopeRep = buildWeeklyReportRows(scopeOffset);
+        const scopeRep = canSeeFullWeekly ? buildWeeklyReportRows(scopeOffset) : { rows: [], range: { startIso: '', endIso: '' } };
         const hlCount = scopeRep.rows.filter(function (r) { return r.highlighted || r.isTopSeller; }).length;
 
+        const titleEl = document.getElementById('woModalTitle');
+        if (titleEl) {
+          titleEl.textContent = canSeeFullWeekly ? 'Seller Weekly Orders & Returns Report' : 'Yesterday Order Submission Status';
+        }
         const tLast = document.getElementById('woTabLastWeek');
         const tThis = document.getElementById('woTabThisWeek');
         const tHigh = document.getElementById('woTabHighlighted');
@@ -3446,6 +3475,10 @@
         const subEl = document.getElementById('woModalSub');
         const body = document.getElementById('woModalBody');
         if (!body) return;
+
+        if (tLast) tLast.style.display = canSeeFullWeekly ? '' : 'none';
+        if (tThis) tThis.style.display = canSeeFullWeekly ? '' : 'none';
+        if (tHigh) tHigh.style.display = canSeeFullWeekly ? '' : 'none';
 
         if (tLast) tLast.className = woModalTab === 'last_week' ? 'px-3 py-1.5 text-xs font-extrabold rounded-xl bg-indigo-600 text-white cursor-pointer' : 'px-3 py-1.5 text-xs font-extrabold rounded-xl bg-white text-indigo-800 border border-indigo-200 cursor-pointer';
         if (tThis) tThis.className = woModalTab === 'this_week' ? 'px-3 py-1.5 text-xs font-extrabold rounded-xl bg-indigo-600 text-white cursor-pointer' : 'px-3 py-1.5 text-xs font-extrabold rounded-xl bg-white text-indigo-800 border border-indigo-200 cursor-pointer';
@@ -4149,11 +4182,120 @@
         return Boolean(sellerOrderStatus.yesterdaySubmitted);
       }
 
+      function isProfileComplete(u) {
+        if (!u || u.role === 'admin') return true;
+        const mDigits = String(u.mobile || '').replace(/\D/g, '');
+        const hasMobile = (mDigits.length === 10) || (mDigits.length === 12 && mDigits.indexOf('91') === 0);
+        const em = String(u.email || '').trim();
+        const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
+        return hasMobile && hasEmail;
+      }
+
+      function renderProfileCompleteGate() {
+        const overlay = document.getElementById('profileCompleteOverlay');
+        const card = document.getElementById('profileCompleteCard');
+        if (!overlay || !card) return;
+        if (!currentUser || isProfileComplete(currentUser)) {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+          return;
+        }
+        const existingDigits = String(currentUser.mobile || '').replace(/\D/g, '');
+        const prefillMobile = existingDigits.length === 12 && existingDigits.indexOf('91') === 0
+          ? existingDigits.slice(-10)
+          : (existingDigits.length === 10 ? existingDigits : '');
+        const prefillEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(currentUser.email || '').trim())
+          ? String(currentUser.email || '').trim()
+          : '';
+
+        card.innerHTML =
+          '<div class="px-5 py-4 bg-slate-900 text-white">' +
+            '<div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">One-Time Mandatory Update</div>' +
+            '<h3 class="text-base font-extrabold mt-0.5">Complete Your Contact Details</h3>' +
+            '<p class="text-xs text-slate-300 mt-0.5">Account: <b class="text-white">' + esc(currentUser.name || currentUser.userId) + '</b> (@' + esc(currentUser.userId) + ')</p>' +
+          '</div>' +
+          '<form id="profileCompleteForm" class="p-5 space-y-4">' +
+            '<p class="text-xs text-slate-600 leading-relaxed">Please enter your active <b>10-digit Mobile Number</b> and <b>Gmail ID</b> to unlock your dashboard. You only need to do this once.</p>' +
+            '<div class="space-y-3">' +
+              '<div>' +
+                '<label for="pcMobileInput" class="block text-xs font-bold text-slate-800 mb-1">10-Digit Mobile Number</label>' +
+                '<input id="pcMobileInput" type="tel" inputmode="numeric" maxlength="10" required value="' + esc(prefillMobile) + '" placeholder="e.g. 9876543210" class="w-full px-3.5 py-2.5 text-sm font-bold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900 select-text">' +
+              '</div>' +
+              '<div>' +
+                '<label for="pcEmailInput" class="block text-xs font-bold text-slate-800 mb-1">Gmail ID</label>' +
+                '<input id="pcEmailInput" type="email" required value="' + esc(prefillEmail) + '" placeholder="e.g. yourname@gmail.com" class="w-full px-3.5 py-2.5 text-sm font-bold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900 select-text">' +
+              '</div>' +
+            '</div>' +
+            '<button type="submit" id="pcSubmitBtn" class="w-full py-2.5 px-4 text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-60 rounded-xl shadow-sm cursor-pointer transition">Save &amp; Continue</button>' +
+            '<div class="text-center pt-1">' +
+              '<button type="button" id="pcGateLogoutBtn" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer">Sign Out</button>' +
+            '</div>' +
+          '</form>';
+
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+
+        const gateLogout = document.getElementById('pcGateLogoutBtn');
+        if (gateLogout) {
+          gateLogout.addEventListener('click', function () {
+            clearSession();
+            showLoginScreen();
+          });
+        }
+
+        const form = document.getElementById('profileCompleteForm');
+        if (form) {
+          form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const rawMob = String(document.getElementById('pcMobileInput').value || '').replace(/\D/g, '');
+            const mob10 = (rawMob.length === 12 && rawMob.indexOf('91') === 0) ? rawMob.slice(-10) : rawMob;
+            const em = String(document.getElementById('pcEmailInput').value || '').trim().toLowerCase();
+            if (mob10.length !== 10) {
+              showToast('Please enter a valid 10-digit Mobile Number', true);
+              return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+              showToast('Please enter a valid Gmail ID', true);
+              return;
+            }
+            const btn = document.getElementById('pcSubmitBtn');
+            await withBtnLock(btn, 'Saving...', async function () {
+              if (isGasMode) {
+                try {
+                  const res = await runGas('updateOwnProfile', sessionAuth.userId, sessionAuth.password, {
+                    mobile: mob10,
+                    email: em
+                  });
+                  if (res && res.success) {
+                    applyServerPayload(res, false);
+                    showToast('Profile saved! Dashboard unlocked.', false);
+                  }
+                } catch (err) {
+                  showToast(err.message || 'Failed to save profile', true);
+                }
+                return;
+              }
+              const db = getLocalDB();
+              const idx = db.users.findIndex(function (x) { return x.userId === currentUser.userId; });
+              if (idx >= 0) {
+                db.users[idx].mobile = mob10;
+                db.users[idx].email = em;
+                saveLocalDB(db);
+              }
+              currentUser.mobile = mob10;
+              currentUser.email = em;
+              applyServerPayload(buildLocalScopedPayload(db, currentUser), false);
+              showToast('Profile saved! Dashboard unlocked.', false);
+            });
+          });
+        }
+      }
+
       function renderSellerOrderGate() {
         const box = document.getElementById('sellerOrderGateBox');
         const overlay = document.getElementById('sellerOrderGateOverlay');
         const card = document.getElementById('sellerOrderGateCard');
-        if (!currentUser || (currentUser.role !== 'seller' && currentUser.role !== 'seller_staff')) {
+        if (!currentUser || (currentUser.role !== 'seller' && currentUser.role !== 'seller_staff') || !isProfileComplete(currentUser)) {
           if (box) box.classList.add('hidden');
           if (overlay) { overlay.classList.add('hidden'); overlay.classList.remove('flex'); }
           return;
@@ -4775,7 +4917,7 @@
         designs = []; history = []; users = []; todayStats = null; sellerOrders = []; sellerOrderStatus = null; serverTodayDate = ''; serverYesterdayDate = '';
         adminSelectedHubId = null; hubSelectedSellerId = null;
         closeChangePwModal(); closeMoneyModal(); closeAddModal(); closeEditModal(); closeEditAccModal(); closeDeleteModal();
-        ['sellerOrderGateOverlay', 'managerRadarModal', 'callLogModal', 'weeklyOrdersModal', 'sellerActivityModal'].forEach(function (mid) {
+        ['profileCompleteOverlay', 'sellerOrderGateOverlay', 'managerRadarModal', 'callLogModal', 'weeklyOrdersModal', 'sellerActivityModal'].forEach(function (mid) {
           const el = document.getElementById(mid);
           if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
         });
@@ -5532,7 +5674,8 @@
       }
 
       document.getElementById('openWeeklyOrdersBtn').addEventListener('click', function () {
-        woModalTab = 'last_week';
+        const canSeeFullWeekly = Boolean(currentUser && ((currentUser.role === 'admin') || (currentUser.role === 'manager' && currentUser.canViewOrders === true)));
+        woModalTab = canSeeFullWeekly ? 'last_week' : 'pending';
         woWeekScope = 'last_week';
         renderWeeklyOrdersModal();
         const m = document.getElementById('weeklyOrdersModal'); m.classList.remove('hidden'); m.classList.add('flex');
@@ -6266,6 +6409,13 @@
       async function handleCreateAccount(userId, name, password, email, mobile, role, formEl, submitBtn, previewEl) {
         const formattedId = formatRoleId(userId, role);
         if (!formattedId) { showToast('Invalid User ID', true); return; }
+        const rawMobDigits = String(mobile || '').replace(/\D/g, '');
+        const cleanMobile = (rawMobDigits.length === 12 && rawMobDigits.indexOf('91') === 0) ? rawMobDigits.slice(-10) : rawMobDigits;
+        if (cleanMobile.length !== 10) { showToast('Please enter a valid 10-digit Mobile Number', true); return; }
+        const cleanEmail = String(email || '').trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) { showToast('Please enter a valid Gmail / Email address', true); return; }
+        mobile = cleanMobile;
+        email = cleanEmail;
 
         await withBtnLock(submitBtn, 'Creating...', async function () {
           if (isGasMode) {
