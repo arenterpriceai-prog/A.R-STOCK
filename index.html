@@ -1379,6 +1379,12 @@
     </div>
   </div>
 
+
+  <!-- ==================== FULL-SCREEN SELLER YESTERDAY ORDER & RETURN LOCK MODAL ==================== -->
+  <div id="sellerOrderGateOverlay" class="fixed inset-0 z-[55] hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 no-print">
+    <div id="sellerOrderGateCard" class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden"></div>
+  </div>
+
   <!-- Transfer Confirmation Modal (Double Safety) -->
   <div id="transferConfirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-indigo-950/70 backdrop-blur-sm p-4 no-print">
     <div class="bg-white rounded-xl shadow-2xl border border-amber-300 w-full max-w-md overflow-hidden">
@@ -4136,84 +4142,101 @@
 
       function renderSellerOrderGate() {
         const box = document.getElementById('sellerOrderGateBox');
-        if (!box) return;
+        const overlay = document.getElementById('sellerOrderGateOverlay');
+        const card = document.getElementById('sellerOrderGateCard');
         if (!currentUser || (currentUser.role !== 'seller' && currentUser.role !== 'seller_staff')) {
-          box.classList.add('hidden');
+          if (box) box.classList.add('hidden');
+          if (overlay) { overlay.classList.add('hidden'); overlay.classList.remove('flex'); }
           return;
         }
         const yDate = (sellerOrderStatus && sellerOrderStatus.yesterdayDate) || serverYesterdayDate || 'Yesterday';
         const unlocked = isSellerOrderUnlocked();
-        box.classList.remove('hidden');
 
         if (unlocked) {
-          box.className = 'rounded-xl px-4 py-3 shadow-xs border border-emerald-300 bg-emerald-50 flex flex-wrap items-center justify-between gap-2 no-print';
-          box.innerHTML =
-            '<div class="text-xs font-extrabold text-emerald-900">Yesterday\'s Orders &amp; Returns Submitted (' + esc(yDate) + ') &bull; <span class="text-emerald-700 font-bold">Stock Update Unlocked</span></div>';
-        } else {
-          box.className = 'rounded-xl p-4 shadow-md border-2 border-rose-400 bg-gradient-to-r from-rose-50 to-amber-50 space-y-3 no-print';
-          box.innerHTML =
-            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          if (overlay) { overlay.classList.add('hidden'); overlay.classList.remove('flex'); }
+          if (box) {
+            box.classList.remove('hidden');
+            box.className = 'rounded-xl px-4 py-2.5 shadow-xs border border-emerald-200 bg-emerald-50 flex flex-wrap items-center justify-between gap-2 no-print';
+            box.innerHTML =
+              '<div class="text-xs font-bold text-emerald-900">Yesterday\'s Orders &amp; Returns Submitted (' + esc(yDate) + ') &bull; <span class="text-emerald-700">Stock Dashboard Unlocked</span></div>';
+          }
+          return;
+        }
+
+        if (box) box.classList.add('hidden');
+        if (!overlay || !card) return;
+        card.innerHTML =
+          '<div class="px-5 py-4 bg-slate-900 text-white">' +
+            '<div class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Daily Mandatory Update</div>' +
+            '<h3 class="text-base font-extrabold mt-0.5">Submit Yesterday\'s Orders &amp; Returns</h3>' +
+            '<p class="text-xs text-slate-300 mt-0.5">Report Date: <b class="text-white">' + esc(yDate) + '</b></p>' +
+          '</div>' +
+          '<form id="sellerOrderGateForm" class="p-5 space-y-4">' +
+            '<p class="text-xs text-slate-600 leading-relaxed">Your Stock Dashboard &amp; Plus/Minus entries are locked until you submit yesterday\'s total Orders and Returns. Enter <b>0</b> if there were none.</p>' +
+            '<div class="space-y-3">' +
               '<div>' +
-                '<h3 class="text-sm font-extrabold text-rose-900">Submit Yesterday\'s Orders &amp; Returns (' + esc(yDate) + ')</h3>' +
-                '<p class="text-xs font-bold text-rose-700">Stock Update is locked until you submit yesterday\'s counts. Enter <b>0</b> if there were no orders or returns.</p>' +
+                '<label for="soOrdersInput" class="block text-xs font-bold text-slate-800 mb-1">Yesterday Orders Sent</label>' +
+                '<input id="soOrdersInput" type="number" min="0" step="1" required placeholder="Enter 0 if none" class="w-full px-3.5 py-2.5 text-sm font-bold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900 select-text">' +
+              '</div>' +
+              '<div>' +
+                '<label for="soReturnsInput" class="block text-xs font-bold text-slate-800 mb-1">Yesterday Returns Came</label>' +
+                '<input id="soReturnsInput" type="number" min="0" step="1" required placeholder="Enter 0 if none" class="w-full px-3.5 py-2.5 text-sm font-bold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900 select-text">' +
               '</div>' +
             '</div>' +
-            '<form id="sellerOrderGateForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">' +
-              '<div>' +
-                '<label for="soOrdersInput" class="block text-xs font-extrabold text-indigo-950 mb-1">Yesterday Orders Sent</label>' +
-                '<input id="soOrdersInput" type="number" min="0" step="1" required placeholder="Enter 0 if none" class="w-full px-3.5 py-2.5 text-sm font-bold bg-white border-2 border-rose-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 select-text">' +
-              '</div>' +
-              '<div>' +
-                '<label for="soReturnsInput" class="block text-xs font-extrabold text-indigo-950 mb-1">Yesterday Returns Came</label>' +
-                '<input id="soReturnsInput" type="number" min="0" step="1" required placeholder="Enter 0 if none" class="w-full px-3.5 py-2.5 text-sm font-bold bg-white border-2 border-rose-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 select-text">' +
-              '</div>' +
-              '<button type="submit" id="soSubmitBtn" class="w-full px-4 py-2.5 text-xs font-extrabold text-white bg-rose-700 hover:brightness-105 disabled:opacity-60 rounded-xl shadow-sm cursor-pointer">Submit &amp; Unlock Stock</button>' +
-            '</form>';
+            '<button type="submit" id="soSubmitBtn" class="w-full py-2.5 px-4 text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 disabled:opacity-60 rounded-xl shadow-sm cursor-pointer transition">Submit &amp; Unlock Stock Dashboard</button>' +
+            '<div class="text-center pt-1">' +
+              '<button type="button" id="soGateLogoutBtn" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer">Sign Out</button>' +
+            '</div>' +
+          '</form>';
 
-          const formEl = document.getElementById('sellerOrderGateForm');
-          if (formEl) {
-            formEl.addEventListener('submit', async function (e) {
-              e.preventDefault();
-              const ordVal = document.getElementById('soOrdersInput').value.trim();
-              const retVal = document.getElementById('soReturnsInput').value.trim();
-              if (ordVal === '' || retVal === '') {
-                showToast('Please enter both Orders and Returns (enter 0 if none).', true);
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+
+        const gateLogout = document.getElementById('soGateLogoutBtn');
+        if (gateLogout) gateLogout.addEventListener('click', logoutUser);
+
+        const formEl = document.getElementById('sellerOrderGateForm');
+        if (formEl) {
+          formEl.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const ordVal = document.getElementById('soOrdersInput').value.trim();
+            const retVal = document.getElementById('soReturnsInput').value.trim();
+            if (ordVal === '' || retVal === '') {
+              showToast('Please enter both Orders and Returns (enter 0 if none).', true);
+              return;
+            }
+            const ordNum = parseInt(ordVal, 10);
+            const retNum = parseInt(retVal, 10);
+            if (isNaN(ordNum) || ordNum < 0 || isNaN(retNum) || retNum < 0) {
+              showToast('Orders and Returns must be 0 or greater.', true);
+              return;
+            }
+            await withBtnLock(document.getElementById('soSubmitBtn'), 'Submitting...', async function () {
+              if (isGasMode) {
+                try {
+                  const res = await runGas('submitSellerOrders', sessionAuth.userId, sessionAuth.password, {
+                    ordersCount: ordNum,
+                    returnsCount: retNum
+                  });
+                  if (res && res.success) {
+                    applyServerPayload(res, false);
+                    showToast('Submitted! Stock Dashboard is now unlocked.', false);
+                  }
+                } catch (err) { showToast(err.message || 'Submission failed', true); }
                 return;
               }
-              const ordNum = parseInt(ordVal, 10);
-              const retNum = parseInt(retVal, 10);
-              if (isNaN(ordNum) || ordNum < 0 || isNaN(retNum) || retNum < 0) {
-                showToast('Orders and Returns must be 0 or greater.', true);
-                return;
-              }
-              await withBtnLock(document.getElementById('soSubmitBtn'), 'Submitting...', async function () {
-                if (isGasMode) {
-                  try {
-                    const res = await runGas('submitSellerOrders', sessionAuth.userId, sessionAuth.password, {
-                      ordersCount: ordNum,
-                      returnsCount: retNum
-                    });
-                    if (res && res.success) {
-                      applyServerPayload(res, false);
-                      showToast('Submitted! Stock Update is now unlocked.', false);
-                    }
-                  } catch (err) { showToast(err.message || 'Submission failed', true); }
-                  return;
-                }
-                sellerOrderStatus = { yesterdayDate: yDate, yesterdaySubmitted: true };
-                renderSellerOrderGate();
-                showToast('Submitted! Stock Update is now unlocked [Demo].', false);
-              });
+              sellerOrderStatus = { yesterdayDate: yDate, yesterdaySubmitted: true };
+              renderSellerOrderGate();
+              showToast('Submitted! Stock Dashboard is now unlocked [Demo].', false);
             });
-          }
+          });
         }
       }
 
       function requireSellerOrderUnlocked() {
         if (isSellerOrderUnlocked()) return true;
-        showToast("Please submit Yesterday's Orders & Returns first to unlock Stock Update!", true);
-        const box = document.getElementById('sellerOrderGateBox');
-        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        renderSellerOrderGate();
+        showToast("Please submit Yesterday's Orders & Returns first!", true);
         return false;
       }
 
