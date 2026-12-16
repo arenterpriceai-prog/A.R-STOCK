@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A.R ENTERPRISES — Meesho Order, Payment &amp; Return Matcher</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f8fafc; color: #0f172a; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin-anim { animation: spin 0.8s linear infinite; }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
+  <!-- Login Overlay -->
+  <div id="loginOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">A.R ENTERPRISES</div>
+        <h2 class="text-base font-extrabold mt-0.5">Meesho Order &amp; Payment Match</h2>
+        <p class="text-xs text-slate-300 mt-0.5">Sign in with your A.R Stock User ID &amp; Password</p>
+      </div>
+      <form id="mmLoginForm" class="p-5 space-y-3.5">
+        <div>
+          <label for="mmUid" class="block text-xs font-bold text-slate-700 mb-1">User ID</label>
+          <input id="mmUid" type="text" required autocomplete="username" placeholder="Enter your User ID" class="w-full px-3.5 py-2.5 text-sm font-bold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="mmPw" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input id="mmPw" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full px-3.5 py-2.5 text-sm font-bold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <button id="mmLoginBtn" type="submit" class="w-full py-2.5 px-4 text-sm font-extrabold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 rounded-xl shadow-sm cursor-pointer transition">Sign In &amp; Sync Cloud</button>
+        <div id="mmLoginMsg" class="text-xs font-semibold text-center text-slate-500 min-h-[16px]"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-500 flex items-center justify-center font-black text-sm shrink-0">AR</div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">Meesho Order &amp; Payment Match</h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-300 truncate">
+            <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400 inline-block shrink-0"></span>
+            <span id="cloudStatusText" class="truncate">Connecting...</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="index.html" class="px-2.5 py-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition">Stock App</a>
+        <button id="syncNowBtn" type="button" class="px-2.5 py-1.5 text-xs font-bold bg-indigo-600 hover:bg-indigo-500 rounded-lg cursor-pointer transition">Sync</button>
+        <button id="exportExcelBtn" type="button" class="px-2.5 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 rounded-lg cursor-pointer transition">Excel</button>
+        <button id="logoutBtn" type="button" class="px-2.5 py-1.5 text-xs font-bold bg-slate-700 hover:bg-rose-600 rounded-lg cursor-pointer transition">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-4 pt-4 space-y-4">
+    <!-- Toast -->
+    <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl text-xs font-bold text-white shadow-xl max-w-[92vw] text-center"></div>
+
+    <!-- 3 Upload Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <label class="block bg-white rounded-2xl border-2 border-dashed border-indigo-200 hover:border-indigo-500 p-4 cursor-pointer transition shadow-xs">
+        <input id="labelFileInput" type="file" accept=".pdf" multiple class="hidden" />
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-indigo-50 text-indigo-700">Step 1</span>
+            <h2 class="text-sm font-extrabold text-slate-900 mt-1">Shipping Label PDF</h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">Upload daily Meesho label PDFs (1 or multiple)</p>
+          </div>
+          <span id="labelStatusBadge" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-600 shrink-0 tabular-nums">0</span>
+        </div>
+        <div id="labelMeta" class="text-[11px] font-semibold text-indigo-600 mt-2 truncate">Tap to select PDF...</div>
+      </label>
+
+      <label class="block bg-white rounded-2xl border-2 border-dashed border-emerald-200 hover:border-emerald-500 p-4 cursor-pointer transition shadow-xs">
+        <input id="paymentFileInput" type="file" accept=".xlsx,.xls,.csv,.zip" multiple class="hidden" />
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-emerald-50 text-emerald-700">Step 2</span>
+            <h2 class="text-sm font-extrabold text-slate-900 mt-1">Payment Excel / ZIP</h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">Upload Meesho Payment .zip or .xlsx file</p>
+          </div>
+          <span id="paymentStatusBadge" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-600 shrink-0 tabular-nums">0</span>
+        </div>
+        <div id="paymentMeta" class="text-[11px] font-semibold text-emerald-700 mt-2 truncate">Tap to select ZIP / Excel...</div>
+      </label>
+
+      <label class="block bg-white rounded-2xl border-2 border-dashed border-amber-200 hover:border-amber-500 p-4 cursor-pointer transition shadow-xs">
+        <input id="returnFileInput" type="file" accept=".csv,.xlsx,.xls,.zip" multiple class="hidden" />
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-amber-50 text-amber-800">Step 3</span>
+            <h2 class="text-sm font-extrabold text-slate-900 mt-1">Return CSV / Excel</h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">Upload Return / RTO Tracking export</p>
+          </div>
+          <span id="returnStatusBadge" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-600 shrink-0 tabular-nums">0</span>
+        </div>
+        <div id="returnMeta" class="text-[11px] font-semibold text-amber-700 mt-2 truncate">Tap to select CSV / Excel...</div>
+      </label>
+    </section>
+
+    <!-- Month Filter & Cost Setting Bar -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="monthFilterSelect" class="text-xs font-extrabold text-slate-700">Month:</label>
+        <select id="monthFilterSelect" class="px-3 py-1.5 text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">All Saved Months</option>
+        </select>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="defaultCostInput" class="text-xs font-extrabold text-slate-700">Default Buy Cost / Pc (₹):</label>
+        <input id="defaultCostInput" type="number" min="0" step="1" value="190" class="w-24 px-2.5 py-1.5 text-xs font-black bg-indigo-50/50 border border-indigo-200 rounded-xl tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <button id="saveDefaultCostBtn" type="button" class="px-3 py-1.5 text-xs font-extrabold bg-slate-900 hover:bg-slate-700 text-white rounded-xl cursor-pointer transition">Apply</button>
+        <button id="clearDataBtn" type="button" class="px-2.5 py-1.5 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl cursor-pointer transition">Clear All</button>
+      </div>
+    </section>
+
+    <!-- Summary KPI Strip -->
+    <section class="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
+      <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-xs">
+        <div class="text-[11px] font-bold text-slate-500 uppercase">Total Orders</div>
+        <div id="kpiTotal" class="text-xl font-black text-slate-900 tabular-nums mt-0.5">0</div>
+        <div id="kpiTotalSub" class="text-[11px] text-slate-400">Cloud Saved</div>
+      </div>
+      <div class="bg-white rounded-xl p-3 border border-emerald-200 shadow-xs">
+        <div class="text-[11px] font-bold text-emerald-700 uppercase">Paid / Settled</div>
+        <div id="kpiPaid" class="text-xl font-black text-emerald-700 tabular-nums mt-0.5">0</div>
+        <div id="kpiPaidAmt" class="text-[11px] font-bold text-emerald-600 tabular-nums">₹0</div>
+      </div>
+      <div class="bg-white rounded-xl p-3 border border-amber-200 shadow-xs">
+        <div class="text-[11px] font-bold text-amber-700 uppercase">Returned / RTO</div>
+        <div id="kpiReturned" class="text-xl font-black text-amber-700 tabular-nums mt-0.5">0</div>
+        <div id="kpiReturnLoss" class="text-[11px] font-bold text-amber-600 tabular-nums">Net: ₹0</div>
+      </div>
+      <div class="bg-white rounded-xl p-3 border-2 border-rose-300 shadow-xs">
+        <div class="text-[11px] font-bold text-rose-700 uppercase">Missing / Claim</div>
+        <div id="kpiMissing" class="text-xl font-black text-rose-700 tabular-nums mt-0.5">0</div>
+        <div class="text-[11px] text-rose-500 font-semibold">No Payment &amp; No Return</div>
+      </div>
+      <div class="bg-white rounded-xl p-3 border border-purple-200 shadow-xs">
+        <div class="text-[11px] font-bold text-purple-700 uppercase">Net Bank Settlement</div>
+        <div id="kpiNetSettlement" class="text-xl font-black text-purple-800 tabular-nums mt-0.5">₹0</div>
+        <div id="kpiShortCount" class="text-[11px] text-purple-600 font-semibold">0 Short / Negative</div>
+      </div>
+      <div class="bg-slate-900 text-white rounded-xl p-3 shadow-xs">
+        <div class="text-[11px] font-bold text-emerald-300 uppercase">Est. Net Profit</div>
+        <div id="kpiNetProfit" class="text-xl font-black text-white tabular-nums mt-0.5">₹0</div>
+        <div id="kpiProfitSub" class="text-[11px] text-slate-300 font-semibold">Buy Cost: ₹0</div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Tabs -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div class="p-3 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+          <button type="button" data-tab="missing" class="tab-btn px-3 py-1.5 text-xs font-extrabold rounded-xl bg-rose-600 text-white whitespace-nowrap cursor-pointer">Missing / Claim (0)</button>
+          <button type="button" data-tab="returned" class="tab-btn px-3 py-1.5 text-xs font-extrabold rounded-xl bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">Returned / RTO (0)</button>
+          <button type="button" data-tab="paid" class="tab-btn px-3 py-1.5 text-xs font-extrabold rounded-xl bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">Paid (0)</button>
+          <button type="button" data-tab="short" class="tab-btn px-3 py-1.5 text-xs font-extrabold rounded-xl bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">Short / Negative (0)</button>
+          <button type="button" data-tab="sku" class="tab-btn px-3 py-1.5 text-xs font-extrabold rounded-xl bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">SKU Summary</button>
+          <button type="button" data-tab="all" class="tab-btn px-3 py-1.5 text-xs font-extrabold rounded-xl bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">All (0)</button>
+        </div>
+        <input id="searchInput" type="search" placeholder="Search Sub Order ID, SKU, Size, AWB..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+
+      <div id="resultsContainer" class="p-3 space-y-2.5 min-h-[220px]">
+        <div class="text-center py-12 text-xs font-semibold text-slate-400">
+          Upload your Meesho Shipping Label PDF, Payment ZIP/Excel, and Return CSV/Excel above to match orders automatically.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+
+      /* ---------- A.R Stock Auth & Firebase Config ---------- */
+      const SESSION_KEY = 'arEnterprises_session_v10';
+      const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyV9l9ruP1MM9Tzsne4rXwmpWKkriX-S-Dfq7FYI3XzOIlNSZUnnPykcUSVzyXJG3UI/exec';
+      const firebaseConfig = {
+        apiKey: 'AIzaSyCtBuMaP50cgSYlYIjVoX8gIY1lv41xCsw',
+        authDomain: 'ar-meesho-match.firebaseapp.com',
+        projectId: 'ar-meesho-match',
+        storageBucket: 'ar-meesho-match.firebasestorage.app',
+        messagingSenderId: '307944043880',
+        appId: '1:307944043880:web:d1245dd5d18662f586d2dd',
+        measurementId: 'G-N02NH7H6R0'
+      };
+
+      let fsDb = null;
+      try {
+        if (window.firebase && !firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        if (window.firebase) {
+          fsDb = firebase.firestore();
+        }
+      } catch (e) {
+        console.warn('Firebase init error:', e);
+      }
+
+      let activeAuth = null; // { userId, password, sessionToken, role, name, workspaceId }
+
+      async function callGas(fnName, args, sessionToken) {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ fn: fnName, args: args, sessionToken: sessionToken || '' })
+        });
+        const json = await res.json();
+        if (!json || !json.ok) {
+          throw new Error((json && json.error) ? json.error : 'Server error');
+        }
+        return json.data;
+      }
+
+      function setCloudStatus(ok, text) {
+        const dot = document.getElementById('cloudStatusDot');
+        const lbl = document.getElementById('cloudStatusText');
+        if (dot) dot.className = 'w-2 h-2 rounded-full inline-block shrink-0 ' + (ok ? 'bg-emerald-400' : 'bg-amber-400');
+        if (lbl) lbl.textContent = text;
+      }
+
+      /* ---------- Local IndexedDB Cache + State ---------- */
+      const DB_NAME = 'ar_meesho_match_v2';
+      const STORE_NAME = 'records';
+      const state = {
+        labels: {},
+        payments: {},
+        returns: {},
+        defaultCost: 190,
+        skuCosts: {},
+        monthFilter: 'all',
+        activeTab: 'missing',
+        search: ''
+      };
+
+      function getCacheKey() {
+        return activeAuth ? ('snap_' + activeAuth.workspaceId) : 'snap_guest';
+      }
+
+      function openDb() {
+        return new Promise(function (resolve, reject) {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = function (e) {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+
+      async function saveToLocalDb() {
+        try {
+          const db = await openDb();
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put({
+            labels: state.labels,
+            payments: state.payments,
+            returns: state.returns,
+            defaultCost: state.defaultCost,
+            skuCosts: state.skuCosts
+          }, getCacheKey());
+        } catch (e) { /* Ignore */ }
+      }
+
+      async function loadFromLocalDb() {
+        try {
+          const db = await openDb();
+          return new Promise(function (resolve) {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).get(getCacheKey());
+            req.onsuccess = function () {
+              if (req.result) {
+                state.labels = req.result.labels || {};
+                state.payments = req.result.payments || {};
+                state.returns = req.result.returns || {};
+                state.defaultCost = (req.result.defaultCost !== undefined) ? Number(req.result.defaultCost) : 190;
+                state.skuCosts = req.result.skuCosts || {};
+              }
+              const dci = document.getElementById('defaultCostInput');
+              if (dci) dci.value = state.defaultCost;
+              resolve();
+            };
+            req.onerror = function () { resolve(); };
+          });
+        } catch (e) { return; }
+      }
+
+      /* ---------- Firestore Cloud Sync ---------- */
+      async function syncSubOrdersToCloud(subOrderList) {
+        if (!fsDb || !activeAuth || !subOrderList.length) return;
+        setCloudStatus(false, 'Syncing ' + subOrderList.length + ' orders...');
+        const wsRef = fsDb.collection('sellers').doc(activeAuth.workspaceId).collection('orders');
+        const uniqueSubs = Array.from(new Set(subOrderList));
+        for (let i = 0; i < uniqueSubs.length; i += 350) {
+          const chunk = uniqueSubs.slice(i, i + 350);
+          const batch = fsDb.batch();
+          chunk.forEach(function (sub) {
+            const docPayload = {
+              subOrderNo: sub,
+              updatedAt: Date.now()
+            };
+            if (state.labels[sub]) docPayload.label = state.labels[sub];
+            if (state.payments[sub]) docPayload.payment = state.payments[sub];
+            if (state.returns[sub]) docPayload.ret = state.returns[sub];
+            batch.set(wsRef.doc(sub), docPayload, { merge: true });
+          });
+          await batch.commit();
+        }
+        setCloudStatus(true, 'Cloud Synced • @' + activeAuth.workspaceId);
+      }
+
+      async function saveSettingsToCloud() {
+        if (!fsDb || !activeAuth) return;
+        await fsDb.collection('sellers').doc(activeAuth.workspaceId).collection('meta').doc('settings').set({
+          defaultCost: state.defaultCost,
+          skuCosts: state.skuCosts || {},
+          updatedAt: Date.now()
+        }, { merge: true });
+      }
+
+      async function pullAllFromCloud() {
+        if (!fsDb || !activeAuth) return;
+        setCloudStatus(false, 'Loading cloud data...');
+        try {
+          const metaDoc = await fsDb.collection('sellers').doc(activeAuth.workspaceId).collection('meta').doc('settings').get();
+          if (metaDoc.exists) {
+            const md = metaDoc.data() || {};
+            if (md.defaultCost !== undefined) {
+              state.defaultCost = Number(md.defaultCost);
+              const dci = document.getElementById('defaultCostInput');
+              if (dci) dci.value = state.defaultCost;
+            }
+            if (md.skuCosts) state.skuCosts = md.skuCosts;
+          }
+
+          const snap = await fsDb.collection('sellers').doc(activeAuth.workspaceId).collection('orders').get();
+          snap.forEach(function (doc) {
+            const d = doc.data() || {};
+            const sub = doc.id;
+            if (d.label) state.labels[sub] = d.label;
+            if (d.payment) state.payments[sub] = d.payment;
+            if (d.ret) state.returns[sub] = d.ret;
+          });
+          await saveToLocalDb();
+          render();
+          setCloudStatus(true, 'Cloud Synced • @' + activeAuth.workspaceId);
+        } catch (err) {
+          setCloudStatus(false, 'Offline / Cache Mode (@' + activeAuth.workspaceId + ')');
+          console.warn('Cloud pull failed:', err);
+        }
+      }
+
+      function showToast(msg, isError) {
+        const el = document.getElementById('toastBox');
+        el.textContent = msg;
+        el.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl text-xs font-bold text-white shadow-xl max-w-[92vw] text-center ' +
+          (isError ? 'bg-rose-600' : 'bg-slate-900');
+        el.classList.remove('hidden');
+        clearTimeout(el._t);
+        el._t = setTimeout(function () { el.classList.add('hidden'); }, 3400);
+      }
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function fmtNum(n) {
+        const v = Number(n || 0);
+        return (v < 0 ? '-₹' + Math.abs(v).toFixed(2) : '₹' + v.toFixed(2)).replace(/\.00$/, '');
+      }
+
+      function normSub(v) {
+        return String(v || '').trim().replace(/\s+/g, '');
+      }
+
+      function normalizeDateStr(v) {
+        const s = String(v || '').trim();
+        if (!s) return '';
+        const dm = s.match(/^(\d{2})\.(\d{2})\.(\d{4})/);
+        if (dm) return dm[3] + '-' + dm[2] + '-' + dm[1];
+        return s.slice(0, 10);
+      }
+
+      /* ---------- 1. Parse Meesho Shipping Label PDF ---------- */
+      async function parseLabelPdfFile(file) {
+        const buf = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        const touched = [];
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const tc = await page.getTextContent();
+          const items = tc.items.map(function (it) {
+            return { str: it.str.trim(), x: Math.round(it.transform[4]), y: Math.round(it.transform[5]) };
+          }).filter(function (it) { return it.str.length > 0; });
+
+          items.sort(function (a, b) {
+            if (Math.abs(b.y - a.y) > 4) return b.y - a.y;
+            return a.x - b.x;
+          });
+
+          const fullText = items.map(function (i) { return i.str; }).join(' ');
+          const subMatches = fullText.match(/\b\d{15,22}_\d+\b/g);
+          if (!subMatches || subMatches.length === 0) continue;
+          const subOrderNo = normSub(subMatches[0]);
+
+          let sku = '', size = '', qty = '1', color = '';
+          const subItem = items.find(function (i) { return i.str.indexOf(subOrderNo) !== -1; });
+          if (subItem) {
+            const rowItems = items.filter(function (i) {
+              return Math.abs(i.y - subItem.y) <= 12 && i.str.indexOf(subOrderNo) === -1;
+            }).sort(function (a, b) { return a.x - b.x; });
+
+            if (rowItems.length >= 1) sku = rowItems[0].str;
+            if (rowItems.length >= 2) size = rowItems[1].str;
+            if (rowItems.length >= 3) qty = rowItems[2].str;
+            if (rowItems.length >= 4) color = rowItems[3].str;
+          }
+
+          let courier = '';
+          if (/Xpress\s*Bees/i.test(fullText)) courier = 'Xpress Bees';
+          else if (/Delhivery/i.test(fullText)) courier = 'Delhivery';
+          else if (/Shadowfax/i.test(fullText)) courier = 'Shadowfax';
+          else if (/Valmo/i.test(fullText)) courier = 'Valmo';
+          else if (/Ecom\s*Express/i.test(fullText)) courier = 'Ecom Express';
+          else if (/DTDC/i.test(fullText)) courier = 'DTDC';
+
+          const awbMatch = fullText.match(/\b\d{13,17}\b/);
+          const awb = awbMatch ? awbMatch[0] : '';
+          const payMode = /\bCOD\b/i.test(fullText) ? 'COD' : (/Prepaid/i.test(fullText) ? 'Prepaid' : '');
+
+          let orderDate = '';
+          const odMatch = fullText.match(/Order Date\s+(\d{2}\.\d{2}\.\d{4}|\d{4}-\d{2}-\d{2})/i);
+          if (odMatch) orderDate = normalizeDateStr(odMatch[1]);
+          else {
+            const dates = fullText.match(/\b\d{2}\.\d{2}\.\d{4}\b/g);
+            if (dates && dates.length) orderDate = normalizeDateStr(dates[0]);
+          }
+
+          let invoiceTotal = 0;
+          const totMatches = fullText.match(/Rs\.?\s*([0-9]+(?:\.[0-9]+)?)/gi);
+          if (totMatches && totMatches.length) {
+            const last = totMatches[totMatches.length - 1].replace(/[^0-9.]/g, '');
+            invoiceTotal = parseFloat(last) || 0;
+          }
+
+          state.labels[subOrderNo] = {
+            subOrderNo: subOrderNo,
+            sku: sku,
+            size: size,
+            qty: parseInt(qty, 10) || 1,
+            color: color,
+            orderDate: orderDate,
+            courier: courier,
+            awb: awb,
+            payMode: payMode,
+            invoiceTotal: invoiceTotal
+          };
+          touched.push(subOrderNo);
+        }
+        return touched;
+      }
+
+      /* ---------- 2. Parse Payment Excel / ZIP ---------- */
+      async function parsePaymentFile(file) {
+        const lower = file.name.toLowerCase();
+        let buffers = [];
+        if (lower.endsWith('.zip')) {
+          const zip = await JSZip.loadAsync(await file.arrayBuffer());
+          const entries = Object.keys(zip.files).filter(function (n) {
+            return !zip.files[n].dir && /\.(xlsx|xls|csv)$/i.test(n);
+          });
+          for (let i = 0; i < entries.length; i++) {
+            buffers.push({ name: entries[i], data: await zip.files[entries[i]].async('arraybuffer') });
+          }
+        } else {
+          buffers.push({ name: file.name, data: await file.arrayBuffer() });
+        }
+
+        const touched = [];
+        for (let b = 0; b < buffers.length; b++) {
+          const wb = XLSX.read(buffers[b].data, { type: 'array' });
+          const sheetName = wb.SheetNames.find(function (n) { return /order\s*payments/i.test(n); }) || wb.SheetNames[0];
+          const ws = wb.Sheets[sheetName];
+          const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+
+          let hdrIdx = -1;
+          for (let r = 0; r < Math.min(15, rows.length); r++) {
+            const joined = rows[r].map(function (c) { return String(c || '').trim().toLowerCase(); });
+            if (joined.some(function (c) { return c === 'sub order no' || c === 'suborder number' || c === 'sub order id'; })) {
+              hdrIdx = r;
+              break;
+            }
+          }
+          if (hdrIdx === -1) continue;
+
+          const headers = rows[hdrIdx].map(function (c) { return String(c || '').trim().toLowerCase(); });
+          const idx = function (names) {
+            for (let i = 0; i < names.length; i++) {
+              const p = headers.indexOf(names[i].toLowerCase());
+              if (p !== -1) return p;
+            }
+            return -1;
+          };
+
+          const cSub = idx(['Sub Order No', 'Suborder Number', 'Sub Order ID']);
+          const cOrderDate = idx(['Order Date']);
+          const cDispatch = idx(['Dispatch Date']);
+          const cProd = idx(['Product Name']);
+          const cSku = idx(['Supplier SKU', 'SKU']);
+          const cStatus = idx(['Live Order Status', 'Order Status']);
+          const cQty = idx(['Quantity', 'Qty']);
+          const cListPrice = idx(['Listing Price (Incl. taxes)']);
+          const cTxId = idx(['Transaction ID']);
+          const cPayDate = idx(['Payment Date']);
+          const cFinal = idx(['Final Settlement Amount']);
+          const cShip = idx(['Shipping Charge (Incl. GST)']);
+          const cRetShip = idx(['Return Shipping Charge (Incl. GST)']);
+          const cComp = idx(['Compensation']);
+          const cClaims = idx(['Claims']);
+          const cRec = idx(['Recovery']);
+
+          for (let r = hdrIdx + 1; r < rows.length; r++) {
+            const row = rows[r];
+            const sub = normSub(cSub !== -1 ? row[cSub] : '');
+            if (!sub || !/\d{10,}/.test(sub)) continue;
+
+            const finalAmt = parseFloat(cFinal !== -1 ? row[cFinal] : 0) || 0;
+            const txIdVal = String(cTxId !== -1 ? row[cTxId] : '').trim();
+            const payDateVal = normalizeDateStr(cPayDate !== -1 ? row[cPayDate] : '');
+            const prev = state.payments[sub];
+            const prevEntries = (prev && prev.entries) ? Object.assign({}, prev.entries) : {};
+            const entryKey = (txIdVal || payDateVal || 'row') + '_' + finalAmt.toFixed(2);
+            prevEntries[entryKey] = finalAmt;
+            const sumSettlement = Object.values(prevEntries).reduce(function (a, b) { return a + b; }, 0);
+
+            state.payments[sub] = {
+              subOrderNo: sub,
+              orderDate: normalizeDateStr(cOrderDate !== -1 ? row[cOrderDate] : (prev ? prev.orderDate : '')),
+              dispatchDate: normalizeDateStr(cDispatch !== -1 ? row[cDispatch] : (prev ? prev.dispatchDate : '')),
+              productName: String(cProd !== -1 ? row[cProd] : (prev ? prev.productName : '')).trim(),
+              sku: String(cSku !== -1 ? row[cSku] : (prev ? prev.sku : '')).trim(),
+              liveStatus: String(cStatus !== -1 ? row[cStatus] : (prev ? prev.liveStatus : '')).trim(),
+              qty: parseInt(cQty !== -1 ? row[cQty] : 1, 10) || 1,
+              listingPrice: parseFloat(cListPrice !== -1 ? row[cListPrice] : 0) || 0,
+              txId: txIdVal,
+              paymentDate: payDateVal,
+              entries: prevEntries,
+              finalSettlement: sumSettlement,
+              shippingCharge: parseFloat(cShip !== -1 ? row[cShip] : 0) || 0,
+              returnShippingCharge: parseFloat(cRetShip !== -1 ? row[cRetShip] : 0) || 0,
+              compensation: parseFloat(cComp !== -1 ? row[cComp] : 0) || 0,
+              claims: parseFloat(cClaims !== -1 ? row[cClaims] : 0) || 0,
+              recovery: parseFloat(cRec !== -1 ? row[cRec] : 0) || 0
+            };
+            touched.push(sub);
+          }
+        }
+        return touched;
+      }
+
+      /* ---------- 3. Parse Return CSV / Excel ---------- */
+      async function parseReturnFile(file) {
+        const lower = file.name.toLowerCase();
+        let buffers = [];
+        if (lower.endsWith('.zip')) {
+          const zip = await JSZip.loadAsync(await file.arrayBuffer());
+          const entries = Object.keys(zip.files).filter(function (n) {
+            return !zip.files[n].dir && /\.(xlsx|xls|csv)$/i.test(n);
+          });
+          for (let i = 0; i < entries.length; i++) {
+            buffers.push({ name: entries[i], data: await zip.files[entries[i]].async('arraybuffer') });
+          }
+        } else {
+          buffers.push({ name: file.name, data: await file.arrayBuffer() });
+        }
+
+        const touched = [];
+        for (let b = 0; b < buffers.length; b++) {
+          const wb = XLSX.read(buffers[b].data, { type: 'array' });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+
+          let hdrIdx = -1;
+          for (let r = 0; r < Math.min(20, rows.length); r++) {
+            const joined = rows[r].map(function (c) { return String(c || '').trim().toLowerCase(); });
+            if (joined.some(function (c) { return c === 'suborder number' || c === 'sub order no' || c === 'suborder id'; })) {
+              hdrIdx = r;
+              break;
+            }
+          }
+          if (hdrIdx === -1) continue;
+
+          const headers = rows[hdrIdx].map(function (c) { return String(c || '').trim().toLowerCase(); });
+          const idx = function (names) {
+            for (let i = 0; i < names.length; i++) {
+              const p = headers.indexOf(names[i].toLowerCase());
+              if (p !== -1) return p;
+            }
+            return -1;
+          };
+
+          const cSub = idx(['Suborder Number', 'Sub Order No', 'Suborder ID']);
+          const cSku = idx(['SKU', 'Supplier SKU']);
+          const cSize = idx(['Variation', 'Size']);
+          const cQty = idx(['Qty', 'Quantity']);
+          const cDispatch = idx(['Dispatch Date']);
+          const cRetCreated = idx(['Return Created Date']);
+          const cType = idx(['Type of Return']);
+          const cSubType = idx(['Sub Type']);
+          const cDeliv = idx(['Delivered Date']);
+          const cCourier = idx(['Courier Partner']);
+          const cAwb = idx(['AWB Number']);
+          const cReason = idx(['Return Reason']);
+          const cDetail = idx(['Detailed Return Reason']);
+
+          for (let r = hdrIdx + 1; r < rows.length; r++) {
+            const row = rows[r];
+            const sub = normSub(cSub !== -1 ? row[cSub] : '');
+            if (!sub || !/\d{10,}/.test(sub)) continue;
+
+            state.returns[sub] = {
+              subOrderNo: sub,
+              sku: String(cSku !== -1 ? row[cSku] : '').trim(),
+              size: String(cSize !== -1 ? row[cSize] : '').trim(),
+              qty: parseInt(cQty !== -1 ? row[cQty] : 1, 10) || 1,
+              dispatchDate: normalizeDateStr(cDispatch !== -1 ? row[cDispatch] : ''),
+              returnCreatedDate: normalizeDateStr(cRetCreated !== -1 ? row[cRetCreated] : ''),
+              returnType: String(cType !== -1 ? row[cType] : '').trim(),
+              subType: String(cSubType !== -1 ? row[cSubType] : '').trim(),
+              deliveredDate: normalizeDateStr(cDeliv !== -1 ? row[cDeliv] : ''),
+              courier: String(cCourier !== -1 ? row[cCourier] : '').trim(),
+              awb: String(cAwb !== -1 ? row[cAwb] : '').trim(),
+              reason: String(cReason !== -1 ? row[cReason] : '').trim(),
+              detailedReason: String(cDetail !== -1 ? row[cDetail] : '').trim()
+            };
+            touched.push(sub);
+          }
+        }
+        return touched;
+      }
+
+      /* ---------- Match & Render ---------- */
+      function buildMatchedRows() {
+        const allSubs = new Set([
+          ...Object.keys(state.labels),
+          ...Object.keys(state.payments),
+          ...Object.keys(state.returns)
+        ]);
+
+        const rows = [];
+        allSubs.forEach(function (sub) {
+          const lb = state.labels[sub] || null;
+          const pm = state.payments[sub] || null;
+          const rt = state.returns[sub] || null;
+
+          const sku = (lb && lb.sku) || (pm && pm.sku) || (rt && rt.sku) || '-';
+          const size = (lb && lb.size) || (rt && rt.size) || '-';
+          const qty = (lb && lb.qty) || (pm && pm.qty) || (rt && rt.qty) || 1;
+          const orderDate = (lb && lb.orderDate) || (pm && pm.orderDate) || (rt && rt.dispatchDate) || '';
+          const courier = (lb && lb.courier) || (rt && rt.courier) || '';
+          const awb = (lb && lb.awb) || (rt && rt.awb) || '';
+
+          const liveStatus = pm ? pm.liveStatus : '';
+          const isReturnByPay = /return|rto/i.test(liveStatus);
+          const hasReturn = Boolean(rt) || isReturnByPay;
+          const hasPayment = Boolean(pm);
+          const finalAmt = pm ? Number(pm.finalSettlement || 0) : 0;
+
+          let category = 'missing';
+          if (hasReturn) {
+            category = 'returned';
+          } else if (hasPayment && (/delivered/i.test(liveStatus) || finalAmt > 0)) {
+            category = 'paid';
+          } else if (!hasPayment && !hasReturn) {
+            category = 'missing';
+          } else if (hasPayment && finalAmt <= 0) {
+            category = 'returned';
+          } else {
+            category = 'paid';
+          }
+
+          const isShortOrLoss = (hasPayment && finalAmt < 0) || (category === 'paid' && pm && pm.listingPrice > 0 && finalAmt < pm.listingPrice * 0.65);
+
+          rows.push({
+            subOrderNo: sub,
+            sku: sku,
+            size: size,
+            qty: qty,
+            orderDate: orderDate,
+            courier: courier,
+            awb: awb,
+            payMode: lb ? lb.payMode : '',
+            category: category,
+            isShortOrLoss: isShortOrLoss,
+            hasLabel: Boolean(lb),
+            hasPayment: hasPayment,
+            hasReturn: Boolean(rt),
+            liveStatus: liveStatus || (rt ? rt.returnType : 'Label Only'),
+            finalSettlement: finalAmt,
+            paymentDate: pm ? pm.paymentDate : '',
+            returnType: rt ? rt.returnType : (isReturnByPay ? liveStatus : ''),
+            returnReason: rt ? (rt.detailedReason && rt.detailedReason !== 'NA' ? rt.detailedReason : rt.reason) : ''
+          });
+        });
+
+        rows.sort(function (a, b) {
+          return String(b.orderDate || '').localeCompare(String(a.orderDate || ''));
+        });
+        return rows;
+      }
+
+      function render() {
+        document.getElementById('labelStatusBadge').textContent = Object.keys(state.labels).length;
+        document.getElementById('paymentStatusBadge').textContent = Object.keys(state.payments).length;
+        document.getElementById('returnStatusBadge').textContent = Object.keys(state.returns).length;
+
+        const allRows = buildMatchedRows();
+        const monthSet = new Set();
+        allRows.forEach(function (r) {
+          const d = r.orderDate || r.paymentDate || '';
+          if (/^\d{4}-\d{2}/.test(d)) monthSet.add(d.slice(0, 7));
+        });
+        const monthSel = document.getElementById('monthFilterSelect');
+        if (monthSel) {
+          const months = Array.from(monthSet).sort().reverse();
+          const curVal = state.monthFilter;
+          monthSel.innerHTML = '<option value="all">All Saved Months</option>' +
+            months.map(function (m) { return '<option value="' + esc(m) + '">' + esc(m) + '</option>'; }).join('');
+          monthSel.value = (curVal === 'all' || months.indexOf(curVal) !== -1) ? curVal : 'all';
+          state.monthFilter = monthSel.value;
+        }
+
+        const rows = state.monthFilter === 'all'
+          ? allRows
+          : allRows.filter(function (r) {
+              const d = r.orderDate || r.paymentDate || '';
+              return d.slice(0, 7) === state.monthFilter;
+            });
+
+        const getSkuCost = function (sku) {
+          if (state.skuCosts && state.skuCosts[sku] !== undefined && state.skuCosts[sku] !== '') {
+            return Number(state.skuCosts[sku]) || 0;
+          }
+          return Number(state.defaultCost) || 0;
+        };
+
+        const missingList = rows.filter(function (r) { return r.category === 'missing'; });
+        const returnedList = rows.filter(function (r) { return r.category === 'returned'; });
+        const paidList = rows.filter(function (r) { return r.category === 'paid'; });
+        const shortList = rows.filter(function (r) { return r.isShortOrLoss; });
+
+        const paidAmt = paidList.reduce(function (s, r) { return s + r.finalSettlement; }, 0);
+        const retAmt = returnedList.reduce(function (s, r) { return s + r.finalSettlement; }, 0);
+        const netAmt = rows.reduce(function (s, r) { return s + r.finalSettlement; }, 0);
+        const totalBuyCost = paidList.reduce(function (s, r) { return s + (getSkuCost(r.sku) * (r.qty || 1)); }, 0);
+        const estNetProfit = netAmt - totalBuyCost;
+
+        document.getElementById('kpiTotal').textContent = rows.length;
+        document.getElementById('kpiPaid').textContent = paidList.length;
+        document.getElementById('kpiPaidAmt').textContent = fmtNum(paidAmt);
+        document.getElementById('kpiReturned').textContent = returnedList.length;
+        document.getElementById('kpiReturnLoss').textContent = 'Net: ' + fmtNum(retAmt);
+        document.getElementById('kpiMissing').textContent = missingList.length;
+        document.getElementById('kpiNetSettlement').textContent = fmtNum(netAmt);
+        document.getElementById('kpiShortCount').textContent = shortList.length + ' Short / Negative';
+        const profEl = document.getElementById('kpiNetProfit');
+        if (profEl) {
+          profEl.textContent = fmtNum(estNetProfit);
+          profEl.className = 'text-xl font-black tabular-nums mt-0.5 ' + (estNetProfit >= 0 ? 'text-emerald-400' : 'text-rose-400');
+        }
+        const profSub = document.getElementById('kpiProfitSub');
+        if (profSub) profSub.textContent = 'Buy Cost: ' + fmtNum(totalBuyCost);
+
+        const tabCounts = {
+          missing: 'Missing / Claim (' + missingList.length + ')',
+          returned: 'Returned / RTO (' + returnedList.length + ')',
+          paid: 'Paid (' + paidList.length + ')',
+          short: 'Short / Negative (' + shortList.length + ')',
+          sku: 'SKU Summary',
+          all: 'All (' + rows.length + ')'
+        };
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          const t = btn.getAttribute('data-tab');
+          btn.textContent = tabCounts[t] || t;
+          const active = (t === state.activeTab);
+          if (active) {
+            const bg = t === 'missing' ? 'bg-rose-600 text-white' : (t === 'returned' ? 'bg-amber-600 text-white' : (t === 'paid' ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white'));
+            btn.className = 'tab-btn px-3 py-1.5 text-xs font-extrabold rounded-xl whitespace-nowrap cursor-pointer ' + bg;
+          } else {
+            btn.className = 'tab-btn px-3 py-1.5 text-xs font-extrabold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap cursor-pointer';
+          }
+        });
+
+        const container = document.getElementById('resultsContainer');
+        if (rows.length === 0) {
+          container.innerHTML = '<div class="text-center py-12 text-xs font-semibold text-slate-400">Upload your Meesho Shipping Label PDF, Payment ZIP/Excel, and Return CSV/Excel above to match orders automatically.</div>';
+          return;
+        }
+
+        const q = state.search.trim().toLowerCase();
+        const matchesQuery = function (r) {
+          if (!q) return true;
+          return (r.subOrderNo + ' ' + r.sku + ' ' + r.size + ' ' + r.awb + ' ' + r.courier + ' ' + r.liveStatus + ' ' + r.returnReason).toLowerCase().indexOf(q) !== -1;
+        };
+
+        if (state.activeTab === 'sku') {
+          const skuMap = {};
+          rows.forEach(function (r) {
+            if (!matchesQuery(r)) return;
+            const k = r.sku || '-';
+            if (!skuMap[k]) skuMap[k] = { sku: k, total: 0, paid: 0, returned: 0, missing: 0, net: 0, buyCost: 0 };
+            skuMap[k].total += r.qty;
+            if (r.category === 'paid') {
+              skuMap[k].paid += r.qty;
+              skuMap[k].buyCost += getSkuCost(k) * (r.qty || 1);
+            } else if (r.category === 'returned') skuMap[k].returned += r.qty;
+            else skuMap[k].missing += r.qty;
+            skuMap[k].net += r.finalSettlement;
+          });
+          const skuList = Object.values(skuMap).sort(function (a, b) { return b.total - a.total; });
+          container.innerHTML = skuList.map(function (s) {
+            const retPct = s.total > 0 ? Math.round((s.returned / s.total) * 100) : 0;
+            const profit = s.net - s.buyCost;
+            return '<div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">' +
+              '<div>' +
+                '<div class="text-sm font-extrabold text-slate-900">' + esc(s.sku) + '</div>' +
+                '<div class="text-xs text-slate-500 mt-0.5">Total Qty: <b>' + s.total + '</b> &bull; Return Rate: <b class="' + (retPct > 30 ? 'text-rose-600' : 'text-slate-700') + '">' + retPct + '%</b> &bull; Cost: <b>₹' + getSkuCost(s.sku) + '</b>/pc</div>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-1.5 text-xs font-extrabold tabular-nums">' +
+                '<span class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800">Paid: ' + s.paid + '</span>' +
+                '<span class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800">Ret: ' + s.returned + '</span>' +
+                (s.missing > 0 ? '<span class="px-2 py-1 rounded-lg bg-rose-100 text-rose-800">Miss: ' + s.missing + '</span>' : '') +
+                '<span class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-900">Net: ' + fmtNum(s.net) + '</span>' +
+                '<span class="px-2 py-1 rounded-lg ' + (profit >= 0 ? 'bg-slate-900 text-emerald-300' : 'bg-rose-700 text-white') + '">Profit: ' + fmtNum(profit) + '</span>' +
+              '</div>' +
+            '</div>';
+          }).join('') || '<div class="text-center py-8 text-xs text-slate-400">No SKU matches your search.</div>';
+          return;
+        }
+
+        let list = rows;
+        if (state.activeTab === 'missing') list = missingList;
+        else if (state.activeTab === 'returned') list = returnedList;
+        else if (state.activeTab === 'paid') list = paidList;
+        else if (state.activeTab === 'short') list = shortList;
+
+        list = list.filter(matchesQuery);
+        if (list.length === 0) {
+          container.innerHTML = '<div class="text-center py-10 text-xs font-bold text-slate-400">No orders in this category.</div>';
+          return;
+        }
+
+        container.innerHTML = list.slice(0, 250).map(function (r) {
+          const borderCls = r.category === 'missing' ? 'border-rose-300 bg-rose-50/40' : (r.category === 'returned' ? 'border-amber-200 bg-amber-50/30' : 'border-emerald-200 bg-white');
+          const badge = r.category === 'missing'
+            ? '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-md bg-rose-600 text-white">MISSING / CLAIM</span>'
+            : (r.category === 'returned'
+              ? '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-md bg-amber-500 text-white">' + esc(r.returnType || r.liveStatus || 'RETURNED') + '</span>'
+              : '<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-md bg-emerald-600 text-white">PAID</span>');
+
+          return '<div class="p-3.5 rounded-xl border ' + borderCls + ' flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">' +
+            '<div class="min-w-0 space-y-1">' +
+              '<div class="flex flex-wrap items-center gap-1.5">' +
+                badge +
+                '<span class="text-xs font-black text-slate-900 tabular-nums select-all">' + esc(r.subOrderNo) + '</span>' +
+                (r.orderDate ? '<span class="text-[11px] font-semibold text-slate-500">&bull; ' + esc(r.orderDate) + '</span>' : '') +
+              '</div>' +
+              '<div class="text-xs font-bold text-slate-800 truncate">SKU: ' + esc(r.sku) + ' &bull; Size: ' + esc(r.size) + ' &bull; Qty: ' + r.qty + '</div>' +
+              '<div class="text-[11px] text-slate-500 flex flex-wrap gap-x-2 gap-y-0.5">' +
+                (r.courier ? '<span>Courier: <b>' + esc(r.courier) + '</b></span>' : '') +
+                (r.awb ? '<span>AWB: <b class="select-all">' + esc(r.awb) + '</b></span>' : '') +
+                (r.paymentDate ? '<span>Paid On: <b>' + esc(r.paymentDate) + '</b></span>' : '') +
+                (r.returnReason && r.returnReason !== 'NA' ? '<span class="text-amber-800">Reason: <b>' + esc(r.returnReason) + '</b></span>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">' +
+              '<div class="text-right tabular-nums">' +
+                '<div class="text-sm font-black ' + (r.finalSettlement < 0 ? 'text-rose-700' : (r.finalSettlement > 0 ? 'text-emerald-700' : 'text-slate-500')) + '">' +
+                  (r.hasPayment ? fmtNum(r.finalSettlement) : '₹0 (Unpaid)') +
+                '</div>' +
+                '<div class="text-[10px] font-semibold text-slate-400">' +
+                  (r.hasLabel ? 'Label ✓ ' : '') + (r.hasPayment ? 'Pay ✓ ' : '') + (r.hasReturn ? 'Ret ✓' : '') +
+                '</div>' +
+              '</div>' +
+              '<button type="button" data-copy-sub="' + esc(r.subOrderNo) + '" class="px-2.5 py-1.5 text-[11px] font-extrabold rounded-lg bg-slate-900 hover:bg-slate-700 text-white cursor-pointer">Copy ID</button>' +
+            '</div>' +
+          '</div>';
+        }).join('') + (list.length > 250 ? '<div class="text-center py-3 text-xs font-bold text-slate-400">Showing first 250 of ' + list.length + ' orders. Use Search or Export Excel for all rows.</div>' : '');
+      }
+
+      /* ---------- Event Listeners ---------- */
+      document.getElementById('labelFileInput').addEventListener('change', async function (e) {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        document.getElementById('labelMeta').textContent = 'Reading PDF...';
+        let touched = [];
+        try {
+          for (let i = 0; i < files.length; i++) touched = touched.concat(await parseLabelPdfFile(files[i]));
+          await saveToLocalDb();
+          render();
+          document.getElementById('labelMeta').textContent = touched.length + ' labels loaded';
+          await syncSubOrdersToCloud(touched);
+          showToast('Saved ' + touched.length + ' orders to Cloud!', false);
+        } catch (err) {
+          document.getElementById('labelMeta').textContent = 'Failed to parse PDF';
+          showToast('Error: ' + err.message, true);
+        }
+        e.target.value = '';
+      });
+
+      document.getElementById('paymentFileInput').addEventListener('change', async function (e) {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        document.getElementById('paymentMeta').textContent = 'Reading Payment file...';
+        let touched = [];
+        try {
+          for (let i = 0; i < files.length; i++) touched = touched.concat(await parsePaymentFile(files[i]));
+          await saveToLocalDb();
+          render();
+          document.getElementById('paymentMeta').textContent = touched.length + ' payment rows loaded';
+          await syncSubOrdersToCloud(touched);
+          showToast('Synced ' + touched.length + ' payment records to Cloud!', false);
+        } catch (err) {
+          document.getElementById('paymentMeta').textContent = 'Failed to parse Payment file';
+          showToast('Error: ' + err.message, true);
+        }
+        e.target.value = '';
+      });
+
+      document.getElementById('returnFileInput').addEventListener('change', async function (e) {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        document.getElementById('returnMeta').textContent = 'Reading Return file...';
+        let touched = [];
+        try {
+          for (let i = 0; i < files.length; i++) touched = touched.concat(await parseReturnFile(files[i]));
+          await saveToLocalDb();
+          render();
+          document.getElementById('returnMeta').textContent = touched.length + ' return rows loaded';
+          await syncSubOrdersToCloud(touched);
+          showToast('Synced ' + touched.length + ' return records to Cloud!', false);
+        } catch (err) {
+          document.getElementById('returnMeta').textContent = 'Failed to parse Return file';
+          showToast('Error: ' + err.message, true);
+        }
+        e.target.value = '';
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.activeTab = btn.getAttribute('data-tab');
+          render();
+        });
+      });
+
+      document.getElementById('monthFilterSelect').addEventListener('change', function (e) {
+        state.monthFilter = e.target.value || 'all';
+        render();
+      });
+
+      document.getElementById('saveDefaultCostBtn').addEventListener('click', async function () {
+        const val = parseFloat(document.getElementById('defaultCostInput').value);
+        state.defaultCost = (!isNaN(val) && val >= 0) ? val : 0;
+        await saveToLocalDb();
+        render();
+        try { await saveSettingsToCloud(); } catch (e) {}
+        showToast('Buy cost updated to ₹' + state.defaultCost + ' per piece', false);
+      });
+
+      document.getElementById('searchInput').addEventListener('input', function (e) {
+        state.search = e.target.value || '';
+        render();
+      });
+
+      document.getElementById('resultsContainer').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-copy-sub]');
+        if (!btn) return;
+        const sub = btn.getAttribute('data-copy-sub');
+        if (navigator.clipboard) navigator.clipboard.writeText(sub);
+        showToast('Copied Sub Order ID: ' + sub, false);
+      });
+
+      document.getElementById('syncNowBtn').addEventListener('click', async function () {
+        await pullAllFromCloud();
+        showToast('Cloud data refreshed!', false);
+      });
+
+      document.getElementById('exportExcelBtn').addEventListener('click', function () {
+        const rows = buildMatchedRows();
+        if (!rows.length) { showToast('No data to export yet', true); return; }
+        const wsData = [
+          ['Sub Order No', 'Status', 'SKU', 'Size', 'Qty', 'Order Date', 'Courier', 'AWB', 'Payment Date', 'Settlement (INR)', 'Return Type', 'Return Reason']
+        ];
+        rows.forEach(function (r) {
+          wsData.push([
+            r.subOrderNo, r.category.toUpperCase(), r.sku, r.size, r.qty, r.orderDate,
+            r.courier, r.awb, r.paymentDate, r.finalSettlement, r.returnType, r.returnReason
+          ]);
+        });
+        const wb = XLSX.utils.book_new();
+        const ws = XLSX.utils.aoa_to_sheet(wsData);
+        XLSX.utils.book_append_sheet(wb, ws, 'Meesho Match');
+        XLSX.writeFile(wb, 'Meesho_Order_Payment_Match_' + new Date().toISOString().slice(0, 10) + '.xlsx');
+        showToast('Excel report downloaded!', false);
+      });
+
+      document.getElementById('clearDataBtn').addEventListener('click', async function () {
+        if (!confirm('Clear all saved Meesho Match orders from this browser and Cloud?')) return;
+        const allSubs = Array.from(new Set([...Object.keys(state.labels), ...Object.keys(state.payments), ...Object.keys(state.returns)]));
+        state.labels = {}; state.payments = {}; state.returns = {};
+        await saveToLocalDb();
+        render();
+        if (fsDb && activeAuth && allSubs.length) {
+          const wsRef = fsDb.collection('sellers').doc(activeAuth.workspaceId).collection('orders');
+          for (let i = 0; i < allSubs.length; i += 350) {
+            const batch = fsDb.batch();
+            allSubs.slice(i, i + 350).forEach(function (s) { batch.delete(wsRef.doc(s)); });
+            await batch.commit();
+          }
+        }
+        showToast('All data cleared', false);
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', function () {
+        activeAuth = null;
+        state.labels = {}; state.payments = {}; state.returns = {};
+        render();
+        document.getElementById('loginOverlay').classList.remove('hidden');
+        document.getElementById('mmPw').value = '';
+      });
+
+      /* ---------- Auth Boot ---------- */
+      async function activateUser(userObj, authCreds) {
+        const wsId = (userObj.role === 'seller_staff' && userObj.parentSeller)
+          ? String(userObj.parentSeller).toLowerCase()
+          : String(userObj.userId).toLowerCase();
+        activeAuth = {
+          userId: userObj.userId,
+          password: authCreds.password,
+          sessionToken: authCreds.sessionToken || '',
+          role: userObj.role,
+          name: userObj.name || userObj.userId,
+          workspaceId: wsId
+        };
+        document.getElementById('loginOverlay').classList.add('hidden');
+        await loadFromLocalDb();
+        render();
+        await pullAllFromCloud();
+      }
+
+      document.getElementById('mmLoginForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const uid = document.getElementById('mmUid').value.trim();
+        const pw = document.getElementById('mmPw').value.trim();
+        const btn = document.getElementById('mmLoginBtn');
+        const msg = document.getElementById('mmLoginMsg');
+        btn.disabled = true;
+        btn.textContent = 'Signing in...';
+        msg.textContent = '';
+        try {
+          const res = await callGas('loginUser', [uid, pw, ''], '');
+          if (res && res.user) {
+            try {
+              localStorage.setItem(SESSION_KEY, JSON.stringify({
+                userId: uid,
+                password: pw,
+                sessionToken: res.sessionToken || '',
+                deviceToken: res.deviceToken || ''
+              }));
+            } catch (err) {}
+            await activateUser(res.user, { userId: uid, password: pw, sessionToken: res.sessionToken || '' });
+          } else {
+            throw new Error('Could not verify account.');
+          }
+        } catch (err) {
+          msg.textContent = err.message || 'Invalid credentials';
+          msg.className = 'text-xs font-bold text-center text-rose-600 min-h-[16px]';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Sign In & Sync Cloud';
+        }
+      });
+
+      (async function boot() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+          if (saved && saved.userId && saved.password) {
+            document.getElementById('mmLoginMsg').textContent = 'Verifying A.R Stock session...';
+            const res = await callGas('getAppData', [saved.userId, saved.password], saved.sessionToken || '');
+            if (res && res.user) {
+              await activateUser(res.user, saved);
+              return;
+            }
+          }
+        } catch (err) {
+          document.getElementById('mmLoginMsg').textContent = '';
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
